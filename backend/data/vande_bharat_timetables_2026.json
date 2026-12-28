@@ -1,0 +1,2310 @@
+{
+  "description": "CC BY-SA 4.0 Vande Bharat timetables from TracksideTransport/Indian-Railways-GTFS and English Wikipedia",
+  "total_trains": 26,
+  "trains": {
+    "22223": {
+      "train_number": "22223",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22223_22224.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "CSMT",
+          "station_name": "Mumbai CSMT",
+          "scheduled_arrival": null,
+          "scheduled_departure": "06:20",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "DR",
+          "station_name": "Dadar Central",
+          "scheduled_arrival": "06:30",
+          "scheduled_departure": "06:32",
+          "journey_day": 1,
+          "distance_km": 9.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "TNA",
+          "station_name": "Thane",
+          "scheduled_arrival": "06:49",
+          "scheduled_departure": "06:51",
+          "journey_day": 1,
+          "distance_km": 34.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "KYN",
+          "station_name": "Kalyan Junction",
+          "scheduled_arrival": "07:11",
+          "scheduled_departure": "07:13",
+          "journey_day": 1,
+          "distance_km": 54.0
+        },
+        {
+          "sequence": 5,
+          "station_code": "NK",
+          "station_name": "Nashik Road",
+          "scheduled_arrival": "08:57",
+          "scheduled_departure": "08:59",
+          "journey_day": 1,
+          "distance_km": 188.0
+        },
+        {
+          "sequence": 6,
+          "station_code": "MMR",
+          "station_name": "Manmad Junction",
+          "scheduled_arrival": "09:53",
+          "scheduled_departure": "09:55",
+          "journey_day": 1,
+          "distance_km": 261.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "SNSI",
+          "station_name": "Sainagar Shirdi",
+          "scheduled_arrival": "11:30",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 343.0
+        }
+      ]
+    },
+    "22224": {
+      "train_number": "22224",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22223_22224.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "SNSI",
+          "station_name": "Sainagar Shirdi",
+          "scheduled_arrival": null,
+          "scheduled_departure": "17:45",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "MMR",
+          "station_name": "Manmad Junction",
+          "scheduled_arrival": "18:50",
+          "scheduled_departure": "18:52",
+          "journey_day": 1,
+          "distance_km": 83.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "NK",
+          "station_name": "Nashik Road",
+          "scheduled_arrival": "19:33",
+          "scheduled_departure": "19:35",
+          "journey_day": 1,
+          "distance_km": 156.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "KYN",
+          "station_name": "Kalyan Junction",
+          "scheduled_arrival": "21:45",
+          "scheduled_departure": "21:47",
+          "journey_day": 1,
+          "distance_km": 290.0
+        },
+        {
+          "sequence": 5,
+          "station_code": "TNA",
+          "station_name": "Thane",
+          "scheduled_arrival": "22:06",
+          "scheduled_departure": "22:08",
+          "journey_day": 1,
+          "distance_km": 310.0
+        },
+        {
+          "sequence": 6,
+          "station_code": "DR",
+          "station_name": "Dadar Central",
+          "scheduled_arrival": "22:28",
+          "scheduled_departure": "22:30",
+          "journey_day": 1,
+          "distance_km": 334.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "CSMT",
+          "station_name": "Mumbai CSMT",
+          "scheduled_arrival": "22:50",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 343.0
+        }
+      ]
+    },
+    "22225": {
+      "train_number": "22225",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22225_22226.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "CSMT",
+          "station_name": "Mumbai CSMT",
+          "scheduled_arrival": null,
+          "scheduled_departure": "16:05",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "DR",
+          "station_name": "Dadar Central",
+          "scheduled_arrival": "16:15",
+          "scheduled_departure": "16:17",
+          "journey_day": 1,
+          "distance_km": 9.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "TNA",
+          "station_name": "Thane",
+          "scheduled_arrival": "16:33",
+          "scheduled_departure": "16:35",
+          "journey_day": 1,
+          "distance_km": 33.3
+        },
+        {
+          "sequence": 4,
+          "station_code": "KYN",
+          "station_name": "Kalyan Junction",
+          "scheduled_arrival": "16:48",
+          "scheduled_departure": "16:50",
+          "journey_day": 1,
+          "distance_km": 53.5
+        },
+        {
+          "sequence": 5,
+          "station_code": "PUNE",
+          "station_name": "Pune Junction",
+          "scheduled_arrival": "19:10",
+          "scheduled_departure": "19:15",
+          "journey_day": 1,
+          "distance_km": 191.6
+        },
+        {
+          "sequence": 6,
+          "station_code": "DD",
+          "station_name": "Daund Junction",
+          "scheduled_arrival": "20:13",
+          "scheduled_departure": "20:15",
+          "journey_day": 1,
+          "distance_km": 267.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "KWV",
+          "station_name": "Kurduvadi Junction",
+          "scheduled_arrival": "21:28",
+          "scheduled_departure": "21:30",
+          "journey_day": 1,
+          "distance_km": 375.2
+        },
+        {
+          "sequence": 8,
+          "station_code": "SUR",
+          "station_name": "Solapur",
+          "scheduled_arrival": "22:40",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 454.0
+        }
+      ]
+    },
+    "22226": {
+      "train_number": "22226",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22225_22226.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "SUR",
+          "station_name": "Solapur",
+          "scheduled_arrival": null,
+          "scheduled_departure": "06:05",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "KWV",
+          "station_name": "Kurduvadi Junction",
+          "scheduled_arrival": "06:53",
+          "scheduled_departure": "06:55",
+          "journey_day": 1,
+          "distance_km": 78.8
+        },
+        {
+          "sequence": 3,
+          "station_code": "DD",
+          "station_name": "Daund Junction",
+          "scheduled_arrival": "08:08",
+          "scheduled_departure": "08:10",
+          "journey_day": 1,
+          "distance_km": 187.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "PUNE",
+          "station_name": "Pune Junction",
+          "scheduled_arrival": "09:15",
+          "scheduled_departure": "09:20",
+          "journey_day": 1,
+          "distance_km": 262.4
+        },
+        {
+          "sequence": 5,
+          "station_code": "KYN",
+          "station_name": "Kalyan Junction",
+          "scheduled_arrival": "11:33",
+          "scheduled_departure": "11:35",
+          "journey_day": 1,
+          "distance_km": 400.5
+        },
+        {
+          "sequence": 6,
+          "station_code": "TNA",
+          "station_name": "Thane",
+          "scheduled_arrival": "11:50",
+          "scheduled_departure": "11:52",
+          "journey_day": 1,
+          "distance_km": 420.7
+        },
+        {
+          "sequence": 7,
+          "station_code": "DR",
+          "station_name": "Dadar Central",
+          "scheduled_arrival": "12:12",
+          "scheduled_departure": "12:14",
+          "journey_day": 1,
+          "distance_km": 445.0
+        },
+        {
+          "sequence": 8,
+          "station_code": "CSMT",
+          "station_name": "Mumbai CSMT",
+          "scheduled_arrival": "12:35",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 454.0
+        }
+      ]
+    },
+    "22301": {
+      "train_number": "22301",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22301_22302.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "HWH",
+          "station_name": "Howrah Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "05:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": "BHP",
+          "station_name": "Bolpur Shantiniketan",
+          "scheduled_arrival": "07:25",
+          "scheduled_departure": "07:27",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": "MLDT",
+          "station_name": "Malda Town",
+          "scheduled_arrival": "10:22",
+          "scheduled_departure": "10:25",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": "BOE",
+          "station_name": "Barsoi Junction",
+          "scheduled_arrival": "11:28",
+          "scheduled_departure": "11:30",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": "KNE",
+          "station_name": "Kishanganj",
+          "scheduled_arrival": "12:15",
+          "scheduled_departure": "12:17",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": "NJP",
+          "station_name": "New Jalpaiguri Junction",
+          "scheduled_arrival": "13:30",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22302": {
+      "train_number": "22302",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22301_22302.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "NJP",
+          "station_name": "New Jalpaiguri Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "14:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": "KNE",
+          "station_name": "Kishanganj",
+          "scheduled_arrival": "15:46",
+          "scheduled_departure": "15:48",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": "BOE",
+          "station_name": "Barsoi Junction",
+          "scheduled_arrival": "16:28",
+          "scheduled_departure": "16:30",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": "MLDT",
+          "station_name": "Malda Town",
+          "scheduled_arrival": "17:45",
+          "scheduled_departure": "17:48",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": "BHP",
+          "station_name": "Bolpur Shantiniketan",
+          "scheduled_arrival": "20:03",
+          "scheduled_departure": "20:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": "HWH",
+          "station_name": "Howrah Junction",
+          "scheduled_arrival": "22:30",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22435": {
+      "train_number": "22435",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22435_22436.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "BSB",
+          "station_name": "Varanasi Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "15:00",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "PRYJ",
+          "station_name": "Prayagraj Junction",
+          "scheduled_arrival": "16:30",
+          "scheduled_departure": "16:32",
+          "journey_day": 1,
+          "distance_km": 124.2
+        },
+        {
+          "sequence": 3,
+          "station_code": "CNB",
+          "station_name": "Kanpur Central",
+          "scheduled_arrival": "18:30",
+          "scheduled_departure": "18:32",
+          "journey_day": 1,
+          "distance_km": 318.7
+        },
+        {
+          "sequence": 4,
+          "station_code": "NDLS",
+          "station_name": "New Delhi",
+          "scheduled_arrival": "23:00",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 759.0
+        }
+      ]
+    },
+    "22436": {
+      "train_number": "22436",
+      "source_name": "TRACKSIDE_GTFS_WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://github.com/TracksideTransport/Indian-Railways-GTFS/blob/main/data/timetables/22435_22436.csv",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "NDLS",
+          "station_name": "New Delhi",
+          "scheduled_arrival": null,
+          "scheduled_departure": "06:00",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "CNB",
+          "station_name": "Kanpur Central",
+          "scheduled_arrival": "10:08",
+          "scheduled_departure": "10:10",
+          "journey_day": 1,
+          "distance_km": 440.2
+        },
+        {
+          "sequence": 3,
+          "station_code": "PRYJ",
+          "station_name": "Prayagraj Junction",
+          "scheduled_arrival": "12:08",
+          "scheduled_departure": "12:10",
+          "journey_day": 1,
+          "distance_km": 634.7
+        },
+        {
+          "sequence": 4,
+          "station_code": "BSB",
+          "station_name": "Varanasi Junction",
+          "scheduled_arrival": "14:00",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 759.0
+        }
+      ]
+    },
+    "26471": {
+      "train_number": "26471",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Bikaner%E2%80%93Delhi_Cantonment_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "BKN",
+          "station_name": "Bikaner Jn",
+          "scheduled_arrival": null,
+          "scheduled_departure": "05:40",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "SDGH",
+          "station_name": "Shri Dungargarh",
+          "scheduled_arrival": "06:29",
+          "scheduled_departure": "06:31",
+          "journey_day": 1,
+          "distance_km": 73.1
+        },
+        {
+          "sequence": 3,
+          "station_code": "RTGH",
+          "station_name": "Ratangarh Jn",
+          "scheduled_arrival": "07:10",
+          "scheduled_departure": "07:12",
+          "journey_day": 1,
+          "distance_km": 137.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "CUR",
+          "station_name": "Churu Jn",
+          "scheduled_arrival": "07:45",
+          "scheduled_departure": "07:50",
+          "journey_day": 1,
+          "distance_km": 179.9
+        },
+        {
+          "sequence": 5,
+          "station_code": "SDLP",
+          "station_name": "Sadulpur Jn",
+          "scheduled_arrival": "08:35",
+          "scheduled_departure": "08:37",
+          "journey_day": 1,
+          "distance_km": 237.7
+        },
+        {
+          "sequence": 6,
+          "station_code": "LHU",
+          "station_name": "Loharu Jn",
+          "scheduled_arrival": "09:15",
+          "scheduled_departure": "09:17",
+          "journey_day": 1,
+          "distance_km": 287.6
+        },
+        {
+          "sequence": 7,
+          "station_code": "MHRG",
+          "station_name": "Mahendragarh",
+          "scheduled_arrival": "09:47",
+          "scheduled_departure": "09:49",
+          "journey_day": 1,
+          "distance_km": 328.5
+        },
+        {
+          "sequence": 8,
+          "station_code": "GGN",
+          "station_name": "Gurgaon",
+          "scheduled_arrival": "11:20",
+          "scheduled_departure": "11:22",
+          "journey_day": 1,
+          "distance_km": 430.1
+        },
+        {
+          "sequence": 9,
+          "station_code": "DEC",
+          "station_name": "Delhi Cantt.",
+          "scheduled_arrival": "11:55",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 447.1
+        }
+      ]
+    },
+    "26472": {
+      "train_number": "26472",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Bikaner%E2%80%93Delhi_Cantonment_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "DEC",
+          "station_name": "Delhi Cantt.",
+          "scheduled_arrival": null,
+          "scheduled_departure": "16:45",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "GGN",
+          "station_name": "Gurgaon",
+          "scheduled_arrival": "17:02",
+          "scheduled_departure": "17:04",
+          "journey_day": 1,
+          "distance_km": 17.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "MHRG",
+          "station_name": "Mahendragarh",
+          "scheduled_arrival": "18:29",
+          "scheduled_departure": "18:31",
+          "journey_day": 1,
+          "distance_km": 118.7
+        },
+        {
+          "sequence": 4,
+          "station_code": "LHU",
+          "station_name": "Loharu Jn",
+          "scheduled_arrival": "18:59",
+          "scheduled_departure": "19:01",
+          "journey_day": 1,
+          "distance_km": 159.5
+        },
+        {
+          "sequence": 5,
+          "station_code": "SDLP",
+          "station_name": "Sadulpur Jn",
+          "scheduled_arrival": "19:35",
+          "scheduled_departure": "19:37",
+          "journey_day": 1,
+          "distance_km": 209.4
+        },
+        {
+          "sequence": 6,
+          "station_code": "CUR",
+          "station_name": "Churu Jn",
+          "scheduled_arrival": "20:20",
+          "scheduled_departure": "20:25",
+          "journey_day": 1,
+          "distance_km": 267.2
+        },
+        {
+          "sequence": 7,
+          "station_code": "RTGH",
+          "station_name": "Ratangarh Jn",
+          "scheduled_arrival": "20:58",
+          "scheduled_departure": "21:00",
+          "journey_day": 1,
+          "distance_km": 310.1
+        },
+        {
+          "sequence": 8,
+          "station_code": "SDGH",
+          "station_name": "Shri Dungargarh",
+          "scheduled_arrival": "21:41",
+          "scheduled_departure": "21:43",
+          "journey_day": 1,
+          "distance_km": 374.0
+        },
+        {
+          "sequence": 9,
+          "station_code": "BKN",
+          "station_name": "Bikaner Jn",
+          "scheduled_arrival": "23:05",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 447.1
+        }
+      ]
+    },
+    "26501": {
+      "train_number": "26501",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Gorakhpur%E2%80%93Patliputra_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Patliputra",
+          "scheduled_arrival": null,
+          "scheduled_departure": "15:30",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Hajipur Junction",
+          "scheduled_arrival": "16:08",
+          "scheduled_departure": "16:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Muzaffarpur Junction (Loco reversal)",
+          "scheduled_arrival": "17:00",
+          "scheduled_departure": "17:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Bapudham Motihari",
+          "scheduled_arrival": "18:23",
+          "scheduled_departure": "18:25",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Sagauli Junction",
+          "scheduled_arrival": "18:43",
+          "scheduled_departure": "18:45",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Bettiah",
+          "scheduled_arrival": "19:00",
+          "scheduled_departure": "19:02",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Narkatiaganj Junction",
+          "scheduled_arrival": "19:33",
+          "scheduled_departure": "19:35",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Bagaha",
+          "scheduled_arrival": "20:02",
+          "scheduled_departure": "20:04",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Kaptanganj Junction",
+          "scheduled_arrival": "21:38",
+          "scheduled_departure": "21:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Gorakhpur Junction",
+          "scheduled_arrival": "22:30",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "26502": {
+      "train_number": "26502",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Gorakhpur%E2%80%93Patliputra_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Gorakhpur Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "05:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Kaptanganj Junction",
+          "scheduled_arrival": "06:24",
+          "scheduled_departure": "06:26",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Bagaha",
+          "scheduled_arrival": "07:30",
+          "scheduled_departure": "07:32",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Narkatiaganj Junction",
+          "scheduled_arrival": "08:03",
+          "scheduled_departure": "08:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Bettiah",
+          "scheduled_arrival": "08:35",
+          "scheduled_departure": "08:37",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Sagauli Junction",
+          "scheduled_arrival": "08:50",
+          "scheduled_departure": "08:52",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Bapudham Motihari",
+          "scheduled_arrival": "09:08",
+          "scheduled_departure": "09:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Muzaffarpur Junction (Loco reversal)",
+          "scheduled_arrival": "10:50",
+          "scheduled_departure": "10:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Hajipur Junction",
+          "scheduled_arrival": "11:40",
+          "scheduled_departure": "11:42",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Patliputra",
+          "scheduled_arrival": "12:45",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22309": {
+      "train_number": "22309",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Jamalpur_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Howrah Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "07:45",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Bolpur Shantiniketan",
+          "scheduled_arrival": "09:13",
+          "scheduled_departure": "09:15",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Rampurhat Junction",
+          "scheduled_arrival": "10:00",
+          "scheduled_departure": "10:02",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Dumka",
+          "scheduled_arrival": "11:03",
+          "scheduled_departure": "11:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Nonihat Bhaturia",
+          "scheduled_arrival": "11:25",
+          "scheduled_departure": "11:27",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Hansdiha",
+          "scheduled_arrival": "11:46",
+          "scheduled_departure": "11:48",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Mandar Hill",
+          "scheduled_arrival": "12:12",
+          "scheduled_departure": "12:14",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Barahat Junction",
+          "scheduled_arrival": "12:27",
+          "scheduled_departure": "12:29",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Bhagalpur Junction",
+          "scheduled_arrival": "13:03",
+          "scheduled_departure": "13:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Jamalpur Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "14:15",
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22310": {
+      "train_number": "22310",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Jamalpur_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Jamalpur Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "15:30",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Bhagalpur Junction",
+          "scheduled_arrival": "16:05",
+          "scheduled_departure": "16:07",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Barahat Junction",
+          "scheduled_arrival": "16:41",
+          "scheduled_departure": "16:43",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Mandar Hill",
+          "scheduled_arrival": "16:57",
+          "scheduled_departure": "16:59",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Hansdiha",
+          "scheduled_arrival": "17:20",
+          "scheduled_departure": "17:22",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Nonihat Bhaturia",
+          "scheduled_arrival": "17:35",
+          "scheduled_departure": "17:37",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Dumka",
+          "scheduled_arrival": "18:15",
+          "scheduled_departure": "18:17",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Rampurhat Junction",
+          "scheduled_arrival": "19:07",
+          "scheduled_departure": "19:09",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Bolpur Shantiniketan",
+          "scheduled_arrival": "19:45",
+          "scheduled_departure": "19:47",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Howrah Junction",
+          "scheduled_arrival": "22:05",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "27575": {
+      "train_number": "27575",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Kamakhya_Vande_Bharat_Sleeper_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Howrah Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "18:20",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Bandel Junction",
+          "scheduled_arrival": "18:56",
+          "scheduled_departure": "18:58",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Nabadwip Dham",
+          "scheduled_arrival": "19:36",
+          "scheduled_departure": "19:38",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Katwa Junction",
+          "scheduled_arrival": "20:03",
+          "scheduled_departure": "20:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Azimganj Junction",
+          "scheduled_arrival": "20:50",
+          "scheduled_departure": "20:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "New Farakka Junction",
+          "scheduled_arrival": "21:48",
+          "scheduled_departure": "21:50",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Malda Town",
+          "scheduled_arrival": "22:50",
+          "scheduled_departure": "23:00",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Aluabari Road Junction",
+          "scheduled_arrival": "00:58",
+          "scheduled_departure": "01:00",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "New Jalpaiguri Junction",
+          "scheduled_arrival": "01:40",
+          "scheduled_departure": "01:50",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Jalpaiguri Road",
+          "scheduled_arrival": "02:20",
+          "scheduled_departure": "02:22",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 11,
+          "station_code": null,
+          "station_name": "New Cooch Behar Junction",
+          "scheduled_arrival": "03:30",
+          "scheduled_departure": "03:32",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 12,
+          "station_code": null,
+          "station_name": "New Alipurduar",
+          "scheduled_arrival": "03:48",
+          "scheduled_departure": "03:50",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 13,
+          "station_code": null,
+          "station_name": "New Bongaigaon Junction",
+          "scheduled_arrival": "05:20",
+          "scheduled_departure": "05:22",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 14,
+          "station_code": null,
+          "station_name": "Rangiya Junction",
+          "scheduled_arrival": "06:50",
+          "scheduled_departure": "06:52",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 15,
+          "station_code": null,
+          "station_name": "Kamakhya Junction",
+          "scheduled_arrival": "08:20",
+          "scheduled_departure": null,
+          "journey_day": 2,
+          "distance_km": null
+        }
+      ]
+    },
+    "27576": {
+      "train_number": "27576",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Kamakhya_Vande_Bharat_Sleeper_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Kamakhya Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "18:15",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Rangiya Junction",
+          "scheduled_arrival": "18:48",
+          "scheduled_departure": "18:50",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "New Bongaigaon Junction",
+          "scheduled_arrival": "20:08",
+          "scheduled_departure": "20:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "New Alipurduar",
+          "scheduled_arrival": "21:23",
+          "scheduled_departure": "21:25",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "New Cooch Behar Junction",
+          "scheduled_arrival": "21:40",
+          "scheduled_departure": "21:42",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Jalpaiguri Road",
+          "scheduled_arrival": "22:55",
+          "scheduled_departure": "22:57",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "New Jalpaiguri Junction",
+          "scheduled_arrival": "23:30",
+          "scheduled_departure": "23:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Aluabari Road Junction",
+          "scheduled_arrival": "00:22",
+          "scheduled_departure": "00:24",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Malda Town",
+          "scheduled_arrival": "03:25",
+          "scheduled_departure": "03:35",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "New Farakka Junction",
+          "scheduled_arrival": "04:05",
+          "scheduled_departure": "04:07",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 11,
+          "station_code": null,
+          "station_name": "Azimganj Junction",
+          "scheduled_arrival": "04:57",
+          "scheduled_departure": "05:02",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 12,
+          "station_code": null,
+          "station_name": "Katwa Junction",
+          "scheduled_arrival": "05:46",
+          "scheduled_departure": "05:48",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 13,
+          "station_code": null,
+          "station_name": "Nabadwip Dham",
+          "scheduled_arrival": "06:13",
+          "scheduled_departure": "06:15",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 14,
+          "station_code": null,
+          "station_name": "Bandel Junction",
+          "scheduled_arrival": "06:58",
+          "scheduled_departure": "07:00",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 15,
+          "station_code": null,
+          "station_name": "Howrah Junction",
+          "scheduled_arrival": "08:15",
+          "scheduled_departure": null,
+          "journey_day": 2,
+          "distance_km": null
+        }
+      ]
+    },
+    "26481": {
+      "train_number": "26481",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Jodhpur%E2%80%93Delhi_Cantonment_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "JU",
+          "station_name": "Jodhpur",
+          "scheduled_arrival": null,
+          "scheduled_departure": "05:30",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "MTD",
+          "station_name": "Merta Road Jn",
+          "scheduled_arrival": "06:36",
+          "scheduled_departure": "06:38",
+          "journey_day": 1,
+          "distance_km": 105.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "DNA",
+          "station_name": "Degana Jn",
+          "scheduled_arrival": "07:06",
+          "scheduled_departure": "07:08",
+          "journey_day": 1,
+          "distance_km": 149.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "MKN",
+          "station_name": "Makrana Jn",
+          "scheduled_arrival": "07:37",
+          "scheduled_departure": "07:39",
+          "journey_day": 1,
+          "distance_km": 193.0
+        },
+        {
+          "sequence": 5,
+          "station_code": "FL",
+          "station_name": "Phulera Jn",
+          "scheduled_arrival": "08:35",
+          "scheduled_departure": "08:37",
+          "journey_day": 1,
+          "distance_km": 258.0
+        },
+        {
+          "sequence": 6,
+          "station_code": "JP",
+          "station_name": "Jaipur Jn",
+          "scheduled_arrival": "09:20",
+          "scheduled_departure": "09:25",
+          "journey_day": 1,
+          "distance_km": 313.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "GADJ",
+          "station_name": "Gandhinagar Jaipur",
+          "scheduled_arrival": "09:34",
+          "scheduled_departure": "09:36",
+          "journey_day": 1,
+          "distance_km": 318.0
+        },
+        {
+          "sequence": 8,
+          "station_code": "AWR",
+          "station_name": "Alwar Jn",
+          "scheduled_arrival": "11:13",
+          "scheduled_departure": "11:15",
+          "journey_day": 1,
+          "distance_km": 464.0
+        },
+        {
+          "sequence": 9,
+          "station_code": "RE",
+          "station_name": "Rewari Jn",
+          "scheduled_arrival": "12:13",
+          "scheduled_departure": "12:15",
+          "journey_day": 1,
+          "distance_km": 538.0
+        },
+        {
+          "sequence": 10,
+          "station_code": "GGN",
+          "station_name": "Gurgaon",
+          "scheduled_arrival": "12:55",
+          "scheduled_departure": "12:57",
+          "journey_day": 1,
+          "distance_km": 589.0
+        },
+        {
+          "sequence": 11,
+          "station_code": "DEC",
+          "station_name": "Delhi Cantt.",
+          "scheduled_arrival": "13:30",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 605.0
+        }
+      ]
+    },
+    "26482": {
+      "train_number": "26482",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Jodhpur%E2%80%93Delhi_Cantonment_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "DEC",
+          "station_name": "Delhi Cantt.",
+          "scheduled_arrival": null,
+          "scheduled_departure": "15:10",
+          "journey_day": 1,
+          "distance_km": 0.0
+        },
+        {
+          "sequence": 2,
+          "station_code": "GGN",
+          "station_name": "Gurgaon",
+          "scheduled_arrival": "15:24",
+          "scheduled_departure": "15:26",
+          "journey_day": 1,
+          "distance_km": 17.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "RE",
+          "station_name": "Rewari Jn",
+          "scheduled_arrival": "16:20",
+          "scheduled_departure": "16:22",
+          "journey_day": 1,
+          "distance_km": 69.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "AWR",
+          "station_name": "Alwar Jn",
+          "scheduled_arrival": "17:08",
+          "scheduled_departure": "17:10",
+          "journey_day": 1,
+          "distance_km": 143.0
+        },
+        {
+          "sequence": 5,
+          "station_code": "GADJ",
+          "station_name": "Gandhinagar Jaipur",
+          "scheduled_arrival": "18:37",
+          "scheduled_departure": "18:39",
+          "journey_day": 1,
+          "distance_km": 288.0
+        },
+        {
+          "sequence": 6,
+          "station_code": "JP",
+          "station_name": "Jaipur Jn",
+          "scheduled_arrival": "19:00",
+          "scheduled_departure": "19:05",
+          "journey_day": 1,
+          "distance_km": 294.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "FL",
+          "station_name": "Phulera Jn",
+          "scheduled_arrival": "19:58",
+          "scheduled_departure": "20:00",
+          "journey_day": 1,
+          "distance_km": 348.0
+        },
+        {
+          "sequence": 8,
+          "station_code": "MKN",
+          "station_name": "Makrana Jn",
+          "scheduled_arrival": "20:43",
+          "scheduled_departure": "20:45",
+          "journey_day": 1,
+          "distance_km": 413.0
+        },
+        {
+          "sequence": 9,
+          "station_code": "DNA",
+          "station_name": "Degana Jn",
+          "scheduled_arrival": "21:13",
+          "scheduled_departure": "21:15",
+          "journey_day": 1,
+          "distance_km": 457.0
+        },
+        {
+          "sequence": 10,
+          "station_code": "MTD",
+          "station_name": "Merta Road Jn",
+          "scheduled_arrival": "21:42",
+          "scheduled_departure": "21:44",
+          "journey_day": 1,
+          "distance_km": 501.0
+        },
+        {
+          "sequence": 11,
+          "station_code": "JU",
+          "station_name": "Jodhpur",
+          "scheduled_arrival": "23:20",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 605.0
+        }
+      ]
+    },
+    "26301": {
+      "train_number": "26301",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Jogbani%E2%80%93Danapur_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Jogbani",
+          "scheduled_arrival": null,
+          "scheduled_departure": "03:30",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Forbesganj Junction",
+          "scheduled_arrival": "03:35",
+          "scheduled_departure": "03:37",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Arariya Court Junction",
+          "scheduled_arrival": "04:00",
+          "scheduled_departure": "04:02",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Purnia Junction (Reversal)",
+          "scheduled_arrival": "04:30",
+          "scheduled_departure": "04:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Banmankhi Junction",
+          "scheduled_arrival": "05:12",
+          "scheduled_departure": "05:14",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Dauram Madhpura",
+          "scheduled_arrival": "05:43",
+          "scheduled_departure": "05:45",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Saharsa Junction (Reversal)",
+          "scheduled_arrival": "06:10",
+          "scheduled_departure": "06:20",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Khagaria Junction",
+          "scheduled_arrival": "07:25",
+          "scheduled_departure": "07:27",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Salauna",
+          "scheduled_arrival": "07:49",
+          "scheduled_departure": "07:51",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Hasanpur Road",
+          "scheduled_arrival": "08:04",
+          "scheduled_departure": "08:06",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 11,
+          "station_code": null,
+          "station_name": "Samastipur Junction",
+          "scheduled_arrival": "08:40",
+          "scheduled_departure": "08:42",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 12,
+          "station_code": null,
+          "station_name": "Muzaffarpur Junction",
+          "scheduled_arrival": "09:40",
+          "scheduled_departure": "09:45",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 13,
+          "station_code": null,
+          "station_name": "Hajipur Junction",
+          "scheduled_arrival": "10:31",
+          "scheduled_departure": "10:33",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 14,
+          "station_code": null,
+          "station_name": "Danapur",
+          "scheduled_arrival": "11:40",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "26302": {
+      "train_number": "26302",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Jogbani%E2%80%93Danapur_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Danapur",
+          "scheduled_arrival": null,
+          "scheduled_departure": "17:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Hajipur Junction",
+          "scheduled_arrival": "18:03",
+          "scheduled_departure": "18:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Muzaffarpur Junction",
+          "scheduled_arrival": "18:45",
+          "scheduled_departure": "18:50",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Samastipur Junction",
+          "scheduled_arrival": "19:38",
+          "scheduled_departure": "19:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Hasanpur Road",
+          "scheduled_arrival": "20:18",
+          "scheduled_departure": "20:20",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Salauna",
+          "scheduled_arrival": "20:36",
+          "scheduled_departure": "20:38",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Khagaria Junction",
+          "scheduled_arrival": "21:10",
+          "scheduled_departure": "21:12",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 8,
+          "station_code": null,
+          "station_name": "Saharsa Junction (Reversal)",
+          "scheduled_arrival": "22:00",
+          "scheduled_departure": "22:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 9,
+          "station_code": null,
+          "station_name": "Dauram Madhpura",
+          "scheduled_arrival": "22:39",
+          "scheduled_departure": "22:41",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 10,
+          "station_code": null,
+          "station_name": "Banmankhi Junction",
+          "scheduled_arrival": "23:08",
+          "scheduled_departure": "23:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 11,
+          "station_code": null,
+          "station_name": "Purnia Junction (Reversal)",
+          "scheduled_arrival": "23:40",
+          "scheduled_departure": "23:50",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 12,
+          "station_code": null,
+          "station_name": "Arariya Court Junction",
+          "scheduled_arrival": "00:18",
+          "scheduled_departure": "00:20",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 13,
+          "station_code": null,
+          "station_name": "Forbesganj Junction",
+          "scheduled_arrival": "00:48",
+          "scheduled_departure": "00:50",
+          "journey_day": 2,
+          "distance_km": null
+        },
+        {
+          "sequence": 14,
+          "station_code": null,
+          "station_name": "Jogbani",
+          "scheduled_arrival": "01:20",
+          "scheduled_departure": null,
+          "journey_day": 2,
+          "distance_km": null
+        }
+      ]
+    },
+    "22545": {
+      "train_number": "22545",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Lucknow%E2%80%93Dehradun_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "LJN",
+          "station_name": "Lucknow Jn (NER)",
+          "scheduled_arrival": null,
+          "scheduled_departure": "05:15",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": "SPN",
+          "station_name": "Shahjahanpur Jn",
+          "scheduled_arrival": "07:34",
+          "scheduled_departure": "07:36",
+          "journey_day": 1,
+          "distance_km": 165.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "BE",
+          "station_name": "Bareilly Jn",
+          "scheduled_arrival": "08:30",
+          "scheduled_departure": "08:32",
+          "journey_day": 1,
+          "distance_km": 236.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "MB",
+          "station_name": "Moradabad Jn",
+          "scheduled_arrival": "09:47",
+          "scheduled_departure": "09:52",
+          "journey_day": 1,
+          "distance_km": 325.0
+        },
+        {
+          "sequence": 5,
+          "station_code": "NBD",
+          "station_name": "Najibabad Jn",
+          "scheduled_arrival": "11:08",
+          "scheduled_departure": "11:10",
+          "journey_day": 1,
+          "distance_km": 424.0
+        },
+        {
+          "sequence": 6,
+          "station_code": "HW",
+          "station_name": "Haridwar",
+          "scheduled_arrival": "12:05",
+          "scheduled_departure": "12:10",
+          "journey_day": 1,
+          "distance_km": 493.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "DDN",
+          "station_name": "Dehradun",
+          "scheduled_arrival": "13:40",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 545.0
+        }
+      ]
+    },
+    "22546": {
+      "train_number": "22546",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Lucknow%E2%80%93Dehradun_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": "DDN",
+          "station_name": "Dehradun",
+          "scheduled_arrival": null,
+          "scheduled_departure": "14:25",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": "HW",
+          "station_name": "Haridwar",
+          "scheduled_arrival": "15:31",
+          "scheduled_departure": "15:36",
+          "journey_day": 1,
+          "distance_km": 52.0
+        },
+        {
+          "sequence": 3,
+          "station_code": "NBD",
+          "station_name": "Najibabad Jn",
+          "scheduled_arrival": "16:21",
+          "scheduled_departure": "16:23",
+          "journey_day": 1,
+          "distance_km": 121.0
+        },
+        {
+          "sequence": 4,
+          "station_code": "MB",
+          "station_name": "Moradabad Jn",
+          "scheduled_arrival": "17:38",
+          "scheduled_departure": "17:43",
+          "journey_day": 1,
+          "distance_km": 219.0
+        },
+        {
+          "sequence": 5,
+          "station_code": "BE",
+          "station_name": "Bareilly Jn",
+          "scheduled_arrival": "18:57",
+          "scheduled_departure": "18:59",
+          "journey_day": 1,
+          "distance_km": 310.0
+        },
+        {
+          "sequence": 6,
+          "station_code": "SPN",
+          "station_name": "Shahjahanpur Jn",
+          "scheduled_arrival": "20:04",
+          "scheduled_departure": "20:06",
+          "journey_day": 1,
+          "distance_km": 380.0
+        },
+        {
+          "sequence": 7,
+          "station_code": "LJN",
+          "station_name": "Lucknow Jn (NER)",
+          "scheduled_arrival": "22:40",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": 545.0
+        }
+      ]
+    },
+    "22489": {
+      "train_number": "22489",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Meerut_City%E2%80%93Varanasi_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Varanasi Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "09:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Ayodhya Dham Junction",
+          "scheduled_arrival": "11:40",
+          "scheduled_departure": "11:42",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Lucknow Charbagh",
+          "scheduled_arrival": "13:40",
+          "scheduled_departure": "13:50",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Bareilly Junction",
+          "scheduled_arrival": "17:13",
+          "scheduled_departure": "17:15",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Moradabad Junction",
+          "scheduled_arrival": "18:50",
+          "scheduled_departure": "18:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Hapur Junction",
+          "scheduled_arrival": "20:10",
+          "scheduled_departure": "20:12",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Meerut City Junction",
+          "scheduled_arrival": "21:05",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22490": {
+      "train_number": "22490",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Meerut_City%E2%80%93Varanasi_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Meerut City Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "06:35",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Hapur Junction",
+          "scheduled_arrival": "07:08",
+          "scheduled_departure": "07:10",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Moradabad Junction",
+          "scheduled_arrival": "08:35",
+          "scheduled_departure": "08:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Bareilly Junction",
+          "scheduled_arrival": "10:04",
+          "scheduled_departure": "10:06",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Lucknow Charbagh",
+          "scheduled_arrival": "13:45",
+          "scheduled_departure": "13:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Ayodhya Dham Junction",
+          "scheduled_arrival": "15:53",
+          "scheduled_departure": "15:55",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Varanasi Junction",
+          "scheduled_arrival": "18:25",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22345": {
+      "train_number": "22345",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Patna%E2%80%93Gomti_Nagar_%28Lucknow%29_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Patna Junction",
+          "scheduled_arrival": null,
+          "scheduled_departure": "06:05",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Ara Junction",
+          "scheduled_arrival": "06:38",
+          "scheduled_departure": "06:40",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Buxar",
+          "scheduled_arrival": "07:18",
+          "scheduled_departure": "07:20",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Pandit Deen Dayal Upadhyaya Junction",
+          "scheduled_arrival": "08:30",
+          "scheduled_departure": "08:35",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Varanasi Junction",
+          "scheduled_arrival": "09:27",
+          "scheduled_departure": "09:32",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Ayodhya Dham Junction",
+          "scheduled_arrival": "12:10",
+          "scheduled_departure": "12:15",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Gomti Nagar",
+          "scheduled_arrival": "14:35",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    },
+    "22346": {
+      "train_number": "22346",
+      "source_name": "WIKIPEDIA_CC_BY_SA",
+      "source_url": "https://en.wikipedia.org/wiki/Patna%E2%80%93Gomti_Nagar_%28Lucknow%29_Vande_Bharat_Express",
+      "license": "CC BY-SA 4.0",
+      "verification_status": "VERIFIED_COMMUNITY_TIMETABLE",
+      "stops": [
+        {
+          "sequence": 1,
+          "station_code": null,
+          "station_name": "Gomti Nagar",
+          "scheduled_arrival": null,
+          "scheduled_departure": "15:20",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 2,
+          "station_code": null,
+          "station_name": "Ayodhya Dham Junction",
+          "scheduled_arrival": "17:15",
+          "scheduled_departure": "17:20",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 3,
+          "station_code": null,
+          "station_name": "Varanasi Junction",
+          "scheduled_arrival": "19:55",
+          "scheduled_departure": "20:00",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 4,
+          "station_code": null,
+          "station_name": "Pandit Deen Dayal Upadhyaya Junction",
+          "scheduled_arrival": "20:45",
+          "scheduled_departure": "20:50",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 5,
+          "station_code": null,
+          "station_name": "Buxar",
+          "scheduled_arrival": "21:47",
+          "scheduled_departure": "21:49",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 6,
+          "station_code": null,
+          "station_name": "Ara Junction",
+          "scheduled_arrival": "22:33",
+          "scheduled_departure": "22:35",
+          "journey_day": 1,
+          "distance_km": null
+        },
+        {
+          "sequence": 7,
+          "station_code": null,
+          "station_name": "Patna Junction",
+          "scheduled_arrival": "23:45",
+          "scheduled_departure": null,
+          "journey_day": 1,
+          "distance_km": null
+        }
+      ]
+    }
+  }
+}

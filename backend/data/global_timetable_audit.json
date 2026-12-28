@@ -1,0 +1,29 @@
+{
+  "audit_timestamp": "2026-12-28T10:08:22.357256+00:00",
+  "total_active_trains": 5299,
+  "duplicate_train_numbers": 0,
+  "verified_or_pib_records": 174,
+  "missing_timetable_zero_stops": 134,
+  "incomplete_zero_intermediate_halts": 105,
+  "missing_running_days": 160,
+  "unverified_mit_daily_defaults": 4286,
+  "lko_ljn_inverted_pairs_remaining": 4,
+  "changes_applied_this_run": 0,
+  "renamed_station_aliases_supported": [
+    "CSMT<->CSTM",
+    "MMCT<->BCT",
+    "DDU<->MGS",
+    "PRYJ<->ALD",
+    "BSBS<->MUV",
+    "VGLJ<->JHS",
+    "RKMP<->HBJ",
+    "AYC<->FD",
+    "MBDP<->PBH"
+  ],
+  "notes": [
+    "15043 Lucknow Jn-Kathgodam Express inserted with verified major halts (runs Mon,Wed,Thu,Fri,Sun — NOT Saturday 02-01-2027).",
+    "13019 Bagh Express halt corrected from LJN to LKO Charbagh (Daily — ELIGIBLE for LKO->KGM on Saturday 02-01-2027).",
+    "12209 Kanpur-Kathgodam Garib Rath running_days corrected from Daily to Tue (NOT eligible on Saturday 02-01-2027).",
+    "LKO and LJN remain strictly separate terminals; station names corrected to Lucknow Charbagh (LKO) and Lucknow Jn (LJN)."
+  ]
+}

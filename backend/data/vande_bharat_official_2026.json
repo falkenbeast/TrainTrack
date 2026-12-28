@@ -1,0 +1,1651 @@
+{
+  "source": "Press Information Bureau (PIB), Ministry of Railways, Government of India",
+  "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288381",
+  "prid": 2288381,
+  "release_date": "2026-07-23",
+  "chair_car_pairs": 81,
+  "sleeper_pairs": 1,
+  "total_services": 164,
+  "services": [
+    {
+      "train_number": "22435",
+      "pair_sn": 1,
+      "pair_numbers": "22435/22436",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Varanasi - New Delhi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Varanasi",
+      "destination_name": "New Delhi"
+    },
+    {
+      "train_number": "22436",
+      "pair_sn": 1,
+      "pair_numbers": "22435/22436",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Varanasi - New Delhi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Delhi",
+      "destination_name": "Varanasi"
+    },
+    {
+      "train_number": "22439",
+      "pair_sn": 2,
+      "pair_numbers": "22439/22440",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "New Delhi - Sri Mata Vaishno Devi Katra Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Delhi",
+      "destination_name": "Sri Mata Vaishno Devi Katra"
+    },
+    {
+      "train_number": "22440",
+      "pair_sn": 2,
+      "pair_numbers": "22439/22440",
+      "direction": "PAIR_REVERSE",
+      "train_name": "New Delhi - Sri Mata Vaishno Devi Katra Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Sri Mata Vaishno Devi Katra",
+      "destination_name": "New Delhi"
+    },
+    {
+      "train_number": "20901",
+      "pair_sn": 3,
+      "pair_numbers": "20901/20902",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Mumbai Central - Gandhinagar Capital Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Mumbai Central",
+      "destination_name": "Gandhinagar Capital"
+    },
+    {
+      "train_number": "20902",
+      "pair_sn": 3,
+      "pair_numbers": "20901/20902",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Mumbai Central - Gandhinagar Capital Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Gandhinagar Capital",
+      "destination_name": "Mumbai Central"
+    },
+    {
+      "train_number": "22447",
+      "pair_sn": 4,
+      "pair_numbers": "22447/22448",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "New Delhi \u2013 Amb Andura Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Delhi",
+      "destination_name": "Amb Andura"
+    },
+    {
+      "train_number": "22448",
+      "pair_sn": 4,
+      "pair_numbers": "22447/22448",
+      "direction": "PAIR_REVERSE",
+      "train_name": "New Delhi \u2013 Amb Andura Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Amb Andura",
+      "destination_name": "New Delhi"
+    },
+    {
+      "train_number": "20607",
+      "pair_sn": 5,
+      "pair_numbers": "20607/20608",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "MGR Chennai Central \u2013 Mysuru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "MGR Chennai Central",
+      "destination_name": "Mysuru"
+    },
+    {
+      "train_number": "20608",
+      "pair_sn": 5,
+      "pair_numbers": "20607/20608",
+      "direction": "PAIR_REVERSE",
+      "train_name": "MGR Chennai Central \u2013 Mysuru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Mysuru",
+      "destination_name": "MGR Chennai Central"
+    },
+    {
+      "train_number": "20825",
+      "pair_sn": 6,
+      "pair_numbers": "20825/20826",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Bilaspur - Nagpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bilaspur",
+      "destination_name": "Nagpur"
+    },
+    {
+      "train_number": "20826",
+      "pair_sn": 6,
+      "pair_numbers": "20825/20826",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Bilaspur - Nagpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nagpur",
+      "destination_name": "Bilaspur"
+    },
+    {
+      "train_number": "22301",
+      "pair_sn": 7,
+      "pair_numbers": "22301/22302",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - New Jalpaiguri Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "New Jalpaiguri"
+    },
+    {
+      "train_number": "22302",
+      "pair_sn": 7,
+      "pair_numbers": "22301/22302",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - New Jalpaiguri Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Jalpaiguri",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "20833",
+      "pair_sn": 8,
+      "pair_numbers": "20833/20834",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Visakhapatnam - Secunderabad Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Visakhapatnam",
+      "destination_name": "Secunderabad"
+    },
+    {
+      "train_number": "20834",
+      "pair_sn": 8,
+      "pair_numbers": "20833/20834",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Visakhapatnam - Secunderabad Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Secunderabad",
+      "destination_name": "Visakhapatnam"
+    },
+    {
+      "train_number": "22223",
+      "pair_sn": 9,
+      "pair_numbers": "22223/22224",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) \u2013 Sainagar Shirdi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chhatrapati Shivaji Maharaj (T)",
+      "destination_name": "Sainagar Shirdi"
+    },
+    {
+      "train_number": "22224",
+      "pair_sn": 9,
+      "pair_numbers": "22223/22224",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) \u2013 Sainagar Shirdi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Sainagar Shirdi",
+      "destination_name": "Chhatrapati Shivaji Maharaj (T)"
+    },
+    {
+      "train_number": "22225",
+      "pair_sn": 10,
+      "pair_numbers": "22225/22226",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) \u2013 Solapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chhatrapati Shivaji Maharaj (T)",
+      "destination_name": "Solapur"
+    },
+    {
+      "train_number": "22226",
+      "pair_sn": 10,
+      "pair_numbers": "22225/22226",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) \u2013 Solapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Solapur",
+      "destination_name": "Chhatrapati Shivaji Maharaj (T)"
+    },
+    {
+      "train_number": "20171",
+      "pair_sn": 11,
+      "pair_numbers": "20171/20172",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Rani Kamlapati \u2013 Nizamuddin Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Rani Kamlapati",
+      "destination_name": "Nizamuddin"
+    },
+    {
+      "train_number": "20172",
+      "pair_sn": 11,
+      "pair_numbers": "20171/20172",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Rani Kamlapati \u2013 Nizamuddin Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nizamuddin",
+      "destination_name": "Rani Kamlapati"
+    },
+    {
+      "train_number": "20701",
+      "pair_sn": 12,
+      "pair_numbers": "20701/20702",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Secunderabad - Tirupati Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Secunderabad",
+      "destination_name": "Tirupati"
+    },
+    {
+      "train_number": "20702",
+      "pair_sn": 12,
+      "pair_numbers": "20701/20702",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Secunderabad - Tirupati Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Tirupati",
+      "destination_name": "Secunderabad"
+    },
+    {
+      "train_number": "20643",
+      "pair_sn": 13,
+      "pair_numbers": "20643/20644",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chennai - Coimbatore Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chennai",
+      "destination_name": "Coimbatore"
+    },
+    {
+      "train_number": "20644",
+      "pair_sn": 13,
+      "pair_numbers": "20643/20644",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chennai - Coimbatore Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Coimbatore",
+      "destination_name": "Chennai"
+    },
+    {
+      "train_number": "20977",
+      "pair_sn": 14,
+      "pair_numbers": "20977/20978",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Ajmer - Chandigarh Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ajmer",
+      "destination_name": "Chandigarh"
+    },
+    {
+      "train_number": "20978",
+      "pair_sn": 14,
+      "pair_numbers": "20977/20978",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Ajmer - Chandigarh Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chandigarh",
+      "destination_name": "Ajmer"
+    },
+    {
+      "train_number": "20633",
+      "pair_sn": 15,
+      "pair_numbers": "20633/20634",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Kasargod - Thiruvananthapuram Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Kasargod",
+      "destination_name": "Thiruvananthapuram"
+    },
+    {
+      "train_number": "20634",
+      "pair_sn": 15,
+      "pair_numbers": "20633/20634",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Kasargod - Thiruvananthapuram Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Thiruvananthapuram",
+      "destination_name": "Kasargod"
+    },
+    {
+      "train_number": "22895",
+      "pair_sn": 16,
+      "pair_numbers": "22895/22896",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - Puri Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "Puri"
+    },
+    {
+      "train_number": "22896",
+      "pair_sn": 16,
+      "pair_numbers": "22895/22896",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - Puri Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Puri",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "22457",
+      "pair_sn": 17,
+      "pair_numbers": "22457/22458",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Anand Vihar - Dehradun Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Anand Vihar",
+      "destination_name": "Dehradun"
+    },
+    {
+      "train_number": "22458",
+      "pair_sn": 17,
+      "pair_numbers": "22457/22458",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Anand Vihar - Dehradun Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Dehradun",
+      "destination_name": "Anand Vihar"
+    },
+    {
+      "train_number": "22227",
+      "pair_sn": 18,
+      "pair_numbers": "22227/22228",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "New Jalpaiguri - Guwahati Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Jalpaiguri",
+      "destination_name": "Guwahati"
+    },
+    {
+      "train_number": "22228",
+      "pair_sn": 18,
+      "pair_numbers": "22227/22228",
+      "direction": "PAIR_REVERSE",
+      "train_name": "New Jalpaiguri - Guwahati Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Guwahati",
+      "destination_name": "New Jalpaiguri"
+    },
+    {
+      "train_number": "20911",
+      "pair_sn": 19,
+      "pair_numbers": "20911/20912",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Indore - Nagpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Indore",
+      "destination_name": "Nagpur"
+    },
+    {
+      "train_number": "20912",
+      "pair_sn": 19,
+      "pair_numbers": "20911/20912",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Indore - Nagpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nagpur",
+      "destination_name": "Indore"
+    },
+    {
+      "train_number": "22229",
+      "pair_sn": 20,
+      "pair_numbers": "22229/22230",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) - Madgaon Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chhatrapati Shivaji Maharaj (T)",
+      "destination_name": "Madgaon"
+    },
+    {
+      "train_number": "22230",
+      "pair_sn": 20,
+      "pair_numbers": "22229/22230",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) - Madgaon Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Madgaon",
+      "destination_name": "Chhatrapati Shivaji Maharaj (T)"
+    },
+    {
+      "train_number": "22349",
+      "pair_sn": 21,
+      "pair_numbers": "22349/22350",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Patna - Ranchi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "Ranchi"
+    },
+    {
+      "train_number": "22350",
+      "pair_sn": 21,
+      "pair_numbers": "22349/22350",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Patna - Ranchi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ranchi",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "20661",
+      "pair_sn": 22,
+      "pair_numbers": "20661/20662",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Bengaluru - Dharwar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bengaluru",
+      "destination_name": "Dharwar"
+    },
+    {
+      "train_number": "20662",
+      "pair_sn": 22,
+      "pair_numbers": "20661/20662",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Bengaluru - Dharwar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Dharwar",
+      "destination_name": "Bengaluru"
+    },
+    {
+      "train_number": "20173",
+      "pair_sn": 23,
+      "pair_numbers": "20173/20174",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Rani Kamlapati - Rewa Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Rani Kamlapati",
+      "destination_name": "Rewa"
+    },
+    {
+      "train_number": "20174",
+      "pair_sn": 23,
+      "pair_numbers": "20173/20174",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Rani Kamlapati - Rewa Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Rewa",
+      "destination_name": "Rani Kamlapati"
+    },
+    {
+      "train_number": "22549",
+      "pair_sn": 24,
+      "pair_numbers": "22549/22550",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Gorakhpur \u2013 Prayagraj Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Gorakhpur",
+      "destination_name": "Prayagraj"
+    },
+    {
+      "train_number": "22550",
+      "pair_sn": 24,
+      "pair_numbers": "22549/22550",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Gorakhpur \u2013 Prayagraj Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Prayagraj",
+      "destination_name": "Gorakhpur"
+    },
+    {
+      "train_number": "12461",
+      "pair_sn": 25,
+      "pair_numbers": "12461/12462",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Jodhpur - Sabarmati Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Jodhpur",
+      "destination_name": "Sabarmati"
+    },
+    {
+      "train_number": "12462",
+      "pair_sn": 25,
+      "pair_numbers": "12461/12462",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Jodhpur - Sabarmati Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Sabarmati",
+      "destination_name": "Jodhpur"
+    },
+    {
+      "train_number": "22925",
+      "pair_sn": 26,
+      "pair_numbers": "22925/22926",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Ahmedabad \u2013 Okha Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ahmedabad",
+      "destination_name": "Okha"
+    },
+    {
+      "train_number": "22926",
+      "pair_sn": 26,
+      "pair_numbers": "22925/22926",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Ahmedabad \u2013 Okha Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Okha",
+      "destination_name": "Ahmedabad"
+    },
+    {
+      "train_number": "20665",
+      "pair_sn": 27,
+      "pair_numbers": "20665/20666",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chennai Egmore - Tirunelveli Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chennai Egmore",
+      "destination_name": "Tirunelveli"
+    },
+    {
+      "train_number": "20666",
+      "pair_sn": 27,
+      "pair_numbers": "20665/20666",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chennai Egmore - Tirunelveli Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Tirunelveli",
+      "destination_name": "Chennai Egmore"
+    },
+    {
+      "train_number": "20677",
+      "pair_sn": 28,
+      "pair_numbers": "20677/20678",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chennai \u2013 Narsapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chennai",
+      "destination_name": "Narsapur"
+    },
+    {
+      "train_number": "20678",
+      "pair_sn": 28,
+      "pair_numbers": "20677/20678",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chennai \u2013 Narsapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Narsapur",
+      "destination_name": "Chennai"
+    },
+    {
+      "train_number": "20703",
+      "pair_sn": 29,
+      "pair_numbers": "20703/20704",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Kacheguda - Yesvantpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Kacheguda",
+      "destination_name": "Yesvantpur"
+    },
+    {
+      "train_number": "20704",
+      "pair_sn": 29,
+      "pair_numbers": "20703/20704",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Kacheguda - Yesvantpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Yesvantpur",
+      "destination_name": "Kacheguda"
+    },
+    {
+      "train_number": "20631",
+      "pair_sn": 30,
+      "pair_numbers": "20631/20632",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Mangaluru - Thiruvananthapuram Central Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Mangaluru",
+      "destination_name": "Thiruvananthapuram Central"
+    },
+    {
+      "train_number": "20632",
+      "pair_sn": 30,
+      "pair_numbers": "20631/20632",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Mangaluru - Thiruvananthapuram Central Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Thiruvananthapuram Central",
+      "destination_name": "Mangaluru"
+    },
+    {
+      "train_number": "26963",
+      "pair_sn": 31,
+      "pair_numbers": "26963/26964",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Udaipur \u2013 Asarva Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Udaipur",
+      "destination_name": "Asarva"
+    },
+    {
+      "train_number": "26964",
+      "pair_sn": 31,
+      "pair_numbers": "26963/26964",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Udaipur \u2013 Asarva Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Asarva",
+      "destination_name": "Udaipur"
+    },
+    {
+      "train_number": "22347",
+      "pair_sn": 32,
+      "pair_numbers": "22347/22348",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "22348",
+      "pair_sn": 32,
+      "pair_numbers": "22347/22348",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "20835",
+      "pair_sn": 33,
+      "pair_numbers": "20835/20836",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Rourkela - Puri Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Rourkela",
+      "destination_name": "Puri"
+    },
+    {
+      "train_number": "20836",
+      "pair_sn": 33,
+      "pair_numbers": "20835/20836",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Rourkela - Puri Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Puri",
+      "destination_name": "Rourkela"
+    },
+    {
+      "train_number": "20897",
+      "pair_sn": 34,
+      "pair_numbers": "20897/20898",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - Ranchi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "Ranchi"
+    },
+    {
+      "train_number": "20898",
+      "pair_sn": 34,
+      "pair_numbers": "20897/20898",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - Ranchi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ranchi",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "22415",
+      "pair_sn": 35,
+      "pair_numbers": "22415/22416",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Varanasi - New Delhi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Varanasi",
+      "destination_name": "New Delhi"
+    },
+    {
+      "train_number": "22416",
+      "pair_sn": 35,
+      "pair_numbers": "22415/22416",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Varanasi - New Delhi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Delhi",
+      "destination_name": "Varanasi"
+    },
+    {
+      "train_number": "20641",
+      "pair_sn": 36,
+      "pair_numbers": "20641/20642",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Bengaluru Cantt. - Coimbatore Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bengaluru Cantt.",
+      "destination_name": "Coimbatore"
+    },
+    {
+      "train_number": "20642",
+      "pair_sn": 36,
+      "pair_numbers": "20641/20642",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Bengaluru Cantt. - Coimbatore Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Coimbatore",
+      "destination_name": "Bengaluru Cantt."
+    },
+    {
+      "train_number": "20645",
+      "pair_sn": 37,
+      "pair_numbers": "20645/20646",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Madgaon - Mangaluru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Madgaon",
+      "destination_name": "Mangaluru"
+    },
+    {
+      "train_number": "20646",
+      "pair_sn": 37,
+      "pair_numbers": "20645/20646",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Madgaon - Mangaluru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Mangaluru",
+      "destination_name": "Madgaon"
+    },
+    {
+      "train_number": "20705",
+      "pair_sn": 38,
+      "pair_numbers": "20705/20706",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Nanded \u2013 Chhatrapati Shivaji Maharaj (T) Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nanded",
+      "destination_name": "Chhatrapati Shivaji Maharaj (T)"
+    },
+    {
+      "train_number": "20706",
+      "pair_sn": 38,
+      "pair_numbers": "20705/20706",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Nanded \u2013 Chhatrapati Shivaji Maharaj (T) Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chhatrapati Shivaji Maharaj (T)",
+      "destination_name": "Nanded"
+    },
+    {
+      "train_number": "22477",
+      "pair_sn": 39,
+      "pair_numbers": "22477/22478",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "New Delhi - Sri Mata Vaishno Devi Katra Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Delhi",
+      "destination_name": "Sri Mata Vaishno Devi Katra"
+    },
+    {
+      "train_number": "22478",
+      "pair_sn": 39,
+      "pair_numbers": "22477/22478",
+      "direction": "PAIR_REVERSE",
+      "train_name": "New Delhi - Sri Mata Vaishno Devi Katra Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Sri Mata Vaishno Devi Katra",
+      "destination_name": "New Delhi"
+    },
+    {
+      "train_number": "22425",
+      "pair_sn": 40,
+      "pair_numbers": "22425/22426",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "AyodhyaCantt. \u2013 Anand Vihar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "AyodhyaCantt.",
+      "destination_name": "Anand Vihar"
+    },
+    {
+      "train_number": "22426",
+      "pair_sn": 40,
+      "pair_numbers": "22425/22426",
+      "direction": "PAIR_REVERSE",
+      "train_name": "AyodhyaCantt. \u2013 Anand Vihar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Anand Vihar",
+      "destination_name": "AyodhyaCantt."
+    },
+    {
+      "train_number": "22487",
+      "pair_sn": 41,
+      "pair_numbers": "22487/22488",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Delhi - Amritsar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Delhi",
+      "destination_name": "Amritsar"
+    },
+    {
+      "train_number": "22488",
+      "pair_sn": 41,
+      "pair_numbers": "22487/22488",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Delhi - Amritsar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Amritsar",
+      "destination_name": "Delhi"
+    },
+    {
+      "train_number": "22961",
+      "pair_sn": 42,
+      "pair_numbers": "22961/22962",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Mumbai Central - Ahmedabad Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Mumbai Central",
+      "destination_name": "Ahmedabad"
+    },
+    {
+      "train_number": "22962",
+      "pair_sn": 42,
+      "pair_numbers": "22961/22962",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Mumbai Central - Ahmedabad Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ahmedabad",
+      "destination_name": "Mumbai Central"
+    },
+    {
+      "train_number": "20707",
+      "pair_sn": 43,
+      "pair_numbers": "20707/20708",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Secunderabad - Visakhapatnam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Secunderabad",
+      "destination_name": "Visakhapatnam"
+    },
+    {
+      "train_number": "20708",
+      "pair_sn": 43,
+      "pair_numbers": "20707/20708",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Secunderabad - Visakhapatnam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Visakhapatnam",
+      "destination_name": "Secunderabad"
+    },
+    {
+      "train_number": "20663",
+      "pair_sn": 44,
+      "pair_numbers": "20663/20664",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Mysuru - Chennai Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Mysuru",
+      "destination_name": "Chennai"
+    },
+    {
+      "train_number": "20664",
+      "pair_sn": 44,
+      "pair_numbers": "20663/20664",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Mysuru - Chennai Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chennai",
+      "destination_name": "Mysuru"
+    },
+    {
+      "train_number": "22233",
+      "pair_sn": 45,
+      "pair_numbers": "22233/22234",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "New Jalpaiguri - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "New Jalpaiguri",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "22234",
+      "pair_sn": 45,
+      "pair_numbers": "22233/22234",
+      "direction": "PAIR_REVERSE",
+      "train_name": "New Jalpaiguri - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "New Jalpaiguri"
+    },
+    {
+      "train_number": "22469",
+      "pair_sn": 46,
+      "pair_numbers": "22469/22470",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Khajuraho \u2013 Nizamuddin Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Khajuraho",
+      "destination_name": "Nizamuddin"
+    },
+    {
+      "train_number": "22470",
+      "pair_sn": 46,
+      "pair_numbers": "22469/22470",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Khajuraho \u2013 Nizamuddin Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nizamuddin",
+      "destination_name": "Khajuraho"
+    },
+    {
+      "train_number": "22231",
+      "pair_sn": 47,
+      "pair_numbers": "22231/22232",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Kalaburagi - Bengaluru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Kalaburagi",
+      "destination_name": "Bengaluru"
+    },
+    {
+      "train_number": "22232",
+      "pair_sn": 47,
+      "pair_numbers": "22231/22232",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Kalaburagi - Bengaluru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bengaluru",
+      "destination_name": "Kalaburagi"
+    },
+    {
+      "train_number": "20841",
+      "pair_sn": 48,
+      "pair_numbers": "20841/20842",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Bhubaneswar - Visakhapatnam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bhubaneswar",
+      "destination_name": "Visakhapatnam"
+    },
+    {
+      "train_number": "20842",
+      "pair_sn": 48,
+      "pair_numbers": "20841/20842",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Bhubaneswar - Visakhapatnam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Visakhapatnam",
+      "destination_name": "Bhubaneswar"
+    },
+    {
+      "train_number": "22345",
+      "pair_sn": 49,
+      "pair_numbers": "22345/22346",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Patna - Gomti Nagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "Gomti Nagar"
+    },
+    {
+      "train_number": "22346",
+      "pair_sn": 49,
+      "pair_numbers": "22345/22346",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Patna - Gomti Nagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Gomti Nagar",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "20887",
+      "pair_sn": 50,
+      "pair_numbers": "20887/20888",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Ranchi - Varanasi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ranchi",
+      "destination_name": "Varanasi"
+    },
+    {
+      "train_number": "20888",
+      "pair_sn": 50,
+      "pair_numbers": "20887/20888",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Ranchi - Varanasi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Varanasi",
+      "destination_name": "Ranchi"
+    },
+    {
+      "train_number": "22545",
+      "pair_sn": 51,
+      "pair_numbers": "22545/22546",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "LucknowJn - Dehradun Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "LucknowJn",
+      "destination_name": "Dehradun"
+    },
+    {
+      "train_number": "22546",
+      "pair_sn": 51,
+      "pair_numbers": "22545/22546",
+      "direction": "PAIR_REVERSE",
+      "train_name": "LucknowJn - Dehradun Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Dehradun",
+      "destination_name": "LucknowJn"
+    },
+    {
+      "train_number": "22489",
+      "pair_sn": 52,
+      "pair_numbers": "22489/22490",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Varanasi - Meerut City Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Varanasi",
+      "destination_name": "Meerut City"
+    },
+    {
+      "train_number": "22490",
+      "pair_sn": 52,
+      "pair_numbers": "22489/22490",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Varanasi - Meerut City Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Meerut City",
+      "destination_name": "Varanasi"
+    },
+    {
+      "train_number": "20627",
+      "pair_sn": 53,
+      "pair_numbers": "20627/20628",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chennai Egmore - Nagercoil Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chennai Egmore",
+      "destination_name": "Nagercoil"
+    },
+    {
+      "train_number": "20628",
+      "pair_sn": 53,
+      "pair_numbers": "20627/20628",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chennai Egmore - Nagercoil Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nagercoil",
+      "destination_name": "Chennai Egmore"
+    },
+    {
+      "train_number": "20671",
+      "pair_sn": 54,
+      "pair_numbers": "20671/20672",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Madurai - Bengaluru Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Madurai",
+      "destination_name": "Bengaluru Cantt."
+    },
+    {
+      "train_number": "20672",
+      "pair_sn": 54,
+      "pair_numbers": "20671/20672",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Madurai - Bengaluru Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bengaluru Cantt.",
+      "destination_name": "Madurai"
+    },
+    {
+      "train_number": "22499",
+      "pair_sn": 55,
+      "pair_numbers": "22499/22500",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Deoghar - Varanasi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Deoghar",
+      "destination_name": "Varanasi"
+    },
+    {
+      "train_number": "22500",
+      "pair_sn": 55,
+      "pair_numbers": "22499/22500",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Deoghar - Varanasi Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Varanasi",
+      "destination_name": "Deoghar"
+    },
+    {
+      "train_number": "22309",
+      "pair_sn": 56,
+      "pair_numbers": "22309/22310",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah \u2013 Jamalpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "Jamalpur"
+    },
+    {
+      "train_number": "22310",
+      "pair_sn": 56,
+      "pair_numbers": "22309/22310",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah \u2013 Jamalpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Jamalpur",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "20871",
+      "pair_sn": 57,
+      "pair_numbers": "20871/20872",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - Rourkela Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "Rourkela"
+    },
+    {
+      "train_number": "20872",
+      "pair_sn": 57,
+      "pair_numbers": "20871/20872",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - Rourkela Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Rourkela",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "20893",
+      "pair_sn": 58,
+      "pair_numbers": "20893/20894",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Tatanagar - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Tatanagar",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "20894",
+      "pair_sn": 58,
+      "pair_numbers": "20893/20894",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Tatanagar - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "Tatanagar"
+    },
+    {
+      "train_number": "20891",
+      "pair_sn": 59,
+      "pair_numbers": "20891/20892",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Tatanagar \u2013 Brahmapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Tatanagar",
+      "destination_name": "Brahmapur"
+    },
+    {
+      "train_number": "20892",
+      "pair_sn": 59,
+      "pair_numbers": "20891/20892",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Tatanagar \u2013 Brahmapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Brahmapur",
+      "destination_name": "Tatanagar"
+    },
+    {
+      "train_number": "22303",
+      "pair_sn": 60,
+      "pair_numbers": "22303/22304",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - Gaya Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Howrah",
+      "destination_name": "Gaya"
+    },
+    {
+      "train_number": "22304",
+      "pair_sn": 60,
+      "pair_numbers": "22303/22304",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - Gaya Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Gaya",
+      "destination_name": "Howrah"
+    },
+    {
+      "train_number": "20669",
+      "pair_sn": 61,
+      "pair_numbers": "20669/20670",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Hubballi - Pune Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Hubballi",
+      "destination_name": "Pune"
+    },
+    {
+      "train_number": "20670",
+      "pair_sn": 61,
+      "pair_numbers": "20669/20670",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Hubballi - Pune Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Pune",
+      "destination_name": "Hubballi"
+    },
+    {
+      "train_number": "20673",
+      "pair_sn": 62,
+      "pair_numbers": "20673/20674",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Chhatrapati Shahu Maharaj (T) Kolhapur - Pune Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Chhatrapati Shahu Maharaj (T) Kolhapur",
+      "destination_name": "Pune"
+    },
+    {
+      "train_number": "20674",
+      "pair_sn": 62,
+      "pair_numbers": "20673/20674",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Chhatrapati Shahu Maharaj (T) Kolhapur - Pune Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Pune",
+      "destination_name": "Chhatrapati Shahu Maharaj (T) Kolhapur"
+    },
+    {
+      "train_number": "20101",
+      "pair_sn": 63,
+      "pair_numbers": "20101/20102",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Secunderabad - Nagpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Secunderabad",
+      "destination_name": "Nagpur"
+    },
+    {
+      "train_number": "20102",
+      "pair_sn": 63,
+      "pair_numbers": "20101/20102",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Secunderabad - Nagpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Nagpur",
+      "destination_name": "Secunderabad"
+    },
+    {
+      "train_number": "20829",
+      "pair_sn": 64,
+      "pair_numbers": "20829/20830",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Durg - Visakhapatnam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Durg",
+      "destination_name": "Visakhapatnam"
+    },
+    {
+      "train_number": "20830",
+      "pair_sn": 64,
+      "pair_numbers": "20829/20830",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Durg - Visakhapatnam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Visakhapatnam",
+      "destination_name": "Durg"
+    },
+    {
+      "train_number": "21893",
+      "pair_sn": 65,
+      "pair_numbers": "21893/21894",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Tatanagar - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Tatanagar",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "21894",
+      "pair_sn": 65,
+      "pair_numbers": "21893/21894",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Tatanagar - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "Tatanagar"
+    },
+    {
+      "train_number": "21895",
+      "pair_sn": 66,
+      "pair_numbers": "21895/21896",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Tatanagar - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Tatanagar",
+      "destination_name": "Patna"
+    },
+    {
+      "train_number": "21896",
+      "pair_sn": 66,
+      "pair_numbers": "21895/21896",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Tatanagar - Patna Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patna",
+      "destination_name": "Tatanagar"
+    },
+    {
+      "train_number": "20175",
+      "pair_sn": 67,
+      "pair_numbers": "20175/20176",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Banaras - Agra Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Banaras",
+      "destination_name": "Agra Cantt."
+    },
+    {
+      "train_number": "20176",
+      "pair_sn": 67,
+      "pair_numbers": "20175/20176",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Banaras - Agra Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Agra Cantt.",
+      "destination_name": "Banaras"
+    },
+    {
+      "train_number": "26901",
+      "pair_sn": 68,
+      "pair_numbers": "26901/26902",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Sabarmati - Veraval Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Sabarmati",
+      "destination_name": "Veraval"
+    },
+    {
+      "train_number": "26902",
+      "pair_sn": 68,
+      "pair_numbers": "26901/26902",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Sabarmati - Veraval Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Veraval",
+      "destination_name": "Sabarmati"
+    },
+    {
+      "train_number": "26401",
+      "pair_sn": 69,
+      "pair_numbers": "26401/26402",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Jammu Tawi - Srinagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Jammu Tawi",
+      "destination_name": "Srinagar"
+    },
+    {
+      "train_number": "26402",
+      "pair_sn": 69,
+      "pair_numbers": "26401/26402",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Jammu Tawi - Srinagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Srinagar",
+      "destination_name": "Jammu Tawi"
+    },
+    {
+      "train_number": "26403",
+      "pair_sn": 70,
+      "pair_numbers": "26403/26404",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Jammu Tawi - Srinagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Jammu Tawi",
+      "destination_name": "Srinagar"
+    },
+    {
+      "train_number": "26404",
+      "pair_sn": 70,
+      "pair_numbers": "26403/26404",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Jammu Tawi - Srinagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Srinagar",
+      "destination_name": "Jammu Tawi"
+    },
+    {
+      "train_number": "26501",
+      "pair_sn": 71,
+      "pair_numbers": "26501/26502",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Patliputra - Gorakhpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Patliputra",
+      "destination_name": "Gorakhpur"
+    },
+    {
+      "train_number": "26502",
+      "pair_sn": 71,
+      "pair_numbers": "26501/26502",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Patliputra - Gorakhpur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Gorakhpur",
+      "destination_name": "Patliputra"
+    },
+    {
+      "train_number": "26751",
+      "pair_sn": 72,
+      "pair_numbers": "26751/26752",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Belagavi - KSR Bengaluru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Belagavi",
+      "destination_name": "KSR Bengaluru"
+    },
+    {
+      "train_number": "26752",
+      "pair_sn": 72,
+      "pair_numbers": "26751/26752",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Belagavi - KSR Bengaluru Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "KSR Bengaluru",
+      "destination_name": "Belagavi"
+    },
+    {
+      "train_number": "26405",
+      "pair_sn": 73,
+      "pair_numbers": "26405/26406",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Amritsar - Shri Mata Vaishno Devi Katra Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Amritsar",
+      "destination_name": "Shri Mata Vaishno Devi Katra"
+    },
+    {
+      "train_number": "26406",
+      "pair_sn": 73,
+      "pair_numbers": "26405/26406",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Amritsar - Shri Mata Vaishno Devi Katra Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Shri Mata Vaishno Devi Katra",
+      "destination_name": "Amritsar"
+    },
+    {
+      "train_number": "26101",
+      "pair_sn": 74,
+      "pair_numbers": "26101/26102",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Pune - Ajni Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Pune",
+      "destination_name": "Ajni"
+    },
+    {
+      "train_number": "26102",
+      "pair_sn": 74,
+      "pair_numbers": "26101/26102",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Pune - Ajni Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ajni",
+      "destination_name": "Pune"
+    },
+    {
+      "train_number": "26301",
+      "pair_sn": 75,
+      "pair_numbers": "26301/26302",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Jogbani - Danapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Jogbani",
+      "destination_name": "Danapur"
+    },
+    {
+      "train_number": "26302",
+      "pair_sn": 75,
+      "pair_numbers": "26301/26302",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Jogbani - Danapur Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Danapur",
+      "destination_name": "Jogbani"
+    },
+    {
+      "train_number": "26481",
+      "pair_sn": 76,
+      "pair_numbers": "26481/26482",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Jodhpur - Delhi Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Jodhpur",
+      "destination_name": "Delhi Cantt."
+    },
+    {
+      "train_number": "26482",
+      "pair_sn": 76,
+      "pair_numbers": "26481/26482",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Jodhpur - Delhi Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Delhi Cantt.",
+      "destination_name": "Jodhpur"
+    },
+    {
+      "train_number": "26471",
+      "pair_sn": 77,
+      "pair_numbers": "26471/26472",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Bikaner - Delhi Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Bikaner",
+      "destination_name": "Delhi Cantt."
+    },
+    {
+      "train_number": "26472",
+      "pair_sn": 77,
+      "pair_numbers": "26471/26472",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Bikaner - Delhi Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Delhi Cantt.",
+      "destination_name": "Bikaner"
+    },
+    {
+      "train_number": "26461",
+      "pair_sn": 78,
+      "pair_numbers": "26461/26462",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Delhi - Firozpur Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Delhi",
+      "destination_name": "Firozpur Cantt."
+    },
+    {
+      "train_number": "26462",
+      "pair_sn": 78,
+      "pair_numbers": "26461/26462",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Delhi - Firozpur Cantt. Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Firozpur Cantt.",
+      "destination_name": "Delhi"
+    },
+    {
+      "train_number": "26651",
+      "pair_sn": 79,
+      "pair_numbers": "26651/26652",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "KSR Bengaluru - Ernakulam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "KSR Bengaluru",
+      "destination_name": "Ernakulam"
+    },
+    {
+      "train_number": "26652",
+      "pair_sn": 79,
+      "pair_numbers": "26651/26652",
+      "direction": "PAIR_REVERSE",
+      "train_name": "KSR Bengaluru - Ernakulam Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Ernakulam",
+      "destination_name": "KSR Bengaluru"
+    },
+    {
+      "train_number": "26505",
+      "pair_sn": 80,
+      "pair_numbers": "26505/26506",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Khajuraho - Banaras Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Khajuraho",
+      "destination_name": "Banaras"
+    },
+    {
+      "train_number": "26506",
+      "pair_sn": 80,
+      "pair_numbers": "26505/26506",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Khajuraho - Banaras Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Banaras",
+      "destination_name": "Khajuraho"
+    },
+    {
+      "train_number": "26503",
+      "pair_sn": 81,
+      "pair_numbers": "26503/26504",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Saharanpur - Gomtinagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Saharanpur",
+      "destination_name": "Gomtinagar"
+    },
+    {
+      "train_number": "26504",
+      "pair_sn": 81,
+      "pair_numbers": "26503/26504",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Saharanpur - Gomtinagar Vande Bharat Express",
+      "variant": "CHAIR_CAR",
+      "origin_name": "Gomtinagar",
+      "destination_name": "Saharanpur"
+    },
+    {
+      "train_number": "27575",
+      "pair_sn": 1,
+      "pair_numbers": "27575/27576",
+      "direction": "PAIR_PRIMARY",
+      "train_name": "Howrah - Kamakhya Vande Bharat Sleeper Express",
+      "variant": "SLEEPER",
+      "origin_name": "Howrah",
+      "destination_name": "Kamakhya"
+    },
+    {
+      "train_number": "27576",
+      "pair_sn": 1,
+      "pair_numbers": "27575/27576",
+      "direction": "PAIR_REVERSE",
+      "train_name": "Howrah - Kamakhya Vande Bharat Sleeper Express",
+      "variant": "SLEEPER",
+      "origin_name": "Kamakhya",
+      "destination_name": "Howrah"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "audit_timestamp": "2026-12-28T09:47:33.149571+00:00",
+  "total_examined": 5298,
+  "duplicate_train_numbers": 0,
+  "missing_endpoints": 134,
+  "verified_matches": 587,
+  "corrected_count": 13,
+  "already_corrected_verified": 0,
+  "conflicting_count": 99,
+  "insufficient_evidence_count": 4612,
+  "source_status": "AVAILABLE",
+  "sources_used": [
+    "train_catalogue (local PostgreSQL)",
+    "IR_TIMETABLE_VERIFIED_2026_12",
+    "PIB_RAILWAY_MINISTRY_PRID_2288381",
+    "Transit Radar GTFS-RT (single cached snapshot)"
+  ],
+  "category_distribution": {
+    "Duronto": 47,
+    "Express": 1663,
+    "Jan Shatabdi": 38,
+    "Others": 2930,
+    "Rajdhani": 34,
+    "Sampark Kranti": 38,
+    "Shatabdi": 33,
+    "Superfast Express": 355,
+    "Vande Bharat": 160
+  },
+  "conflicting_samples": [
+    {
+      "train_number": "11124",
+      "catalogue_name": "Gwalior Barauni Mail",
+      "catalogue_category": "Express",
+      "live_label": "11124 BJU GWL MAIL",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12021",
+      "catalogue_name": "Barbil Janshatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12021 BBN JANSHATABDI",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12023",
+      "catalogue_name": "Howrah-Patna Jan Shatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12023 JANSHATABDI EXP",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12053",
+      "catalogue_name": "Haridwar Amritsar Jan Shatabdi Express",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12053 ASR JANSHATABDI",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12060",
+      "catalogue_name": "Hazarat Nizamuddin-Kota Jan Shatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12060 JANSHATABDI EXP",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12083",
+      "catalogue_name": "Mayiladuturai-Coimbatore Jan Shatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12083 CBE JANSHATABDI",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12057",
+      "catalogue_name": "New Delhi-Una Janshatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12057 JANSHATABDI EXP",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12068",
+      "catalogue_name": "Jorhat Guwahati Jan Shatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12068 JANSATABDI EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12070",
+      "catalogue_name": "Gondia-Raigarh Jan Shatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12070 JANSHATABDI EXP",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12075",
+      "catalogue_name": "Kozhikode-Trivandrum Jan Shatabdi Express",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12075 TVC JANSHATABDI",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12080",
+      "catalogue_name": "Hubli Bangalore Janshatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12080 JANSHATABDI EXP",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12082",
+      "catalogue_name": "Trivandrum-Kozhikode Jan Shatabdi",
+      "catalogue_category": "Jan Shatabdi",
+      "live_label": "12082 CAN JANSHATABDI",
+      "live_inferred_category": "Shatabdi",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12137",
+      "catalogue_name": "Punjab Mail",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12137 PUNJAB MAIL",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12138",
+      "catalogue_name": "Punjab Mail",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12138 PUNJAB MAIL",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12134",
+      "catalogue_name": "MANGALORE - MUMBAI CST Exp",
+      "catalogue_category": "Express",
+      "live_label": "12134 MAJN CSMT SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12141",
+      "catalogue_name": "MUMBAI LTT - PATLIPUTRA SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12141 PATLIPUTRA EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12145",
+      "catalogue_name": "MUMBAI LTT - PURI SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12145 LTT PURI EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12167",
+      "catalogue_name": "MUMBAI LTT - VARANASI SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12167 LTT BANARAS EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12190",
+      "catalogue_name": "DELHI H NIZAMUDDIN - JABALPUR Mahakoshal SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12190 MAHAKAUSHAL EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12191",
+      "catalogue_name": "Shridham Express",
+      "catalogue_category": "Express",
+      "live_label": "12191 NZM JBP SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12237",
+      "catalogue_name": "Varanasi-Jammu Tawi SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12237 BEGUMPURA EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12238",
+      "catalogue_name": "Jammu-Varanasi SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12238 BEGUMPURA EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12264",
+      "catalogue_name": "Hazrat Nizamuddin-Pune AC Duronto Express",
+      "catalogue_category": "Duronto",
+      "live_label": "12264 PUNE DURNTO EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12277",
+      "catalogue_name": "Howrah Puri Duronto Express",
+      "catalogue_category": "Duronto",
+      "live_label": "12277 SATABDI EXPRESS",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12307",
+      "catalogue_name": "Howrah-Jodhpur SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12307 HWH JU EXPRESS",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12295",
+      "catalogue_name": "BANGALORE - PATLIPUTRA Sanghamitra SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12295 SANGHAMITRA EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12321",
+      "catalogue_name": "HOWRAH - MUMBAI CST Mail (via Allahabad)",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12321 MUMBAI MAIL",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12322",
+      "catalogue_name": "MUMBAI CST - HOWRAH Mail (via Allahabad)",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12322 KOLKATA MAIL",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12347",
+      "catalogue_name": "Howrah-Rampur Hat SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12347 HWH RPH EXPRESS",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12361",
+      "catalogue_name": "ASANSOL - MUMBAI CST SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12361 ASN CSMT EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12389",
+      "catalogue_name": "GAYA - CHENNAI EGMORE SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12389 GAYA MAS EXPRES",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12476",
+      "catalogue_name": "Jammu Tawi - Hapa Sarvodaya SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12476 SVDK HAPA EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12480",
+      "catalogue_name": "MUMBAI BANDRA - JODHPUR Suryanagari SF Exp",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12480 SURYANAGARI EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12485",
+      "catalogue_name": "H S NANDED - SHRI GANGANAGAR Exp",
+      "catalogue_category": "Express",
+      "live_label": "12485 NED SGNR SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12490",
+      "catalogue_name": "Dadar - Bikaner Express",
+      "catalogue_category": "Express",
+      "live_label": "12490 DDR SGNR SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12478",
+      "catalogue_name": "Jammu Tawi - Jamnagar (Weekly) Sindhu SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12478 SVDK JAM EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12481",
+      "catalogue_name": "Delhi Sriganganagar InterCity",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12481 DLI SGNR EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12501",
+      "catalogue_name": "GUWAHATI - NEW DELHI Poorvottar Sampark Kranti Exp",
+      "catalogue_category": "Sampark Kranti",
+      "live_label": "12501 AGTL GARIB RATH",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12510",
+      "catalogue_name": "GUWAHATI - BENGALURU (Kaziranga) SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12510 GHY SMVB EXP",
+      "live_inferred_category": "Vande Bharat",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12557",
+      "catalogue_name": "Sapt Kranti SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12557 SAPT KRANTI EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12558",
+      "catalogue_name": "Sapt Kranti SF Express",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12558 SAPT KRANTI EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12602",
+      "catalogue_name": "Chennai Mail",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12602 MAQ CHENNAI MAIL",
+      "live_inferred_category": "Others",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12622",
+      "catalogue_name": "Tamil Nadu Express",
+      "catalogue_category": "Express",
+      "live_label": "12622 TAMILNADU SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12625",
+      "catalogue_name": "Kerala Express",
+      "catalogue_category": "Express",
+      "live_label": "12625 KERALA SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12626",
+      "catalogue_name": "Kerala Express",
+      "catalogue_category": "Express",
+      "live_label": "12626 KERALA SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12651",
+      "catalogue_name": "MADURAI - DELHI H NIZAMUDDIN Tamil Nadu S Kranti",
+      "catalogue_category": "Sampark Kranti",
+      "live_label": "12651 NZM S KRANTI EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12621",
+      "catalogue_name": "Tamil Nadu Express",
+      "catalogue_category": "Express",
+      "live_label": "12621 TAMILNADU SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12645",
+      "catalogue_name": "Millennium Expres",
+      "catalogue_category": "Superfast Express",
+      "live_label": "12645 MILLENNIUM EXP",
+      "live_inferred_category": "Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12647",
+      "catalogue_name": "Kongu Express",
+      "catalogue_category": "Express",
+      "live_label": "12647 KONGU SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    },
+    {
+      "train_number": "12656",
+      "catalogue_name": "Navajivan Express",
+      "catalogue_category": "Express",
+      "live_label": "12656 NAVJEEVAN SF EXP",
+      "live_inferred_category": "Superfast Express",
+      "status": "CONFLICTING_REVIEW_REQUIRED"
+    }
+  ]
+}

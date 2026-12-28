@@ -1,0 +1,76 @@
+{
+  "classification_version": "2.2.0",
+  "total_stations_considered": 8813,
+  "category_counts": {
+    "capital_hub": 46,
+    "tier_1_hub": 155,
+    "tier_2_hub": 742,
+    "regional_station": 7870
+  },
+  "confidence_counts": {
+    "HIGH": 6813,
+    "MEDIUM": 1440,
+    "LOW": 560
+  },
+  "unclassified_count": 0,
+  "manual_review_count": 3,
+  "manual_review_records": [
+    {
+      "station_code": "AGTL",
+      "station_name": "Agartala",
+      "station_category": "capital_hub",
+      "confidence": "MEDIUM",
+      "reason": "Agartala state capital terminal (Agartala); 8 originating/terminating trains, 0 scheduled halts, 24 tracks.",
+      "evidence": {
+        "od_trains": 8,
+        "stop_trains": 0,
+        "total_trains": 8,
+        "connectivity_score": 24,
+        "candidate_track_count": 24,
+        "is_junction_signal": false,
+        "state": "Tripura",
+        "zone": "NFR",
+        "verified_capital": "Agartala",
+        "needs_manual_review": true
+      }
+    },
+    {
+      "station_code": "GNC",
+      "station_name": "GANDHINAGAR CAPITAL",
+      "station_category": "regional_station",
+      "confidence": "LOW",
+      "reason": "Listed capital terminal (Gandhinagar) with limited catalogue evidence (6 trains); held at Regional Station pending review.",
+      "evidence": {
+        "od_trains": 2,
+        "stop_trains": 4,
+        "total_trains": 6,
+        "connectivity_score": 10,
+        "candidate_track_count": 11,
+        "is_junction_signal": false,
+        "state": "Gujarat",
+        "zone": "WR",
+        "verified_capital": "Gandhinagar",
+        "needs_manual_review": true
+      }
+    },
+    {
+      "station_code": "RKMP",
+      "station_name": "RANI KAMALAPATI",
+      "station_category": "regional_station",
+      "confidence": "LOW",
+      "reason": "Listed capital terminal (Bhopal) with limited catalogue evidence (0 trains); held at Regional Station pending review.",
+      "evidence": {
+        "od_trains": 0,
+        "stop_trains": 0,
+        "total_trains": 0,
+        "connectivity_score": 0,
+        "candidate_track_count": 0,
+        "is_junction_signal": false,
+        "state": null,
+        "zone": null,
+        "verified_capital": "Bhopal",
+        "needs_manual_review": true
+      }
+    }
+  ]
+}

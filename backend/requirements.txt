@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+geoalchemy2
+alembic
+httpx
+playwright
+beautifulsoup4
+shapely
+osmium

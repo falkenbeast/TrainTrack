@@ -1,0 +1,583 @@
+[
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12435",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "12435 is Jaynagar-Anand Vihar Terminal Garib Rath Express (JYG->ANVT), corroborated by live GTFS-RT label 'GARIB RATH EXP' and Indian Railways public timetable. Dibrugarh Rajdhani was renumbered to 20505/20506.",
+    "previous_value": {
+      "train_name": "DIBRUGARH TOWN - NEW DELHI Rajdhani Exp",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "DBRT",
+      "source_station_name": "DIBRUGARH TOWN",
+      "destination_station_code": "NDLS",
+      "destination_station_name": "NEW DELHI",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Jaynagar - Anand Vihar Terminal Garib Rath Express",
+      "train_type": "Others",
+      "service_type": "Others",
+      "source_station_code": "JYG",
+      "source_station_name": "JAYNAGAR",
+      "destination_station_code": "ANVT",
+      "destination_station_name": "ANAND VIHAR TERMINAL",
+      "running_days": "Mon,Fri",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12436",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Return pair of 12435: Anand Vihar Terminal-Jaynagar Garib Rath Express (ANVT->JYG). Dibrugarh Rajdhani return was renumbered to 20506.",
+    "previous_value": {
+      "train_name": "NEW DELHI - DIBRUGARH TOWN Rajdhani Exp",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "NDLS",
+      "source_station_name": "NEW DELHI",
+      "destination_station_code": "DBRT",
+      "destination_station_name": "DIBRUGARH TOWN",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Anand Vihar Terminal - Jaynagar Garib Rath Express",
+      "train_type": "Others",
+      "service_type": "Others",
+      "source_station_code": "ANVT",
+      "source_station_name": "ANAND VIHAR TERMINAL",
+      "destination_station_code": "JYG",
+      "destination_station_name": "JAYNAGAR",
+      "running_days": "Tue,Sat",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12235",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "12235 is Madhupur-Anand Vihar Terminal Humsafar Express (MDP->ANVT). Dibrugarh Rajdhani via Muzaffarpur was renumbered to 20503/20504.",
+    "previous_value": {
+      "train_name": "DIBRUGARH - NEW DELHI Rajdhani Exp",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "DBRG",
+      "source_station_name": "DIBRUGARH",
+      "destination_station_code": "NDLS",
+      "destination_station_name": "NEW DELHI",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Madhupur - Anand Vihar Terminal Humsafar Express",
+      "train_type": "Others",
+      "service_type": "Others",
+      "source_station_code": "MDP",
+      "source_station_name": "MADHUPUR JN",
+      "destination_station_code": "ANVT",
+      "destination_station_name": "ANAND VIHAR TERMINAL",
+      "running_days": "Daily",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12236",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Return pair of 12235: Anand Vihar Terminal-Madhupur Humsafar Express (ANVT->MDP).",
+    "previous_value": {
+      "train_name": "NEW DELHI - DIBRUGARH Rajdhani Exp",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "NDLS",
+      "source_station_name": "NEW DELHI",
+      "destination_station_code": "DBRG",
+      "destination_station_name": "DIBRUGARH",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Anand Vihar Terminal - Madhupur Humsafar Express",
+      "train_type": "Others",
+      "service_type": "Others",
+      "source_station_code": "ANVT",
+      "source_station_name": "ANAND VIHAR TERMINAL",
+      "destination_station_code": "MDP",
+      "destination_station_name": "MADHUPUR JN",
+      "running_days": "Daily",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12439",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Corroborated by Indian Railways timetable and live GTFS-RT label 'NED SGNR SF EXP'. Not Ranchi Rajdhani.",
+    "previous_value": {
+      "train_name": "RANCHI - NEW DELHI Rajdhani Exp",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "RNC",
+      "source_station_name": "RANCHI",
+      "destination_station_code": "NDLS",
+      "destination_station_name": "NEW DELHI",
+      "running_days": "Sun",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Hazur Sahib Nanded - Shri Ganganagar SF Express",
+      "train_type": "Superfast Express",
+      "service_type": "Superfast Express",
+      "source_station_code": "NED",
+      "source_station_name": "HAZUR SAHIB NANDED",
+      "destination_station_code": "SGNR",
+      "destination_station_name": "SHRI GANGANAGAR",
+      "running_days": "Sun",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12440",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Return pair of 12439: Shri Ganganagar-Hazur Sahib Nanded SF Express (SGNR->NED).",
+    "previous_value": {
+      "train_name": "NEW DELHI - RANCHI Rajdhani Exp",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "NDLS",
+      "source_station_name": "NEW DELHI",
+      "destination_station_code": "RNC",
+      "destination_station_name": "RANCHI",
+      "running_days": "Fri",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Shri Ganganagar - Hazur Sahib Nanded SF Express",
+      "train_type": "Superfast Express",
+      "service_type": "Superfast Express",
+      "source_station_code": "SGNR",
+      "source_station_name": "SHRI GANGANAGAR",
+      "destination_station_code": "NED",
+      "destination_station_name": "HAZUR SAHIB NANDED",
+      "running_days": "Fri",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12493",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "12493 is Miraj-Hazrat Nizamuddin Darshan Superfast Express (MRJ->NZM), not Bangalore Rajdhani.",
+    "previous_value": {
+      "train_name": "Bangalore-Hazrat Nizammudin Rajdhani Express",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "SBC",
+      "source_station_name": "BANGALORE CITY JN",
+      "destination_station_code": "NZM",
+      "destination_station_name": "DELHI H NIZAMUDDIN",
+      "running_days": "Sun",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Miraj - Hazrat Nizamuddin Darshan SF Express",
+      "train_type": "Superfast Express",
+      "service_type": "Superfast Express",
+      "source_station_code": "MRJ",
+      "source_station_name": "MIRAJ JN",
+      "destination_station_code": "NZM",
+      "destination_station_name": "HAZRAT NIZAMUDDIN",
+      "running_days": "Sun",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12494",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Return pair of 12493: Hazrat Nizamuddin-Miraj Darshan Superfast Express (NZM->MRJ).",
+    "previous_value": {
+      "train_name": "Hazrat Nizamuddin-Bangalore Rajdhani Express",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "NZM",
+      "source_station_name": "DELHI H NIZAMUDDIN",
+      "destination_station_code": "SBC",
+      "destination_station_name": "BANGALORE CITY JN",
+      "running_days": "Fri",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Hazrat Nizamuddin - Miraj Darshan SF Express",
+      "train_type": "Superfast Express",
+      "service_type": "Superfast Express",
+      "source_station_code": "NZM",
+      "source_station_name": "HAZRAT NIZAMUDDIN",
+      "destination_station_code": "MRJ",
+      "destination_station_name": "MIRAJ JN",
+      "running_days": "Fri",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "22423",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "22423 is Gorakhpur-Amritsar Jan Sadharan Superfast Express (GKP->ASR), not Guwahati Rajdhani.",
+    "previous_value": {
+      "train_name": "Guwahati-New Delhi Rajdhani Express",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "GHY",
+      "source_station_name": "GUWAHATI",
+      "destination_station_code": "NDLS",
+      "destination_station_name": "NEW DELHI",
+      "running_days": "Mon",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Gorakhpur - Amritsar Jan Sadharan SF Express",
+      "train_type": "Superfast Express",
+      "service_type": "Superfast Express",
+      "source_station_code": "GKP",
+      "source_station_name": "GORAKHPUR JN",
+      "destination_station_code": "ASR",
+      "destination_station_name": "AMRITSAR JN",
+      "running_days": "Mon",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "22424",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Return pair of 22423: Amritsar-Gorakhpur Jan Sadharan Superfast Express (ASR->GKP).",
+    "previous_value": {
+      "train_name": "New Delhi-Guwahati Rajdhani Express",
+      "train_type": "Rajdhani",
+      "service_type": "Rajdhani",
+      "source_station_code": "NDLS",
+      "source_station_name": "NEW DELHI",
+      "destination_station_code": "GHY",
+      "destination_station_name": "GUWAHATI",
+      "running_days": "Sun",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Amritsar - Gorakhpur Jan Sadharan SF Express",
+      "train_type": "Superfast Express",
+      "service_type": "Superfast Express",
+      "source_station_code": "ASR",
+      "source_station_name": "AMRITSAR JN",
+      "destination_station_code": "GKP",
+      "destination_station_name": "GORAKHPUR JN",
+      "running_days": "Sun",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12244",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Corroborated by Indian Railways timetable and live GTFS-RT label 'CBE MAS SHATABDI'. Converted from Duronto to Shatabdi.",
+    "previous_value": {
+      "train_name": "Coimbatore-Chennai Central AC Duronto Express",
+      "train_type": "Duronto",
+      "service_type": "Duronto",
+      "source_station_code": "CBE",
+      "source_station_name": "COIMBATORE JN",
+      "destination_station_code": "MAS",
+      "destination_station_name": "CHENNAI CENTRAL",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Coimbatore - MGR Chennai Central Shatabdi Express",
+      "train_type": "Shatabdi",
+      "service_type": "Shatabdi",
+      "source_station_code": "CBE",
+      "source_station_name": "COIMBATORE JN",
+      "destination_station_code": "MAS",
+      "destination_station_name": "MGR CHENNAI CENTRAL",
+      "running_days": "Daily",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "12349",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Corroborated by Indian Railways timetable and live GTFS-RT label 'GODA NDLS HMSFR'. Not Bhagalpur SF Express.",
+    "previous_value": {
+      "train_name": "Bhagalpur-NewDelhi Weekly SF Express",
+      "train_type": "Superfast",
+      "service_type": "Superfast",
+      "source_station_code": "BGP",
+      "source_station_name": "BHAGALPUR",
+      "destination_station_code": "NDLS",
+      "destination_station_name": "NEW DELHI",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Godda - New Delhi Humsafar Express",
+      "train_type": "Others",
+      "service_type": "Others",
+      "source_station_code": "GODA",
+      "source_station_name": "GODDA",
+      "destination_station_code": "NDLS",
+      "destination_station_name": "NEW DELHI",
+      "running_days": "Daily",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T09:47:33.149579+00:00",
+    "train_number": "15657",
+    "status": "VERIFIED_CHANGE",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "evidence": "Corroborated by Indian Railways timetable and live GTFS-RT label 'BRAHMPUTRA MAIL'. Not Kanchanjungha Express.",
+    "previous_value": {
+      "train_name": "KOLKATA SEALDAH - GUWAHATI KanchanJungha Exp",
+      "train_type": "Express",
+      "service_type": "Mail/Express",
+      "source_station_code": "SDAH",
+      "source_station_name": "KOLKATA SEALDAH",
+      "destination_station_code": "GHY",
+      "destination_station_name": "GUWAHATI",
+      "running_days": "Daily",
+      "classification_source": "CATALOGUE_VERIFIED",
+      "classification_confidence": "High"
+    },
+    "new_value": {
+      "train_name": "Brahmaputra Mail",
+      "train_type": "Others",
+      "service_type": "Others",
+      "source_station_code": "DLI",
+      "source_station_name": "OLD DELHI",
+      "destination_station_code": "KYQ",
+      "destination_station_name": "KAMAKHYA JN",
+      "running_days": "Daily",
+      "classification_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "classification_confidence": "HIGH"
+    }
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "entity": "station",
+    "station_code": "LKO",
+    "changed_field": "station_name",
+    "previous_value": "LUCKNOW JN",
+    "new_value": "LUCKNOW CHARBAGH",
+    "source": "IR_STATION_REGISTRY_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "LKO is Lucknow Charbagh (NR); LJN is Lucknow Junction (NER). Previous labels caused users to select LKO for Lucknow Junction."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "entity": "station",
+    "station_code": "LJN",
+    "changed_field": "station_name",
+    "previous_value": "LUCKNOW LJN",
+    "new_value": "LUCKNOW JN",
+    "source": "IR_STATION_REGISTRY_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "LKO is Lucknow Charbagh (NR); LJN is Lucknow Junction (NER). Previous labels caused users to select LKO for Lucknow Junction."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "13019",
+    "changed_field": "lko_ljn_halt_assignment",
+    "previous_value": {
+      "LKO": [
+        "00:25:00",
+        "00:25:00"
+      ],
+      "LJN": [
+        "00:01:00",
+        "00:25:00"
+      ]
+    },
+    "new_value": {
+      "LKO": [
+        "00:01:00",
+        "00:25:00"
+      ],
+      "LJN": [
+        "00:25:00",
+        "00:25:00"
+      ]
+    },
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Bagh Express (13019/13020) halts at Lucknow Charbagh (LKO), not LJN."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "13020",
+    "changed_field": "lko_ljn_halt_assignment",
+    "previous_value": {
+      "LKO": [
+        "05:55:00",
+        "05:55:00"
+      ],
+      "LJN": [
+        "05:55:00",
+        "06:20:00"
+      ]
+    },
+    "new_value": {
+      "LKO": [
+        "05:55:00",
+        "06:20:00"
+      ],
+      "LJN": [
+        "05:55:00",
+        "05:55:00"
+      ]
+    },
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Bagh Express (13019/13020) halts at Lucknow Charbagh (LKO), not LJN."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "12209",
+    "changed_field": "running_days",
+    "previous_value": "Daily",
+    "new_value": "Tue",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Kanpur-Kathgodam Garib Rath operates weekly on Tuesdays only (NOT Daily)."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "12210",
+    "changed_field": "running_days",
+    "previous_value": "Daily",
+    "new_value": "Mon",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Kathgodam-Kanpur Garib Rath operates weekly on Mondays only (NOT Daily)."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "12207",
+    "changed_field": "running_days",
+    "previous_value": "Daily",
+    "new_value": "Tue",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Kathgodam-Jammu Tawi Garib Rath operates weekly on Tuesdays only (NOT Daily)."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "12208",
+    "changed_field": "running_days",
+    "previous_value": "Daily",
+    "new_value": "Sun",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Jammu Tawi-Kathgodam Garib Rath operates weekly on Sundays only (NOT Daily)."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "12301",
+    "changed_field": "running_days",
+    "previous_value": "Daily",
+    "new_value": "Mon,Tue,Wed,Thu,Fri,Sat",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Howrah-New Delhi Rajdhani (via Gaya) runs 6 days/week except Sunday."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "12305",
+    "changed_field": "running_days",
+    "previous_value": "Daily",
+    "new_value": "Sun",
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "Howrah-New Delhi Rajdhani (via Patna) operates weekly on Sundays only."
+  },
+  {
+    "timestamp": "2026-12-28T10:07:35.097391+00:00",
+    "train_number": "15043",
+    "changed_field": "insert_verified_train",
+    "previous_value": null,
+    "new_value": {
+      "train_name": "Lucknow Jn - Kathgodam Express",
+      "origin": "LJN",
+      "destination": "KGM",
+      "running_days": "Mon,Wed,Thu,Fri,Sun",
+      "stops_inserted": 5
+    },
+    "source": "IR_TIMETABLE_VERIFIED_2026_12",
+    "confidence": "HIGH",
+    "mode": "MANUAL_VERIFIED",
+    "reason": "15043 was completely missing from seed catalogue. Verified major stops only (Mon/Wed/Thu/Fri/Sun — excluded on Saturday 02-01-2027)."
+  }
+]
