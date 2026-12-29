@@ -21,8 +21,30 @@ class Settings(BaseSettings):
     DATABASE_URL: str = (
         "postgresql+psycopg://postgres:password@localhost:5432/traintrack"
     )
+    DB_POOL_SIZE: int = 2
+    DB_MAX_OVERFLOW: int = 3
+    DB_POOL_TIMEOUT: int = 30
+    DB_POOL_RECYCLE: int = 300
+    DB_POOL_PRE_PING: bool = True
+    DB_CONNECT_TIMEOUT: int = 10
+    # None = auto (0 for Neon "-pooler." transaction-pooler hosts, driver default for direct/local).
+    DB_PREPARE_THRESHOLD: int | None = None
 
     DEBUG: bool = True
+    LOG_LEVEL: str = "INFO"
+    LOG_FORMAT: str = "text"
+
+    # Security & rate limiting
+    ADMIN_API_KEY: str = ""
+    NTES_SCRAPE_MAX_CONCURRENCY: int = 2
+    NTES_SCRAPE_QUEUE_TIMEOUT_SECONDS: float = 5.0
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_API_PER_MINUTE: int = 180
+    RATE_LIMIT_SEARCH_PER_MINUTE: int = 10
+    RATE_LIMIT_EXPORT_PER_MINUTE: int = 10
+
+    # Playwright binary location override (e.g., /ms-playwright in Docker)
+    PLAYWRIGHT_BROWSERS_PATH: str = ""
 
     NTES_SCHEDULER_ENABLED: bool = True
     NTES_REFRESH_INTERVAL_SECONDS: int = 480
@@ -32,6 +54,10 @@ class Settings(BaseSettings):
     NTES_POSITION_STALE_MINUTES: int = 30
     LIVE_MAP_FRESH_MINUTES: int = 15
     LIVE_MAP_AGING_MINUTES: int = 30
+
+    # Weekly catalogue verification scheduler (disabled by default for initial prod deploy)
+    CATALOGUE_VERIFY_SCHEDULER_ENABLED: bool = False
+    CATALOGUE_VERIFY_INTERVAL_SECONDS: int = 604800
 
     # Stage 22.2: Progressive Fleet Ingestion Scheduler (disabled & dry-run by default)
     FLEET_INGESTION_ENABLED: bool = False
@@ -58,6 +84,10 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore"
     )
+
+    @property
+    def is_production(self) -> bool:
+        return self.APP_ENV.strip().lower() == "production"
 
     def get_cors_origins(self) -> list[str]:
         """Return explicit, deduplicated CORS origins (never wildcard with credentials)."""

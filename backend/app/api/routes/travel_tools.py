@@ -1,10 +1,11 @@
 from datetime import date
 import re
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.security import require_admin_key
 from app.services.catalogue_verification_scheduler import catalogue_verification_scheduler
 from app.services.gtfs_rt_service import gtfs_rt_consumer
 from app.services.punctuality_collector_service import get_punctuality_overview
@@ -164,7 +165,12 @@ def read_train_comparison(
 
 
 @router.get("/gtfs-rt/status")
-def read_gtfs_rt_status(refresh: bool = Query(False)):
+def read_gtfs_rt_status(
+    refresh: bool = Query(False),
+    x_admin_key: str | None = Header(default=None, alias="X-Admin-Key"),
+):
+    if refresh:
+        require_admin_key(x_admin_key)
     return {"success": True, "data": gtfs_rt_consumer.get_status(allow_fetch=refresh)}
 
 

@@ -1,0 +1,6 @@
+# TrainTrack Backend — Offline OSM / Data Ingestion Dependencies (Target: Python 3.12)
+# Only required when running scripts/import_railway_infrastructure.py or other OSM PBF imports.
+# Not required in the runtime FastAPI production container.
+
+-r requirements-prod.txt
+osmium==4.0.2

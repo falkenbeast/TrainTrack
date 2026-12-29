@@ -1,0 +1,19 @@
+# TrainTrack Backend — Pinned Production Runtime Dependencies (Target: Python 3.12, Linux x86_64/arm64)
+# Install Chromium separately inside the image:
+#   playwright install chromium && playwright install-deps chromium
+# Offline OSM import dependency (osmium) is separated into requirements-ingest.txt.
+
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-dotenv==1.0.1
+pydantic==2.11.4
+pydantic-settings==2.9.1
+sqlalchemy==2.0.40
+psycopg[binary]==3.2.7
+geoalchemy2==0.17.1
+alembic==1.15.2
+httpx==0.28.1
+playwright==1.52.0
+beautifulsoup4==4.13.4
+shapely==2.1.0
+pyarrow==19.0.1

@@ -17,12 +17,12 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timedelta, timezone
 import logging
-import os
 from typing import Any
 
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import text
 
+from app.config import settings
 from app.core.database import SessionLocal
 from app.services.catalogue_audit_service import run_full_catalogue_audit
 
@@ -67,13 +67,12 @@ class CatalogueVerificationScheduler:
     """Single-instance weekly scheduler for catalogue accuracy verification."""
 
     def __init__(self, interval_seconds: int | None = None) -> None:
-        env_interval = os.getenv("CATALOGUE_VERIFY_INTERVAL_SECONDS")
         self.interval_seconds = (
             interval_seconds
             if interval_seconds is not None
-            else (int(env_interval) if env_interval and env_interval.isdigit() else DEFAULT_INTERVAL_SECONDS)
+            else int(settings.CATALOGUE_VERIFY_INTERVAL_SECONDS or DEFAULT_INTERVAL_SECONDS)
         )
-        self.enabled = os.getenv("CATALOGUE_VERIFY_SCHEDULER_ENABLED", "true").lower() != "false"
+        self.enabled = bool(settings.CATALOGUE_VERIFY_SCHEDULER_ENABLED)
         self._task: asyncio.Task[None] | None = None
         self._stop_event: asyncio.Event | None = None
         self._last_run_at: str | None = None

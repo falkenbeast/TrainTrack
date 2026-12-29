@@ -1,0 +1,53 @@
+# TrainTrack Production Caddyfile
+# Serves https://api.falkenbeast.in -> internal backend:8000
+# Database port 5432 is NEVER exposed or proxied.
+# Recommended Cloudflare SSL/TLS mode: Full (strict) once origin cert is issued.
+
+{
+	# Optional: uncomment and set your ops email for Let's Encrypt notifications
+	# email ops@falkenbeast.in
+}
+
+api.falkenbeast.in {
+	# Compress JSON responses cleanly
+	encode gzip zstd
+
+	# Limit inbound request payload size
+	request_body {
+		max_size 2MB
+	}
+
+	# Reverse-proxy security headers (supplementing FastAPI headers)
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Structured JSON access logs
+	log {
+		output stdout
+		format json
+	}
+
+	# Forward all API traffic to single-worker FastAPI container
+	reverse_proxy backend:8000 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+
+		# Accommodate Playwright-backed NTES lookups without premature gateway timeouts
+		transport http {
+			dial_timeout 10s
+			read_timeout 120s
+			write_timeout 120s
+		}
+
+		health_uri /api/v1/system/health/ready
+		health_interval 30s
+		health_timeout 10s
+	}
+}

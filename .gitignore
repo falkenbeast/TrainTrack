@@ -1,0 +1,69 @@
+# Environment files and secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.crt
+
+# Python virtual environments and bytecode
+venv/
+.venv/
+env/
+backend/venv/
+frontend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/scratch/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Debug HTML, captures, and temporary review assets
+backend/ntes_debug.html
+backend/debug/
+*.debug.html
+marker-*-review/
+
+# Database dumps, backups, and local DB files
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.bz2
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+
+# Temporary logs
+*.log
+logs/
+backend/logs/
+
+# Large local generated / transient data (keep curated datasets and templates)
+backend/data/catalogue_refresh_staging.json
+backend/data/train_records/
+*.osm.pbf
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

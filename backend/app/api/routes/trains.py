@@ -11,7 +11,9 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.core.database import SessionLocal, get_db
+from app.core.security import acquire_scrape_slot, make_rate_limit_dependency
 from app.models.journey import Journey
 from app.models.train import Train
 from app.scrapers.ntes_scraper import scrape_train
@@ -116,7 +118,17 @@ def autocomplete_trains(
     }
 
 
-@router.post("/search")
+@router.post(
+    "/search",
+    dependencies=[
+        Depends(
+            make_rate_limit_dependency(
+                "ntes_search",
+                lambda: settings.RATE_LIMIT_SEARCH_PER_MINUTE,
+            )
+        )
+    ],
+)
 async def search_train(
     request: TrainSearchRequest,
     db: Session = Depends(get_db),
@@ -132,13 +144,16 @@ async def search_train(
 
     started = time.monotonic()
     try:
-        result = await run_in_threadpool(
-            partial(
-                scrape_train,
-                train_number,
-                request.journey_date.isoformat()
+        async with acquire_scrape_slot():
+            result = await run_in_threadpool(
+                partial(
+                    scrape_train,
+                    train_number,
+                    request.journey_date.isoformat()
+                )
             )
-        )
+    except HTTPException:
+        raise
     except ValueError as error:
         raise HTTPException(
             status_code=400,

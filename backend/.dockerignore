@@ -1,0 +1,54 @@
+# Environment files and secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# Virtual environments and Python bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Debug HTML, captures, tests, and offline scripts
+ntes_debug.html
+debug/
+*.debug.html
+tests/
+scripts/
+
+# Database dumps, backups, and local DB files
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.db
+*.sqlite*
+
+# Logs
+*.log
+logs/
+
+# IDE / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Non-runtime / large offline data files (keep small runtime JSON files)
+data/catalogue_refresh_staging.json
+data/train_records/
+data/routes/
+data/stations/
+data/*.geojson
+data/*.md
+*.osm.pbf
+
+# Offline-only dependencies (not needed in API runtime image)
+requirements-ingest.txt

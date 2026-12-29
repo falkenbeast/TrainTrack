@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.security import require_admin_key
 from app.services.monitoring_service import (
     get_monitoring_journey_integrity,
     get_monitoring_overview,
@@ -13,7 +14,11 @@ from app.services.monitoring_service import (
 )
 
 
-router = APIRouter(prefix="/monitoring", tags=["Monitoring"])
+router = APIRouter(
+    prefix="/monitoring",
+    tags=["Monitoring"],
+    dependencies=[Depends(require_admin_key)],
+)
 
 
 @router.get("/overview")

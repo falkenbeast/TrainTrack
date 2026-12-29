@@ -9,10 +9,13 @@ from fastapi.responses import JSONResponse
 from app.api.routes import analytics, infrastructure, monitoring, routes, stations, system, topology, trains, travel_tools
 from app.config import settings
 from app.core.database import check_database_connection, dispose_engine
+from app.core.logging_config import configure_logging
+from app.core.security import get_client_ip, rate_limiter
 from app.services.catalogue_verification_scheduler import catalogue_verification_scheduler
 from app.workers.scheduler import ntes_scheduler
 
 
+configure_logging(level=settings.LOG_LEVEL, log_format=settings.LOG_FORMAT)
 logger = logging.getLogger("traintrack.app")
 
 
@@ -35,7 +38,10 @@ async def lifespan(app: FastAPI):
 
     if settings.NTES_SCHEDULER_ENABLED:
         await ntes_scheduler.start()
-    await catalogue_verification_scheduler.start()
+    if settings.CATALOGUE_VERIFY_SCHEDULER_ENABLED:
+        await catalogue_verification_scheduler.start()
+    else:
+        logger.info("Catalogue verification scheduler disabled by configuration.")
 
     try:
         yield
@@ -46,13 +52,50 @@ async def lifespan(app: FastAPI):
         logger.info("SQLAlchemy engine disposed.")
 
 
+_is_prod = settings.is_production
+
 app = FastAPI(
     title=settings.APP_NAME,
     description="Indian Railway Tracking Platform",
     version=settings.APP_VERSION,
-    debug=bool(settings.DEBUG and settings.APP_ENV.lower() == "development"),
+    debug=bool(settings.DEBUG and not _is_prod),
+    docs_url=None if _is_prod else "/docs",
+    redoc_url=None if _is_prod else "/redoc",
+    openapi_url=None if _is_prod else "/openapi.json",
     lifespan=lifespan,
 )
+
+
+@app.middleware("http")
+async def security_and_rate_limit_middleware(request: Request, call_next):
+    path = request.url.path
+    if (
+        settings.RATE_LIMIT_ENABLED
+        and request.method != "OPTIONS"
+        and path.startswith("/api/v1/")
+        and not path.startswith("/api/v1/system/health")
+    ):
+        allowed, retry_after = rate_limiter.check(
+            scope="api_global",
+            client_ip=get_client_ip(request),
+            limit=settings.RATE_LIMIT_API_PER_MINUTE,
+            window_seconds=60,
+        )
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                content={
+                    "success": False,
+                    "detail": "Rate limit exceeded. Please try again shortly.",
+                },
+                headers={"Retry-After": str(retry_after)},
+            )
+
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    return response
 
 
 @app.exception_handler(Exception)
@@ -67,13 +110,13 @@ async def safe_unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 
-# Frontend connection
+# Frontend connection (explicit origins only, credentials disabled)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.get_cors_origins(),
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-Admin-Key"],
 )
 
 
@@ -99,10 +142,11 @@ app.include_router(
 
 @app.get("/")
 async def root():
-
-    return {
+    payload = {
         "application": "TrainTrack",
         "message": "TrainTrack Backend is running",
         "version": settings.APP_VERSION,
-        "documentation": "/docs"
     }
+    if not _is_prod:
+        payload["documentation"] = "/docs"
+    return payload

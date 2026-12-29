@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.security import require_admin_key
 from app.services.fleet_scheduler_service import (
     get_fleet_scheduler_summary,
     run_fleet_dry_run_simulation,
@@ -62,22 +63,22 @@ def read_live_map_summary(db: Session = Depends(get_db)):
     return {"success": True, "data": get_live_map_summary(db)}
 
 
-@live_map_router.get("/fleet/summary")
+@live_map_router.get("/fleet/summary", dependencies=[Depends(require_admin_key)])
 def read_fleet_scheduler_summary(db: Session = Depends(get_db)):
     return {"success": True, "data": get_fleet_scheduler_summary(db)}
 
 
-@live_map_router.post("/fleet/dry-run")
+@live_map_router.post("/fleet/dry-run", dependencies=[Depends(require_admin_key)])
 def execute_fleet_dry_run_simulation(db: Session = Depends(get_db)):
     return {"success": True, "data": run_fleet_dry_run_simulation(db)}
 
 
-@live_map_router.get("/fleet/vande-bharat/readiness")
+@live_map_router.get("/fleet/vande-bharat/readiness", dependencies=[Depends(require_admin_key)])
 def read_vande_bharat_ntes_readiness(db: Session = Depends(get_db)):
     return {"success": True, "data": inspect_ntes_readiness(db)}
 
 
-@live_map_router.post("/fleet/vande-bharat/dry-run-queue")
+@live_map_router.post("/fleet/vande-bharat/dry-run-queue", dependencies=[Depends(require_admin_key)])
 def execute_vande_bharat_dry_run_queue(
     limit: int = Query(20, ge=1, le=200),
     pause: bool = Query(False),

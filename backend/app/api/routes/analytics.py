@@ -5,7 +5,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.core.database import get_db
+from app.core.security import make_rate_limit_dependency
 from app.services.analytics_service import (
     export_historical_journeys_csv,
     get_delay_analytics,
@@ -141,7 +143,17 @@ def read_historical_journeys(
     return {"success": True, "data": data}
 
 
-@router.get("/journeys/export")
+@router.get(
+    "/journeys/export",
+    dependencies=[
+        Depends(
+            make_rate_limit_dependency(
+                "analytics_export",
+                lambda: settings.RATE_LIMIT_EXPORT_PER_MINUTE,
+            )
+        )
+    ],
+)
 def export_journeys_csv(
     start_date: date | None = Query(None),
     end_date: date | None = Query(None),
