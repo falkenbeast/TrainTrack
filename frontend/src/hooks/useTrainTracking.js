@@ -33,6 +33,7 @@ import {
   normalizeLokoSchedule,
 } from "../utils/lokoNormalizer";
 import {
+  classifyJourneyDateRelation,
   getTodayISTDate,
   resolveJourneyDate,
 } from "../utils/journeyDateResolver";
@@ -44,6 +45,7 @@ import {
 export const TRACKING_MODES = {
   LIVE: "LIVE_MODE",
   HISTORICAL: "HISTORICAL_MODE",
+  FUTURE: "FUTURE_MODE",
 };
 
 export const SELECTION_SOURCES = {
@@ -197,7 +199,11 @@ export function useTrainTracking() {
         }
         if (res?.success && res?.data) {
           setSelectedPosition((prev) => {
-            if (prev?.source === "LOKO" || prev?.source === "HISTORICAL") {
+            if (
+              prev?.source === "LOKO" ||
+              prev?.source === "HISTORICAL" ||
+              prev?.source === "FUTURE"
+            ) {
               return prev;
             }
             return res.data;
@@ -221,9 +227,13 @@ export function useTrainTracking() {
     []
   );
 
-  // Periodic read-only polling of selected train position (LIVE mode only, never historical or LOKO-owned)
+  // Periodic read-only polling of selected train position (LIVE mode only, never historical, future, or LOKO-owned)
   useEffect(() => {
-    if (!selectedTrain?.train_number || selectedTrain?.data_mode === "HISTORICAL") {
+    if (
+      !selectedTrain?.train_number ||
+      selectedTrain?.data_mode === "HISTORICAL" ||
+      selectedTrain?.data_mode === "FUTURE"
+    ) {
       return undefined;
     }
     const seqAtMount = activeSearchSeqRef.current;
@@ -231,7 +241,8 @@ export function useTrainTracking() {
       if (
         document.visibilityState === "visible" &&
         selectedPositionSourceRef.current !== "LOKO" &&
-        selectedPositionSourceRef.current !== "HISTORICAL"
+        selectedPositionSourceRef.current !== "HISTORICAL" &&
+        selectedPositionSourceRef.current !== "FUTURE"
       ) {
         fetchPositionReadOnly(
           selectedTrain.train_number,
@@ -318,21 +329,34 @@ export function useTrainTracking() {
         (liveRecord ? SELECTION_SOURCES.LIVE_MAP : SELECTION_SOURCES.MANUAL_SEARCH);
 
       let mode = options?.mode || null;
-      if (mode !== TRACKING_MODES.LIVE && mode !== TRACKING_MODES.HISTORICAL) {
-        if (
-          selectionSource === SELECTION_SOURCES.LIVE_MAP ||
-          selectionSource === SELECTION_SOURCES.LIVE_SEARCH ||
-          Boolean(liveRecord)
+      const dateRelation = classifyJourneyDateRelation(journeyDate);
+      if (
+        mode !== TRACKING_MODES.LIVE &&
+        mode !== TRACKING_MODES.HISTORICAL &&
+        mode !== TRACKING_MODES.FUTURE
+      ) {
+        if (dateRelation === "FUTURE") {
+          mode = TRACKING_MODES.FUTURE;
+        } else if (
+          (selectionSource === SELECTION_SOURCES.LIVE_MAP ||
+            selectionSource === SELECTION_SOURCES.LIVE_SEARCH ||
+            Boolean(liveRecord)) &&
+          dateRelation !== "FUTURE"
         ) {
           mode = TRACKING_MODES.LIVE;
-        } else if (options?.manualDateSelection || journeyDate !== todayDate) {
+        } else if (dateRelation === "PAST") {
           mode = TRACKING_MODES.HISTORICAL;
         } else {
           mode = TRACKING_MODES.LIVE;
         }
       }
 
-      const dataMode = mode === TRACKING_MODES.HISTORICAL ? "HISTORICAL" : "LIVE";
+      const dataMode =
+        mode === TRACKING_MODES.FUTURE
+          ? "FUTURE"
+          : mode === TRACKING_MODES.HISTORICAL
+          ? "HISTORICAL"
+          : "LIVE";
       const effectiveLiveRecord = mode === TRACKING_MODES.LIVE ? liveRecord : null;
 
       if (!/^\d{4,6}$/.test(trainNumber)) {
@@ -465,8 +489,10 @@ export function useTrainTracking() {
           );
           const rawProvStatus = liveRec
             ? "RUNNING"
+            : dataMode === "FUTURE"
+            ? "YET_TO_START"
             : trainObj?.journey_status &&
-              !["SCHEDULED", "HISTORICAL", "NOT_SCHEDULED"].includes(
+              !["SCHEDULED", "HISTORICAL", "NOT_SCHEDULED", "YET_TO_START"].includes(
                 String(trainObj.journey_status).toUpperCase()
               )
             ? trainObj.journey_status
@@ -511,7 +537,11 @@ export function useTrainTracking() {
           hydratedTrain = { ...hydratedTrain, lifecycle: lifecycleData };
         }
         const effectivePosition =
-          lifecycleData && !lifecycleData.show_estimated_marker ? null : position;
+          dataMode === "FUTURE" ||
+          dataMode === "HISTORICAL" ||
+          (lifecycleData && !lifecycleData.show_estimated_marker)
+            ? null
+            : position;
         setSelectedTrain(hydratedTrain);
         setSelectedPosition(effectivePosition);
 
@@ -524,6 +554,12 @@ export function useTrainTracking() {
         if (searchSeq === activeSearchSeqRef.current) {
           setSearchLoading(false);
           setLifecycleLoading(false);
+        }
+
+        // Future journeys display scheduled route & timeline with "Yet to start" — never fetch live/NTES actuals
+        if (dataMode === "FUTURE") {
+          setNtesActualStatus("IDLE");
+          return searchSeq === activeSearchSeqRef.current ? hydratedTrain : null;
         }
 
         // 2. Atomic Loko -> NTES fallback (ONLY when at least one stopping station lacks a complete actual pair)
@@ -750,15 +786,21 @@ export function useTrainTracking() {
   const syncSelectedFromLiveFeed = useCallback((liveRecord) => {
     if (!liveRecord) return;
     const ctx = selectionContextRef.current;
-    if (!ctx || ctx.mode === TRACKING_MODES.HISTORICAL) return;
+    if (
+      !ctx ||
+      ctx.mode === TRACKING_MODES.HISTORICAL ||
+      ctx.mode === TRACKING_MODES.FUTURE
+    ) {
+      return;
+    }
 
     const liveResolvedDate =
       resolveJourneyDate(liveRecord)?.resolvedJourneyDate ||
       String(liveRecord.journey_date || "").trim() ||
       null;
     if (
-      liveResolvedDate &&
-      ctx.journeyDate &&
+      !liveResolvedDate ||
+      !ctx.journeyDate ||
       liveResolvedDate !== String(ctx.journeyDate).trim()
     ) {
       return;
@@ -777,10 +819,12 @@ export function useTrainTracking() {
     const isStale = Boolean(liveRecord.is_stale);
 
     setSelectedPosition((prev) => {
-      if (!prev || prev.source === "HISTORICAL") return prev;
-      if (selectionContextRef.current?.mode === TRACKING_MODES.HISTORICAL) return prev;
+      if (!prev || prev.source === "HISTORICAL" || prev.source === "FUTURE") return prev;
+      const curMode = selectionContextRef.current?.mode;
+      if (curMode === TRACKING_MODES.HISTORICAL || curMode === TRACKING_MODES.FUTURE) {
+        return prev;
+      }
       if (
-        liveResolvedDate &&
         prev.journey_date &&
         liveResolvedDate !== String(prev.journey_date).trim()
       ) {
@@ -836,10 +880,10 @@ export function useTrainTracking() {
     });
 
     setSelectedTrain((prev) => {
-      if (!prev || prev.data_mode === "HISTORICAL") return prev;
-      if (selectionContextRef.current?.mode === TRACKING_MODES.HISTORICAL) return prev;
+      if (!prev || prev.data_mode === "HISTORICAL" || prev.data_mode === "FUTURE") return prev;
+      const curMode = selectionContextRef.current?.mode;
+      if (curMode === TRACKING_MODES.HISTORICAL || curMode === TRACKING_MODES.FUTURE) return prev;
       if (
-        liveResolvedDate &&
         prev.journey_date &&
         liveResolvedDate !== String(prev.journey_date).trim()
       ) {
@@ -989,6 +1033,10 @@ export function useTrainTracking() {
 
       const seq = activeSearchSeqRef.current;
       const mode = selectionContextRef.current?.mode || TRACKING_MODES.LIVE;
+      if (mode === TRACKING_MODES.FUTURE) {
+        refreshInFlightRef.current = null;
+        return null;
+      }
       const ntesKey = `${mode}::${cleanedTrain}::${cleanedDate}`;
       const cacheTtlMs = mode === TRACKING_MODES.HISTORICAL ? 10 * 60 * 1000 : 45 * 1000;
       const beforeFingerprint = computeTrainTimingsFingerprint(selectedTrainRef.current);
@@ -1259,7 +1307,9 @@ export function useTrainTracking() {
     if (
       !selectedTrain?.train_number ||
       selectedTrain?.data_mode === "HISTORICAL" ||
-      appMode === TRACKING_MODES.HISTORICAL
+      selectedTrain?.data_mode === "FUTURE" ||
+      appMode === TRACKING_MODES.HISTORICAL ||
+      appMode === TRACKING_MODES.FUTURE
     ) {
       return undefined;
     }

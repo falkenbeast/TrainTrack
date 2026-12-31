@@ -31,6 +31,38 @@ export function getTodayISTDate(now = new Date()) {
   return getIndiaCalendarParts(now).date;
 }
 
+export function classifyJourneyDateRelation(journeyDate, now = new Date()) {
+  const cleaned = parseValidDateOnly(journeyDate);
+  if (!cleaned) return "UNKNOWN";
+  const today = getTodayISTDate(now);
+  if (cleaned < today) return "PAST";
+  if (cleaned > today) return "FUTURE";
+  return "TODAY";
+}
+
+export function computeJourneyInstanceKey(trainOrNumber, journeyDate = null, dayOffset = null) {
+  if (trainOrNumber && typeof trainOrNumber === "object") {
+    const tn = String(
+      trainOrNumber.train_number ?? trainOrNumber.trainNumber ?? ""
+    ).trim();
+    const jd = parseValidDateOnly(
+      trainOrNumber.journey_date ?? trainOrNumber.journeyDate
+    );
+    const off = parseNonNegativeInt(
+      trainOrNumber.day_offset ?? trainOrNumber.dayOffset
+    );
+    if (jd) return `${tn}:${jd}`;
+    if (off !== null) return `${tn}:offset_${off}`;
+    return `${tn}:active`;
+  }
+  const tn = String(trainOrNumber ?? "").trim();
+  const jd = parseValidDateOnly(journeyDate);
+  const off = parseNonNegativeInt(dayOffset);
+  if (jd) return `${tn}:${jd}`;
+  if (off !== null) return `${tn}:offset_${off}`;
+  return `${tn}:active`;
+}
+
 export function addCalendarDays(value, amount) {
   const [year, month, day] = String(value).split("-").map(Number);
   const shifted = new Date(Date.UTC(year, month - 1, day + amount));
@@ -185,12 +217,34 @@ function inferFromTimetable(liveTrain, routeIntelligence, refNow) {
     liveTrain.departed === true ||
     Number(liveTrain.speed) > 0;
 
+  if (
+    liveTrain.is_live === false &&
+    liveTrain.departed === false &&
+    !(Number(liveTrain.speed) > 0)
+  ) {
+    return {
+      resolvedJourneyDate: null,
+      resolutionSource: "MANUAL_REQUIRED",
+      confidence: "NONE",
+      evidence: { reason: "NO_RUNNING_EVIDENCE" },
+      resolutionStatus: "UNAVAILABLE",
+    };
+  }
+
   const stopClock =
     parseClock(activeStop.scheduled_departure) ??
     parseClock(activeStop.scheduled_arrival);
-  const stopDay = Number.isInteger(Number(activeStop.journey_day))
+  const rawStopDay = Number.isInteger(Number(activeStop.journey_day))
     ? Number(activeStop.journey_day)
     : originDay;
+  // Handle overnight timetables where journey_day was not incremented past midnight
+  const stopDay =
+    rawStopDay === originDay &&
+    activeIdx > originIndex &&
+    stopClock !== null &&
+    stopClock < originDeparture
+      ? originDay + 1
+      : rawStopDay;
 
   if (stopClock === null) {
     return {

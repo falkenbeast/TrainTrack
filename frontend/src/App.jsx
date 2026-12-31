@@ -33,6 +33,7 @@ import {
   getVerifiedCategoryMap,
 } from "./services/trainApi";
 import {
+  classifyJourneyDateRelation,
   getTodayISTDate,
   resolveJourneyDate,
 } from "./utils/journeyDateResolver";
@@ -41,6 +42,7 @@ import { getLocalDate } from "./utils/trainUtils";
 import { buildJourneyProgress } from "./utils/journeyProgress";
 import {
   APPROVED_TRAIN_CATEGORIES,
+  computeLiveTrainInstanceId,
   isTrainVisibleForCategories,
   mergeLiveTrainMetadata,
   resolveTrainCategory,
@@ -116,6 +118,8 @@ export default function App() {
   const liveTrainsSeqRef = useRef(0);
   const hasLiveDataRef = useRef(false);
   const selectedTrainNumberRef = useRef("");
+  const selectedTrainDateRef = useRef("");
+  const urlRestoreDoneRef = useRef(false);
   const initialCatMap = getCachedVerifiedCategoryMapSync();
   const verifiedCategoryMapRef = useRef(initialCatMap || {});
   const verifiedCategoryStatusRef = useRef(
@@ -246,10 +250,10 @@ export default function App() {
       const stableCache = stableTrainCacheRef.current;
 
       setLiveTrains((prev) => {
-        const prevByNumber = new Map();
+        const prevByInstanceId = new Map();
         for (const pItem of prev) {
-          const pTn = String(pItem?.train_number || "").trim();
-          if (pTn) prevByNumber.set(pTn, pItem);
+          const pId = computeLiveTrainInstanceId(pItem);
+          if (pId) prevByInstanceId.set(pId, pItem);
         }
 
         // Guard against transient empty payload wiping valid on-screen markers
@@ -259,18 +263,33 @@ export default function App() {
 
         const mapped = result.trains.map((t) => {
           const tn = String(t.trainNumber || "").trim();
-          const prevItem = tn ? prevByNumber.get(tn) : null;
+          const resolvedDate =
+            t.journeyDate ||
+            resolveJourneyDate({
+              journey_date: t.journeyDate,
+              day_offset: t.dayOffset,
+              observation_timestamp: t.observationTimestamp,
+              feed_timestamp: t.feedTimestamp,
+            }).resolvedJourneyDate ||
+            null;
+          const instanceKey = computeLiveTrainInstanceId({
+            train_number: tn,
+            journey_date: resolvedDate,
+            day_offset: t.dayOffset,
+          });
+          const prevItem = instanceKey ? prevByInstanceId.get(instanceKey) : null;
           const verified = tn ? catMap[tn] : null;
           const hoverCached = tn ? readHoverCache(tn).entry : null;
           const stableCached = tn ? stableCache.get(tn) : null;
           const nextRaw = {
             provider: "LOKO",
+            instance_id: instanceKey,
             train_number: tn,
             train_name: "",
             source_station_name: "",
             destination_station_name: "",
             train_category: t.trainCategory || null,
-            journey_date: t.journeyDate,
+            journey_date: resolvedDate,
             day_offset: t.dayOffset,
             feed_timestamp: t.feedTimestamp,
             observation_timestamp: t.observationTimestamp,
@@ -305,12 +324,17 @@ export default function App() {
 
         hasLiveDataRef.current = mapped.length > 0;
         const activeTn = selectedTrainNumberRef.current;
+        const activeDate = selectedTrainDateRef.current;
         if (!activeTn) return mapped;
+        const activeKey = activeDate ? `${activeTn}:${activeDate}` : null;
+        if (!activeKey) return mapped;
         const stillPresent = mapped.some(
-          (item) => String(item.train_number || "").trim() === activeTn
+          (item) =>
+            String(item.train_number || "").trim() === activeTn &&
+            String(item.journey_date || "").trim() === activeDate
         );
         if (stillPresent) return mapped;
-        const prevMatch = prevByNumber.get(activeTn);
+        const prevMatch = prevByInstanceId.get(activeKey);
         return prevMatch ? [...mapped, { ...prevMatch, is_stale: true }] : mapped;
       });
       setLokoMeta({
@@ -460,7 +484,30 @@ export default function App() {
 
   useEffect(() => {
     selectedTrainNumberRef.current = String(selectedTrain?.train_number || "").trim();
-  }, [selectedTrain?.train_number]);
+    selectedTrainDateRef.current = String(selectedTrain?.journey_date || "").trim();
+  }, [selectedTrain?.train_number, selectedTrain?.journey_date]);
+
+  const syncTrainDateUrl = useCallback((trainNumber, journeyDate) => {
+    if (typeof window === "undefined") return;
+    const parsed = parseLocation(window.location);
+    const params = new URLSearchParams(parsed.params || "");
+    if (trainNumber && /^\d{4,6}$/.test(String(trainNumber).trim())) {
+      params.set("train", String(trainNumber).trim());
+      if (journeyDate && /^\d{4}-\d{2}-\d{2}$/.test(String(journeyDate).trim())) {
+        params.set("date", String(journeyDate).trim());
+      } else {
+        params.delete("date");
+      }
+    } else {
+      params.delete("train");
+      params.delete("date");
+    }
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState(window.history.state, "", nextUrl);
+    }
+  }, []);
 
   const clearSelectedStation = useCallback(() => {
     if (stationAbortRef.current) {
@@ -722,8 +769,9 @@ export default function App() {
     setJourneyDateUnavailable(false);
     setJourneyDateOverride(undefined);
     setIsTrainPanelMinimized(false);
+    syncTrainDateUrl(null, null);
     clearSelectedTrain();
-  }, [clearSelectedTrain]);
+  }, [clearSelectedTrain, syncTrainDateUrl]);
 
   useEffect(() => {
     if (!selectedTrain && !liveSelectionTarget) return;
@@ -751,12 +799,14 @@ export default function App() {
     [selectedTrain, selectedPosition, selectedRouteGeometry]
   );
 
-  // Sync selected train position, progress, and route split ONLY in LIVE_MODE for matching journey date
+  // Sync selected train position, progress, and route split ONLY in LIVE_MODE for exact matching journey instance
   useEffect(() => {
     if (
       appMode === TRACKING_MODES.HISTORICAL ||
+      appMode === TRACKING_MODES.FUTURE ||
       !selectedTrain?.train_number ||
       selectedTrain?.data_mode === "HISTORICAL" ||
+      selectedTrain?.data_mode === "FUTURE" ||
       !Array.isArray(liveTrains) ||
       liveTrains.length === 0
     ) {
@@ -764,19 +814,50 @@ export default function App() {
     }
     const tn = String(selectedTrain.train_number).trim();
     const selDate = String(selectedTrain.journey_date || "").trim();
+    if (!selDate) return;
     const matched = liveTrains.find((t) => {
       if (String(t.train_number || "").trim() !== tn) return false;
-      if (!selDate) return true;
       const liveDate =
         String(t.journey_date || "").trim() ||
         resolveJourneyDate(t).resolvedJourneyDate ||
         "";
-      return !liveDate || liveDate === selDate;
+      return Boolean(liveDate) && liveDate === selDate;
     });
     if (matched) {
       syncSelectedFromLiveFeed(matched);
     }
   }, [appMode, liveTrains, selectedTrain?.train_number, selectedTrain?.journey_date, selectedTrain?.data_mode, syncSelectedFromLiveFeed]);
+
+  // All live feed instances currently running for the active train number (e.g. concurrent multi-day runs)
+  const concurrentLiveInstances = useMemo(() => {
+    const activeTn = String(
+      selectedTrain?.train_number || liveSelectionTarget?.trainNumber || ""
+    ).trim();
+    if (!activeTn || !Array.isArray(liveTrains)) return [];
+    const byDate = new Map();
+    for (const item of liveTrains) {
+      if (String(item?.train_number || "").trim() !== activeTn) continue;
+      const resolvedDate =
+        String(item?.journey_date || "").trim() ||
+        resolveJourneyDate(item).resolvedJourneyDate ||
+        "";
+      if (!resolvedDate) continue;
+      const prev = byDate.get(resolvedDate);
+      if (!prev || (!prev.is_live && item.is_live)) {
+        byDate.set(resolvedDate, {
+          journey_date: resolvedDate,
+          day_offset: item.day_offset ?? null,
+          is_live: Boolean(item.is_live),
+          current_station: item.current_station || null,
+          delay_minutes: item.delay_minutes ?? null,
+          record: item,
+        });
+      }
+    }
+    return Array.from(byDate.values()).sort((a, b) =>
+      b.journey_date.localeCompare(a.journey_date)
+    );
+  }, [liveTrains, selectedTrain?.train_number, liveSelectionTarget?.trainNumber]);
 
   // Initial full-screen loader: minimum 950ms + wait for mandatory railway network readiness
   useEffect(() => {
@@ -873,15 +954,116 @@ export default function App() {
     if (nextDate) setJourneyDateUnavailable(false);
   }, []);
 
+  const findLiveInstanceForDate = useCallback(
+    (trainNumber, targetDate) => {
+      const tn = String(trainNumber || "").trim();
+      const td = String(targetDate || "").trim();
+      if (!tn || !td || !Array.isArray(liveTrains)) return null;
+      return (
+        liveTrains.find((t) => {
+          if (String(t?.train_number || "").trim() !== tn) return false;
+          const liveDate =
+            String(t?.journey_date || "").trim() ||
+            resolveJourneyDate(t).resolvedJourneyDate ||
+            "";
+          return liveDate === td;
+        }) || null
+      );
+    },
+    [liveTrains]
+  );
+
+  const handleSelectJourneyDate = useCallback(
+    async (nextDateInput) => {
+      const nextDate = String(nextDateInput || "").trim();
+      const activeTn = String(
+        selectedTrain?.train_number || liveSelectionTarget?.trainNumber || ""
+      ).trim();
+      if (!activeTn || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate)) return null;
+
+      setJourneyDateOverride(nextDate);
+      setJourneyDateUnavailable(false);
+      syncTrainDateUrl(activeTn, nextDate);
+
+      const relation = classifyJourneyDateRelation(nextDate);
+      const matchedLive =
+        relation === "FUTURE" ? null : findLiveInstanceForDate(activeTn, nextDate);
+      const targetMode =
+        relation === "FUTURE"
+          ? TRACKING_MODES.FUTURE
+          : matchedLive
+          ? TRACKING_MODES.LIVE
+          : relation === "PAST"
+          ? TRACKING_MODES.HISTORICAL
+          : TRACKING_MODES.LIVE;
+
+      const catMap = verifiedCategoryMapRef.current || {};
+      const verified = catMap[activeTn] || null;
+      const resolvedCat = resolveTrainCategory({
+        verifiedEntry: verified,
+        trainName: selectedTrain?.train_name || liveSelectionTarget?.trainName || "",
+        explicitCategory:
+          matchedLive?.train_category ||
+          selectedTrain?.category ||
+          liveSelectionTarget?.category,
+      });
+
+      setLiveSelectionTarget({
+        trainNumber: activeTn,
+        trainName: selectedTrain?.train_name || liveSelectionTarget?.trainName || "",
+        category: resolvedCat,
+        journeyDate: nextDate,
+        loading: true,
+        error: "",
+      });
+
+      const result = await executeTrainSearch(activeTn, nextDate, matchedLive, {
+        mode: targetMode,
+        manualDateSelection: true,
+        selectionSource: matchedLive
+          ? SELECTION_SOURCES.LIVE_MAP
+          : SELECTION_SOURCES.MANUAL_SEARCH,
+      });
+
+      setLiveSelectionTarget((prev) =>
+        result
+          ? null
+          : prev
+          ? {
+              ...prev,
+              loading: false,
+              error: "Unable to retrieve train information for the selected date.",
+            }
+          : null
+      );
+      return result;
+    },
+    [
+      selectedTrain,
+      liveSelectionTarget,
+      findLiveInstanceForDate,
+      executeTrainSearch,
+      syncTrainDateUrl,
+    ]
+  );
+
   const handleSearch = async (trainNumber, optionsOrDate = {}) => {
     const tn = String(trainNumber || "").trim();
     if (!tn) return null;
+    const explicitDateStr =
+      typeof optionsOrDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(optionsOrDate)
+        ? optionsOrDate
+        : "";
     const options =
       typeof optionsOrDate === "object" && optionsOrDate !== null
         ? optionsOrDate
         : {};
     const selectionSource =
       options?.selectionSource || SELECTION_SOURCES.MANUAL_SEARCH;
+    const requestedDate =
+      options?.journeyDate && /^\d{4}-\d{2}-\d{2}$/.test(options.journeyDate)
+        ? options.journeyDate
+        : explicitDateStr || "";
 
     setIsTrainPanelMinimized(false);
     setJourneyDateUnavailable(false);
@@ -889,11 +1071,43 @@ export default function App() {
     clearRouteIntelligence();
     setPrefillTrainNumber(tn);
 
-    const matchedLive =
-      liveTrains.find((t) => String(t.train_number || "").trim() === tn) || null;
-    let resolvedSearchDate = matchedLive
-      ? resolveJourneyDate(matchedLive).resolvedJourneyDate
-      : null;
+    const todayIST = getTodayISTDate() || getLocalDate();
+    let matchedLive = null;
+    let resolvedSearchDate = requestedDate || null;
+
+    if (resolvedSearchDate) {
+      const relation = classifyJourneyDateRelation(resolvedSearchDate);
+      matchedLive =
+        relation === "FUTURE"
+          ? null
+          : findLiveInstanceForDate(tn, resolvedSearchDate);
+    } else {
+      // Default to Today IST; if the train is currently running today or started overnight, prefer matching live instance
+      const todayLive = findLiveInstanceForDate(tn, todayIST);
+      const anyLive =
+        todayLive ||
+        liveTrains.find((t) => String(t.train_number || "").trim() === tn) ||
+        null;
+      matchedLive = anyLive;
+      if (matchedLive) {
+        resolvedSearchDate =
+          String(matchedLive.journey_date || "").trim() ||
+          resolveJourneyDate(matchedLive).resolvedJourneyDate ||
+          todayIST;
+      } else {
+        resolvedSearchDate = todayIST;
+      }
+    }
+
+    const searchRelation = classifyJourneyDateRelation(resolvedSearchDate);
+    const searchMode =
+      searchRelation === "FUTURE"
+        ? TRACKING_MODES.FUTURE
+        : matchedLive
+        ? TRACKING_MODES.LIVE
+        : searchRelation === "PAST"
+        ? TRACKING_MODES.HISTORICAL
+        : TRACKING_MODES.LIVE;
 
     setLiveSelectionTarget({
       trainNumber: tn,
@@ -903,29 +1117,32 @@ export default function App() {
       error: "",
     });
 
-    if (!resolvedSearchDate) {
+    if (!requestedDate && !matchedLive) {
       try {
         const op = await getActiveJourneyDate(tn);
         if (op?.data?.journey_date) {
-          resolvedSearchDate = String(op.data.journey_date).trim();
+          const opDate = String(op.data.journey_date).trim();
+          const opLive = findLiveInstanceForDate(tn, opDate);
+          if (opLive || opDate === todayIST) {
+            resolvedSearchDate = opDate;
+            matchedLive = opLive;
+          }
         }
       } catch {
-        // Fallback to today IST below
+        // Fallback to today IST
       }
     }
 
-    if (!resolvedSearchDate) {
-      resolvedSearchDate = getTodayISTDate() || getLocalDate();
-    }
-
     setJourneyDateOverride(resolvedSearchDate);
+    syncTrainDateUrl(tn, resolvedSearchDate);
 
     const result = await executeTrainSearch(
       tn,
       resolvedSearchDate,
       matchedLive,
       {
-        mode: TRACKING_MODES.LIVE,
+        mode: matchedLive ? TRACKING_MODES.LIVE : searchMode,
+        manualDateSelection: Boolean(requestedDate),
         selectionSource: matchedLive
           ? SELECTION_SOURCES.LIVE_SEARCH
           : selectionSource,
@@ -947,6 +1164,23 @@ export default function App() {
     }
     return result;
   };
+
+  // Restore train + originating journey date from URL query params once on initial load
+  useEffect(() => {
+    if (urlRestoreDoneRef.current || typeof window === "undefined") return;
+    urlRestoreDoneRef.current = true;
+    const parsed = parseLocation(window.location);
+    const urlTrain = String(parsed.params?.get("train") || "").trim();
+    const urlDate = String(parsed.params?.get("date") || "").trim();
+    if (/^\d{4,6}$/.test(urlTrain)) {
+      const validDate = /^\d{4}-\d{2}-\d{2}$/.test(urlDate) ? urlDate : "";
+      handleSearch(urlTrain, {
+        journeyDate: validDate || undefined,
+        selectionSource: SELECTION_SOURCES.MANUAL_SEARCH,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSelectLiveTrain = useCallback(
     async (trainItem) => {
@@ -1046,6 +1280,7 @@ export default function App() {
         loading: true,
         error: "",
       });
+      syncTrainDateUrl(tn, resolvedDate);
 
       const result = await executeTrainSearch(tn, resolvedDate, trainItem, {
         mode: TRACKING_MODES.LIVE,
@@ -1067,7 +1302,13 @@ export default function App() {
         );
       }
     },
-    [clearSelectedStation, clearRouteIntelligence, clearSelectedTrain, executeTrainSearch]
+    [
+      clearSelectedStation,
+      clearRouteIntelligence,
+      clearSelectedTrain,
+      executeTrainSearch,
+      syncTrainDateUrl,
+    ]
   );
 
   const showFullScreenLoader = !initialLoaderDismissed || tabLoaderVisible;
@@ -1280,11 +1521,20 @@ export default function App() {
                 onLoadSegmentPassThroughs={loadSegmentPassThroughs}
                 loadingTarget={liveSelectionTarget}
                 searchError={searchError}
+                selectedJourneyDate={
+                  selectedTrain?.journey_date ||
+                  liveSelectionTarget?.journeyDate ||
+                  journeyDateOverride ||
+                  getTodayISTDate()
+                }
+                concurrentLiveInstances={concurrentLiveInstances}
+                onSelectJourneyDate={handleSelectJourneyDate}
                 isMinimized={isTrainPanelMinimized}
                 onMinimize={() => setIsTrainPanelMinimized(true)}
                 onRestore={() => setIsTrainPanelMinimized(false)}
                 onRefreshPosition={() =>
                   selectedTrain &&
+                  selectedTrain.data_mode !== "FUTURE" &&
                   refreshNtesActuals(
                     selectedTrain.train_number,
                     selectedTrain.journey_date
@@ -1294,7 +1544,7 @@ export default function App() {
                   liveSelectionTarget?.trainNumber &&
                   executeTrainSearch(
                     liveSelectionTarget.trainNumber,
-                    liveSelectionTarget.journeyDate || getLocalDate()
+                    liveSelectionTarget.journeyDate || getTodayISTDate() || getLocalDate()
                   )
                 }
                 onInspectRoute={handleInspectRoute}

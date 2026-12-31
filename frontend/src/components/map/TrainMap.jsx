@@ -31,6 +31,7 @@ import {
   SELECTED_ROUTE_COLOR,
   UNRESOLVED_TRAIN_COLOR,
 } from "../../utils/trainColors";
+import { resolveJourneyDate } from "../../utils/journeyDateResolver";
 import MapLegend from "./MapLegend";
 
 const INDIA_CENTER = [82.2, 21.8];
@@ -404,7 +405,7 @@ export default function TrainMap({
   const onSelectStationRef = useRef(onSelectStation);
   const onSelectLiveTrainRef = useRef(onSelectLiveTrain);
   const onRequestTrainEnrichmentRef = useRef(onRequestTrainEnrichment);
-  const hoveredTrainNumberRef = useRef(null);
+  const hoveredInstanceIdRef = useRef(null);
   const liveHoverPopupRef = useRef(null);
   const liveTrainsRef = useRef(liveTrains);
   const modeRef = useRef(mode);
@@ -885,7 +886,7 @@ export default function TrainMap({
       if (!feature) return;
       const p = feature.properties || {};
       const tn = String(p.train_number || "").trim();
-      hoveredTrainNumberRef.current = tn || null;
+      hoveredInstanceIdRef.current = String(p.instance_id || tn || "").trim() || null;
       if (
         tn &&
         onRequestTrainEnrichmentRef.current &&
@@ -900,7 +901,7 @@ export default function TrainMap({
     };
     const hideLiveHover = () => {
       clearPointer();
-      hoveredTrainNumberRef.current = null;
+      hoveredInstanceIdRef.current = null;
       liveHoverPopup.remove();
     };
 
@@ -1096,10 +1097,11 @@ export default function TrainMap({
     const lifecycleState = selectedTrain?.lifecycle?.lifecycle_state || null;
     const routeMode = selectedTrain?.lifecycle?.route_presentation_mode || null;
     const isHistoricalMode = selectedTrain?.data_mode === "HISTORICAL";
+    const isFutureMode = selectedTrain?.data_mode === "FUTURE";
     const isCompletedGreen =
       routeMode === "COMPLETED_GREEN" ||
       (isHistoricalMode && selectedTrain?.journey_status === "COMPLETED");
-    const isPlannedWhite = routeMode === "PLANNED_WHITE";
+    const isPlannedWhite = isFutureMode || routeMode === "PLANNED_WHITE";
     const isSplit =
       Boolean(selectedTrain) &&
       !isCompletedGreen &&
@@ -1189,7 +1191,7 @@ export default function TrainMap({
     } else {
       map.once("load", updateRoute);
     }
-  }, [selectedTrain, selectedRoute, journeyProgress, routeIntelligence, filters.showRoutes]);
+  }, [selectedTrain, selectedRoute, journeyProgress, routeIntelligence, filters.showRoutes, infraNetworkReady]);
 
   // Sync Route Intelligence origin / destination / stops & frame route once on initial open
   useEffect(() => {
@@ -1249,7 +1251,7 @@ export default function TrainMap({
     } else {
       map.once("load", applyEndpoints);
     }
-  }, [routeIntelligence, selectedTrain]);
+  }, [routeIntelligence, selectedTrain, infraNetworkReady]);
 
   // Frame camera ONCE on initial train selection (never on routine feed refreshes)
   useEffect(() => {
@@ -1266,7 +1268,10 @@ export default function TrainMap({
 
     if (!map) return;
 
-    if (selectedTrain?.data_mode === "HISTORICAL") {
+    if (
+      selectedTrain?.data_mode === "HISTORICAL" ||
+      selectedTrain?.data_mode === "FUTURE"
+    ) {
       const geom = selectedRoute?.geometry;
       if (
         geom &&
@@ -1333,7 +1338,9 @@ export default function TrainMap({
 
     const isHistoricalSelected =
       appMode === "HISTORICAL_MODE" ||
-      selectedTrain?.data_mode === "HISTORICAL";
+      appMode === "FUTURE_MODE" ||
+      selectedTrain?.data_mode === "HISTORICAL" ||
+      selectedTrain?.data_mode === "FUTURE";
     const selectedNumber =
       selectedTrain && trainMatchesFilters && !isHistoricalSelected
         ? String(selectedTrain.train_number || "").trim()
@@ -1347,8 +1354,8 @@ export default function TrainMap({
       if (!source) return;
 
       if (isHistoricalSelected) {
-        if (lastLiveTrainsSigRef.current !== "HISTORICAL_EMPTY") {
-          lastLiveTrainsSigRef.current = "HISTORICAL_EMPTY";
+        if (lastLiveTrainsSigRef.current !== "HISTORICAL_OR_FUTURE_EMPTY") {
+          lastLiveTrainsSigRef.current = "HISTORICAL_OR_FUTURE_EMPTY";
           source.setData({ type: "FeatureCollection", features: [] });
         }
         return;
@@ -1395,7 +1402,10 @@ export default function TrainMap({
       }
 
       const features = Array.from(dedupedById.values()).map(({ t, cls, tn, instanceId }) => {
-        const jd = String(t.journey_date || "").trim();
+        const jd =
+          String(t.journey_date || "").trim() ||
+          resolveJourneyDate(t).resolvedJourneyDate ||
+          "";
 
         let hash = 2166136261;
         for (let c = 0; c < instanceId.length; c += 1) {
@@ -1411,7 +1421,7 @@ export default function TrainMap({
         if (selectedNumber && tn === selectedNumber && trainMatchesFilters) {
           if (selectedDate && jd) {
             isSelected = jd === selectedDate;
-          } else if (matchingByNumber.length === 1) {
+          } else if (!selectedDate && matchingByNumber.length === 1) {
             isSelected = true;
           }
         }
@@ -1551,9 +1561,9 @@ export default function TrainMap({
           lifecycleDiagRef.current.liveTrainsRevealedAt = performance.now();
         }
         source.setData({ type: "FeatureCollection", features });
-        if (hoveredTrainNumberRef.current && liveHoverPopupRef.current) {
+        if (hoveredInstanceIdRef.current && liveHoverPopupRef.current) {
           const hoveredFeature = features.find(
-            (f) => f.properties.train_number === hoveredTrainNumberRef.current
+            (f) => f.properties.instance_id === hoveredInstanceIdRef.current
           );
           if (hoveredFeature) {
             liveHoverPopupRef.current

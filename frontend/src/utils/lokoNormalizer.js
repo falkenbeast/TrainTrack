@@ -1,6 +1,11 @@
 import { isValidCoordinatePair } from "./trainUtils.js";
 import { resolveTrainCategory, resolveTrainClassification } from "./trainColors.js";
 import { formatDelayMinutes } from "./delayFormatter.js";
+import {
+  addCalendarDays,
+  computeJourneyInstanceKey,
+  getTodayISTDate,
+} from "./journeyDateResolver.js";
 
 /**
  * Documented Loko GET /api/v1/live/map positional array schema:
@@ -577,13 +582,28 @@ export function normalizeLokoRecord(raw, context = {}) {
     : toCleanString(raw.train_name ?? raw.trainName ?? raw.name);
   const initialCls = resolveTrainClassification({ trainName: rawName });
 
+  const journeyDate = normalizeJourneyDate(journeyDateValue);
+  const refForOffset = context.observationTimestamp || context.feedTimestamp || null;
+  const resolvedOffsetDate =
+    !journeyDate && dayOffset !== null
+      ? addCalendarDays(
+          getTodayISTDate(refForOffset ? new Date(refForOffset) : new Date()),
+          -dayOffset
+        )
+      : null;
+
   return {
     trainNumber,
     typeId: typeId ?? null,
     trainCategory: initialCls.isResolved ? initialCls.category : null,
     enrichmentStatus: initialCls.isResolved ? "RESOLVED" : "PENDING",
     dayOffset,
-    journeyDate: normalizeJourneyDate(journeyDateValue),
+    journeyDate: journeyDate || resolvedOffsetDate,
+    journeyDateSource: journeyDate
+      ? "PROVIDER_EXPLICIT"
+      : resolvedOffsetDate
+      ? "PROVIDER_DAY_OFFSET"
+      : null,
     feedTimestamp: context.feedTimestamp || null,
     observationTimestamp: context.observationTimestamp || null,
     latitude,
@@ -602,7 +622,8 @@ export function normalizeLokoRecord(raw, context = {}) {
 
 /**
  * Normalize full Loko /api/v1/live/map payload, excluding invalid coordinates
- * and deduplicating by trainNumber (preferring live records).
+ * and deduplicating by journey instance (trainNumber + journeyDate / dayOffset)
+ * so concurrent multi-day runs of the same train number are preserved separately.
  */
 export function normalizeLokoLiveMapResponse(payload) {
   const rawList = Array.isArray(payload)
@@ -640,15 +661,20 @@ export function normalizeLokoLiveMapResponse(payload) {
       continue;
     }
 
-    const existing = deduped.get(normalized.trainNumber);
+    const instanceKey = computeJourneyInstanceKey(
+      normalized.trainNumber,
+      normalized.journeyDate,
+      normalized.dayOffset
+    );
+    const existing = deduped.get(instanceKey);
     if (existing) {
       duplicateCount += 1;
-      // Prefer live record over non-live duplicate
+      // Prefer live record over non-live duplicate for the same journey instance
       if (!existing.isLive && normalized.isLive) {
-        deduped.set(normalized.trainNumber, normalized);
+        deduped.set(instanceKey, normalized);
       }
     } else {
-      deduped.set(normalized.trainNumber, normalized);
+      deduped.set(instanceKey, normalized);
     }
   }
 
@@ -1625,11 +1651,29 @@ export function buildUnifiedTrainIntelligence({
   fallbackRouteData = null,
 }) {
   const isHistorical = dataMode === "HISTORICAL";
-  const effectiveLiveRecord = isHistorical ? null : liveRecord;
+  const isFuture = dataMode === "FUTURE";
+  const isNonLiveMode = isHistorical || isFuture;
+  const normalizedTargetDate = normalizeJourneyDate(journeyDate) || null;
+  const liveRecordDate = normalizeJourneyDate(
+    liveRecord?.journey_date ?? liveRecord?.journeyDate
+  );
+  const effectiveLiveRecord =
+    isNonLiveMode
+      ? null
+      : liveRecord &&
+        normalizedTargetDate &&
+        liveRecordDate &&
+        liveRecordDate !== normalizedTargetDate
+      ? null
+      : liveRecord;
+  const liveStatusDate = normalizeJourneyDate(liveStatus?.journey_date);
   const effectiveLiveStatus =
-    isHistorical &&
-    liveStatus &&
-    (!liveStatus.journey_date || liveStatus.journey_date !== journeyDate)
+    isFuture
+      ? null
+      : liveStatus &&
+        normalizedTargetDate &&
+        liveStatusDate &&
+        liveStatusDate !== normalizedTargetDate
       ? null
       : liveStatus;
 
@@ -1679,11 +1723,15 @@ export function buildUnifiedTrainIntelligence({
   const destination =
     orderedStops.length > 0 ? orderedStops[orderedStops.length - 1] : null;
 
-  const currentCode = isHistorical
-    ? effectiveLiveStatus?.current_station_code || null
+  const currentCode = isNonLiveMode
+    ? isHistorical
+      ? effectiveLiveStatus?.current_station_code || null
+      : null
     : effectiveLiveStatus?.current_station_code || effectiveLiveRecord?.current_station || null;
-  const rawNextCode = isHistorical
-    ? effectiveLiveStatus?.next_station_code || null
+  const rawNextCode = isNonLiveMode
+    ? isHistorical
+      ? effectiveLiveStatus?.next_station_code || null
+      : null
     : effectiveLiveStatus?.next_station_code || effectiveLiveRecord?.next_station || null;
   const currentIdx = findRouteValidatedStationIndex(orderedStops, {
     currentCode,
@@ -1722,7 +1770,9 @@ export function buildUnifiedTrainIntelligence({
     toFiniteNumber(fallbackRouteData?.basic?.total_distance_km) ??
     null;
 
-  const coveredDistRaw = isHistorical
+  const coveredDistRaw = isFuture
+    ? null
+    : isHistorical
     ? toFiniteNumber(effectiveLiveStatus?.current_distance_km) ?? null
     : toFiniteNumber(effectiveLiveStatus?.current_distance_km) ??
       toFiniteNumber(effectiveLiveRecord?.current_kilometre) ??
@@ -1737,21 +1787,27 @@ export function buildUnifiedTrainIntelligence({
       : null;
 
   const progressPct =
-    totalDist !== null && totalDist > 0 && coveredDist !== null
+    isFuture
+      ? 0
+      : totalDist !== null && totalDist > 0 && coveredDist !== null
       ? Math.max(0, Math.min(100, Math.round((coveredDist / totalDist) * 100)))
       : null;
 
-  const delayMins = isHistorical
+  const delayMins = isNonLiveMode
     ? null
     : toFiniteNumber(effectiveLiveStatus?.delay_minutes) ??
       toFiniteNumber(effectiveLiveRecord?.delay_minutes) ??
       null;
 
-  const lat = isHistorical
+  const lat = isFuture
+    ? null
+    : isHistorical
     ? toFiniteNumber(effectiveLiveStatus?.latitude)
     : toFiniteNumber(effectiveLiveStatus?.latitude) ??
       toFiniteNumber(effectiveLiveRecord?.latitude);
-  const lon = isHistorical
+  const lon = isFuture
+    ? null
+    : isHistorical
     ? toFiniteNumber(effectiveLiveStatus?.longitude)
     : toFiniteNumber(effectiveLiveStatus?.longitude) ??
       toFiniteNumber(effectiveLiveRecord?.longitude);
@@ -1993,15 +2049,24 @@ export function buildUnifiedTrainIntelligence({
       ? `${origin.station_name} → ${destination.station_name}`
       : fallbackRouteData?.basic?.route_name || null;
 
-  const scheduledOnDate = isHistorical
-    ? isTrainScheduledOnDate(schedule?.runs_on_days, journeyDate)
-    : true;
+  const runsOnDays =
+    schedule?.runs_on_days ??
+    fallbackRouteData?.basic?.running_days ??
+    null;
+  const scheduledOnDate =
+    runsOnDays && journeyDate
+      ? isTrainScheduledOnDate(runsOnDays, journeyDate)
+      : null;
   const rawHistStatus = String(effectiveLiveStatus?.journey_status || "").toUpperCase();
   let historicalStatus = null;
   let historicalStatusLabel = null;
-  let resolvedJourneyStatus = isHistorical
+  let resolvedJourneyStatus = isFuture
+    ? scheduledOnDate === false
+      ? "NOT_SCHEDULED"
+      : "YET_TO_START"
+    : isHistorical
     ? rawHistStatus || "HISTORICAL"
-    : effectiveLiveStatus?.journey_status || (effectiveLiveRecord ? "RUNNING" : "SCHEDULED");
+    : effectiveLiveStatus?.journey_status || (effectiveLiveRecord ? "RUNNING" : "YET_TO_START");
 
   if (isHistorical) {
     if (rawHistStatus.includes("CANCEL")) {
@@ -2025,7 +2090,7 @@ export function buildUnifiedTrainIntelligence({
 
   // Enrich strictly upcoming stations with date-aware ETA/calculated estimates (never touching actual fields)
   const finalStations =
-    !isHistorical && resolvedJourneyStatus === "RUNNING"
+    !isNonLiveMode && resolvedJourneyStatus === "RUNNING"
       ? populateUpcomingStationEstimates(stations, {
           journeyDate: journeyDate || effectiveLiveStatus?.journey_date || null,
           journeyStatus: resolvedJourneyStatus,
@@ -2038,8 +2103,24 @@ export function buildUnifiedTrainIntelligence({
     train_number: String(trainNumber || ""),
     train_name: trainName,
     category,
+    service_type:
+      fallbackRouteData?.basic?.service_type ||
+      category ||
+      null,
+    display_category:
+      fallbackRouteData?.basic?.display_category ||
+      category ||
+      null,
     data_mode: dataMode,
     journey_date: journeyDate || effectiveLiveStatus?.journey_date || null,
+    instance_key: computeJourneyInstanceKey(
+      trainNumber,
+      journeyDate || effectiveLiveStatus?.journey_date || null,
+      effectiveLiveRecord?.day_offset ?? null
+    ),
+    day_offset: effectiveLiveRecord?.day_offset ?? null,
+    runs_on_days: runsOnDays,
+    scheduled_on_date: scheduledOnDate,
     journey_status: resolvedJourneyStatus,
     historical_status: historicalStatus,
     historical_status_label: historicalStatusLabel,
@@ -2050,12 +2131,12 @@ export function buildUnifiedTrainIntelligence({
     progress_percentage:
       historicalStatus === "COMPLETED" ? 100 : progressPct,
     delay_minutes: delayMins,
-    speed_kmph: isHistorical
+    speed_kmph: isNonLiveMode
       ? null
       : toFiniteNumber(effectiveLiveStatus?.speed) ??
         toFiniteNumber(effectiveLiveRecord?.speed) ??
         null,
-    bearing: isHistorical
+    bearing: isNonLiveMode
       ? null
       : toFiniteNumber(effectiveLiveStatus?.bearing) ??
         toFiniteNumber(effectiveLiveRecord?.bearing) ??
@@ -2070,7 +2151,7 @@ export function buildUnifiedTrainIntelligence({
       : "UNAVAILABLE",
     catalogue_has_passthroughs: catalogueStops.some((s) => s.is_stopping === false),
     current_position:
-      currentStop || currentCode
+      !isFuture && (currentStop || currentCode)
         ? {
             station_code: currentStop?.station_code || currentCode,
             station_name:
@@ -2085,7 +2166,7 @@ export function buildUnifiedTrainIntelligence({
           }
         : null,
     upcoming_station:
-      nextStop || nextCode
+      !isFuture && (nextStop || nextCode)
         ? {
             station_code: nextStop?.station_code || nextCode,
             station_name:
@@ -2098,7 +2179,7 @@ export function buildUnifiedTrainIntelligence({
   const position = {
     train_number: String(trainNumber || ""),
     journey_date: train.journey_date,
-    position_status: isHistorical
+    position_status: isNonLiveMode
       ? "POSITION_UNAVAILABLE"
       : effectiveLiveStatus?.journey_status === "RUNNING" &&
         effectiveLiveStatus?.departed_cur_stn === false &&
@@ -2107,23 +2188,27 @@ export function buildUnifiedTrainIntelligence({
       : hasCoords
       ? "ESTIMATED_IN_TRANSIT"
       : "POSITION_UNAVAILABLE",
-    confidence_level: isHistorical ? "NONE" : hasCoords ? "HIGH" : "LOW",
-    confidence_score: isHistorical ? 0 : hasCoords ? 0.9 : 0,
-    latitude: isHistorical ? null : hasCoords ? lat : null,
-    longitude: isHistorical ? null : hasCoords ? lon : null,
-    approximation_method: isHistorical
+    confidence_level: isNonLiveMode ? "NONE" : hasCoords ? "HIGH" : "LOW",
+    confidence_score: isNonLiveMode ? 0 : hasCoords ? 0.9 : 0,
+    latitude: isNonLiveMode ? null : hasCoords ? lat : null,
+    longitude: isNonLiveMode ? null : hasCoords ? lon : null,
+    approximation_method: isFuture
+      ? "FUTURE_MODE"
+      : isHistorical
       ? "HISTORICAL_MODE"
       : hasCoords
       ? effectiveLiveStatus?.position_method || "PROVIDER_REPORTED"
       : "UNAVAILABLE",
-    source: isHistorical
+    source: isFuture
+      ? "FUTURE"
+      : isHistorical
       ? "HISTORICAL"
       : effectiveLiveStatus || effectiveLiveRecord
       ? "LOKO"
       : "UNAVAILABLE",
-    last_departed_station: isHistorical ? null : train.current_position,
-    upcoming_station: isHistorical ? null : train.upcoming_station,
-    source_updated_at: isHistorical
+    last_departed_station: isNonLiveMode ? null : train.current_position,
+    upcoming_station: isNonLiveMode ? null : train.upcoming_station,
+    source_updated_at: isNonLiveMode
       ? null
       : effectiveLiveStatus?.source_updated_at ||
         effectiveLiveRecord?.observation_timestamp ||

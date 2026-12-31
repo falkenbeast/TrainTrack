@@ -27,6 +27,10 @@ import { getTrainCategoryColor, resolveTrainCategory } from "../../utils/trainCo
 import { formatCompactDelay, getDelayDisplayMeta } from "../../utils/delayFormatter";
 
 import {
+  addCalendarDays,
+  getTodayISTDate,
+} from "../../utils/journeyDateResolver";
+import {
   formatDate,
   formatTimestampIST,
   isValidCoordinatePair,
@@ -102,6 +106,9 @@ export default function TrainDetailsPanel({
   onLoadSegmentPassThroughs = null,
   loadingTarget = null,
   searchError = "",
+  selectedJourneyDate = "",
+  concurrentLiveInstances = [],
+  onSelectJourneyDate = null,
   isMinimized = false,
   onMinimize,
   onRestore,
@@ -320,6 +327,114 @@ export default function TrainDetailsPanel({
     };
   }, [isMinimized, timelineAutoScrollInfo, timelineGroups.length]);
 
+  const todayIST = getTodayISTDate();
+  const yesterdayIST = addCalendarDays(todayIST, -1);
+  const tomorrowIST = addCalendarDays(todayIST, 1);
+  const effectiveSelectedDate =
+    selectedJourneyDate || train?.journey_date || loadingTarget?.journeyDate || todayIST;
+  const dateSelectorDisabled = Boolean(loadingTarget?.loading);
+
+  const renderJourneyDateSelector = () => {
+    if (!onSelectJourneyDate) return null;
+    const quickOptions = [
+      { label: "Yesterday", value: yesterdayIST },
+      { label: "Today", value: todayIST },
+      { label: "Tomorrow", value: tomorrowIST },
+    ];
+    const liveDateSet = new Set(
+      (concurrentLiveInstances || []).map((i) => i.journey_date)
+    );
+    return (
+      <div
+        className="tt-journey-date-bar"
+        data-testid="journey-date-selector"
+        role="group"
+        aria-label="Originating service date"
+      >
+        <div className="tt-journey-date-head">
+          <span className="tt-journey-date-label">Originating Date</span>
+          <strong className="tt-journey-date-current" data-testid="selected-origin-date">
+            {formatDate(effectiveSelectedDate)}
+          </strong>
+        </div>
+        <div className="tt-journey-date-controls">
+          <div className="tt-journey-date-quick">
+            {quickOptions.map((opt) => {
+              const isActive = effectiveSelectedDate === opt.value;
+              const isLiveOnOpt = liveDateSet.has(opt.value);
+              return (
+                <button
+                  key={opt.label}
+                  type="button"
+                  disabled={dateSelectorDisabled}
+                  className={`tt-date-quick-btn${isActive ? " is-active" : ""}${
+                    isLiveOnOpt ? " is-live-date" : ""
+                  }`}
+                  data-testid={`date-quick-${opt.label.toLowerCase()}`}
+                  data-date-value={opt.value}
+                  aria-pressed={isActive}
+                  onClick={() => onSelectJourneyDate(opt.value)}
+                >
+                  <span>{opt.label}</span>
+                  {isLiveOnOpt ? (
+                    <span className="tt-date-live-dot" aria-label="Live instance" />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+          <label className="tt-date-calendar-wrap" title="Choose custom originating date">
+            <input
+              type="date"
+              className="tt-date-calendar-input"
+              data-testid="date-custom-input"
+              aria-label="Custom originating service date"
+              value={effectiveSelectedDate}
+              disabled={dateSelectorDisabled}
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+                  onSelectJourneyDate(v);
+                }
+              }}
+            />
+          </label>
+        </div>
+        {concurrentLiveInstances && concurrentLiveInstances.length > 1 && (
+          <div className="tt-concurrent-runs" data-testid="concurrent-live-instances">
+            <span className="tt-concurrent-label">Active runs:</span>
+            {concurrentLiveInstances.map((inst) => {
+              const isActive = effectiveSelectedDate === inst.journey_date;
+              const offsetLabel =
+                inst.day_offset === 0
+                  ? "Today"
+                  : inst.day_offset === 1
+                  ? "Yesterday"
+                  : inst.day_offset != null
+                  ? `D-${inst.day_offset}`
+                  : formatDate(inst.journey_date);
+              return (
+                <button
+                  key={inst.journey_date}
+                  type="button"
+                  disabled={dateSelectorDisabled}
+                  className={`tt-concurrent-chip${isActive ? " is-active" : ""}`}
+                  data-testid={`concurrent-run-${inst.journey_date}`}
+                  onClick={() => onSelectJourneyDate(inst.journey_date)}
+                >
+                  <span className="tt-date-live-dot" aria-hidden="true" />
+                  <span>
+                    {offsetLabel} ({formatDate(inst.journey_date)})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   if (!train && !loadingTarget) return null;
 
   if (!train && loadingTarget) {
@@ -405,6 +520,7 @@ export default function TrainDetailsPanel({
           if (timelineAutoScrollInfo.hasPosition) userInteractedRef.current = true;
         }}
       >
+            {renderJourneyDateSelector()}
             {isLoading ? (
               <div className="tt-drawer-loader-stage" data-testid="train-details-initial-loader">
                 <CircularTrainLoader
@@ -459,8 +575,16 @@ export default function TrainDetailsPanel({
   }
 
   const stations = train.stations || [];
+  const isFutureMode = train.data_mode === "FUTURE";
+  const isHistoricalMode = train.data_mode === "HISTORICAL";
+  const isOvernightActiveRun =
+    train.data_mode === "LIVE" &&
+    Boolean(train.journey_date) &&
+    train.journey_date < todayIST;
   const journeyShortDate = getJourneyShortDate(train.journey_date);
-  const sourceStatusLabel = getActualTimingHeaderLabel(stations, ntesActualStatus);
+  const sourceStatusLabel = isFutureMode
+    ? "Scheduled timetable"
+    : getActualTimingHeaderLabel(stations, ntesActualStatus);
   const originStation = stations[0] || null;
   const destinationStation =
     stations.length > 0 ? stations[stations.length - 1] : null;
@@ -470,25 +594,34 @@ export default function TrainDetailsPanel({
       ? journeyProgress.totalDistanceKm
       : train.total_distance_km;
   const coveredDist =
-    typeof journeyProgress?.coveredDistanceKm === "number"
+    !isFutureMode && typeof journeyProgress?.coveredDistanceKm === "number"
       ? journeyProgress.coveredDistanceKm
-      : train.current_distance_km;
+      : !isFutureMode
+      ? train.current_distance_km
+      : null;
   const remainingDist =
-    typeof journeyProgress?.remainingDistanceKm === "number"
+    !isFutureMode && typeof journeyProgress?.remainingDistanceKm === "number"
       ? journeyProgress.remainingDistanceKm
-      : typeof totalDist === "number" && typeof coveredDist === "number"
+      : !isFutureMode && typeof totalDist === "number" && typeof coveredDist === "number"
       ? Math.max(0, totalDist - coveredDist)
       : null;
 
   const lifecycle = train?.lifecycle || null;
   const lifecycleState = lifecycle?.lifecycle_state || null;
-  const isRunningLifecycle = lifecycleState === "RUNNING";
-  const isCompletedLifecycle = lifecycleState === "RECENTLY_COMPLETED";
+  const isRunningLifecycle = !isFutureMode && !isHistoricalMode && lifecycleState === "RUNNING";
+  const isCompletedLifecycle =
+    !isFutureMode &&
+    (lifecycleState === "RECENTLY_COMPLETED" ||
+      (isHistoricalMode && train.historical_status === "COMPLETED"));
   const isUpcomingLifecycle =
-    lifecycleState === "UPCOMING" ||
-    (lifecycleState === "COMPLETED_EXPIRED" && lifecycle?.next_service_known);
+    isFutureMode ||
+    (!isHistoricalMode &&
+      (lifecycleState === "UPCOMING" ||
+        (lifecycleState === "COMPLETED_EXPIRED" && lifecycle?.next_service_known)));
 
-  const progressPct = isCompletedLifecycle
+  const progressPct = isFutureMode
+    ? 0
+    : isCompletedLifecycle
     ? 100
     : isUpcomingLifecycle
     ? 0
@@ -686,18 +819,27 @@ export default function TrainDetailsPanel({
         <section className="tt-journey-overview" aria-label="Journey overview">
           <div className="tt-jo-top-row">
             <div className="tt-jo-badges">
-              <span className="tt-jo-date">
-                {formatDate(
-                  lifecycle?.next_service_date ||
-                    lifecycle?.service_date ||
-                    train.journey_date
-                )}
+              <span className="tt-jo-date" data-testid="jo-origin-date">
+                {formatDate(train.journey_date || lifecycle?.service_date)}
+                {isOvernightActiveRun ? " · Overnight" : ""}
               </span>
               <TrainStatusBadge
                 status={
-                  lifecycle?.passenger_status ||
-                  lifecycle?.display_status ||
-                  train.journey_status
+                  isFutureMode
+                    ? train.scheduled_on_date === false
+                      ? "NOT SCHEDULED"
+                      : "YET TO START"
+                    : isHistoricalMode
+                    ? train.historical_status === "COMPLETED"
+                      ? "COMPLETED"
+                      : train.historical_status === "NOT_SCHEDULED"
+                      ? "NOT SCHEDULED"
+                      : train.historical_status === "CANCELLED"
+                      ? "CANCELLED"
+                      : "HISTORICAL"
+                    : lifecycle?.passenger_status ||
+                      lifecycle?.display_status ||
+                      train.journey_status
                 }
               />
               <span className="tt-badge tt-badge-outline">
@@ -713,6 +855,8 @@ export default function TrainDetailsPanel({
               Train data by Loko
             </a>
           </div>
+
+          {renderJourneyDateSelector()}
 
           <div className="tt-jo-route-strip">
             <span className="tt-jo-endpoint">
@@ -758,11 +902,27 @@ export default function TrainDetailsPanel({
             </div>
           )}
 
-          {train.data_mode === "HISTORICAL" && (
+          {isFutureMode && (
+            <div
+              className="tt-historical-banner tt-future-banner"
+              data-testid="future-journey-banner"
+              role="status"
+            >
+              <span className="tt-historical-pill">FUTURE JOURNEY</span>
+              <strong>
+                {train.scheduled_on_date === false
+                  ? `Not scheduled to run on ${formatDate(train.journey_date)} (reference timetable shown)`
+                  : `Yet to start · Scheduled for ${formatDate(train.journey_date)}`}
+              </strong>
+            </div>
+          )}
+
+          {isHistoricalMode && (
             <div
               className={`tt-historical-banner is-${(
                 train.historical_status || "UNAVAILABLE"
               ).toLowerCase()}`}
+              data-testid="historical-journey-banner"
               role="status"
             >
               <span className="tt-historical-pill">HISTORICAL JOURNEY</span>
@@ -774,7 +934,7 @@ export default function TrainDetailsPanel({
             </div>
           )}
 
-          {lifecycle && (
+          {lifecycle && !isHistoricalMode && !isFutureMode && (
             <div
               className="tt-lifecycle-summary"
               data-testid="train-lifecycle-banner"
@@ -1197,7 +1357,8 @@ export default function TrainDetailsPanel({
                       train?.upcoming_station?.station_code
                   );
                 const hasLiveMarker =
-                  train.data_mode !== "HISTORICAL" &&
+                  !isHistoricalMode &&
+                  !isFutureMode &&
                   (!lifecycleState || isRunningLifecycle) &&
                   idx === effectiveCurrentIdx &&
                   (hasCoords || hasStationPair);
@@ -1211,14 +1372,16 @@ export default function TrainDetailsPanel({
 
                 // Station-state classification for strict Actual vs Estimated separation
                 const isPassedStation =
-                  isCompletedLifecycle ||
-                  train.journey_status === "COMPLETED" ||
-                  st.departed === true ||
-                  (isRunningLifecycle && effectiveCurrentIdx >= 0 && idx < effectiveCurrentIdx);
+                  !isFutureMode &&
+                  (isCompletedLifecycle ||
+                    train.journey_status === "COMPLETED" ||
+                    st.departed === true ||
+                    (isRunningLifecycle && effectiveCurrentIdx >= 0 && idx < effectiveCurrentIdx));
                 const isUpcomingStation =
+                  !isFutureMode &&
                   !isCompletedLifecycle &&
                   !isUpcomingLifecycle &&
-                  train.data_mode !== "HISTORICAL" &&
+                  !isHistoricalMode &&
                   (isRunningLifecycle || !lifecycleState) &&
                   effectiveCurrentIdx >= 0 &&
                   idx > effectiveCurrentIdx &&
@@ -1227,20 +1390,25 @@ export default function TrainDetailsPanel({
 
                 // Preserve each genuine verified actual event independently (e.g., arrived at station, departure pending);
                 // only reject if both exist and conflict chronologically (departure before arrival).
-                const isAtomicComplete = isAtomicActualPairComplete(st, {
-                  isOrigin,
-                  isDest: isDestination,
-                });
-                const pairChronValid = areActualTimingsChronologicallyValid(
-                  st.arrival?.actual,
-                  st.departure?.actual
-                );
+                const isAtomicComplete =
+                  !isFutureMode &&
+                  isAtomicActualPairComplete(st, {
+                    isOrigin,
+                    isDest: isDestination,
+                  });
+                const pairChronValid =
+                  !isFutureMode &&
+                  areActualTimingsChronologicallyValid(
+                    st.arrival?.actual,
+                    st.departure?.actual
+                  );
                 const hasValidArrActual =
-                  !isOrigin && pairChronValid && isValidActualTimingBlock(st.arrival?.actual);
+                  !isFutureMode && !isOrigin && pairChronValid && isValidActualTimingBlock(st.arrival?.actual);
                 const hasValidDepActual =
-                  !isDestination && pairChronValid && isValidActualTimingBlock(st.departure?.actual);
+                  !isFutureMode && !isDestination && pairChronValid && isValidActualTimingBlock(st.departure?.actual);
 
                 const isStationResolving =
+                  !isFutureMode &&
                   !isAtomicComplete &&
                   !isUpcomingStation &&
                   st.is_stopping !== false &&

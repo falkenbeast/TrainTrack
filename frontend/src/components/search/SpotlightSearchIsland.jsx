@@ -11,6 +11,7 @@ import {
 import AtlasLayerPanel from "../map/AtlasLayerPanel";
 import StationAutocompleteInput from "./StationAutocompleteInput";
 import TrainAutocompleteInput from "./TrainAutocompleteInput";
+import { formatDate } from "../../utils/trainUtils";
 
 export default function SpotlightSearchIsland({
   mode = "train",
@@ -46,6 +47,8 @@ export default function SpotlightSearchIsland({
   const compactTrainNumber =
     selectedTrain?.train_number || loadingTarget?.trainNumber || "";
   const compactTrainName = selectedTrain?.train_name || "";
+  const compactJourneyDate =
+    selectedTrain?.journey_date || loadingTarget?.journeyDate || "";
   const compactLoading = Boolean(searchLoading || loadingTarget?.loading);
 
   return (
@@ -80,6 +83,15 @@ export default function SpotlightSearchIsland({
               />
             ) : null}
           </div>
+          {compactJourneyDate ? (
+            <span
+              className="tt-spotlight-date-pill"
+              data-testid="spotlight-origin-date"
+              title="Selected originating service date"
+            >
+              {formatDate(compactJourneyDate)}
+            </span>
+          ) : null}
         </div>
       ) : activeRouteBasic ? (
         <div

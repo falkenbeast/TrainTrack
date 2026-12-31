@@ -286,6 +286,37 @@ class TestJourneyLifecycle(unittest.TestCase):
         self.assertTrue(res["grace_period_active"])
         self.assertEqual(res["grace_remaining_seconds"], 0)
 
+    def test_19_past_date_without_evidence_does_not_become_upcoming(self) -> None:
+        now = datetime(2027, 1, 1, 10, 0, tzinfo=IST)
+        res = resolve_journey_lifecycle(
+            train_number="12301",
+            service_date=date(2026, 12, 30),
+            scheduled_departure_str="16:50",
+            scheduled_arrival_str="10:05",
+            destination_journey_day=2,
+            running_days="Mon,Wed,Fri",
+            reference_now=now,
+        )
+        self.assertEqual(res["lifecycle_state"], "UNKNOWN")
+        self.assertIsNone(res["next_service_date"])
+        self.assertFalse(res["show_estimated_marker"])
+
+    def test_20_future_date_is_upcoming_without_marker(self) -> None:
+        now = datetime(2027, 1, 1, 10, 0, tzinfo=IST)
+        res = resolve_journey_lifecycle(
+            train_number="12301",
+            service_date=date(2027, 1, 4),
+            scheduled_departure_str="16:50",
+            scheduled_arrival_str="10:05",
+            destination_journey_day=2,
+            running_days="Mon,Wed,Fri",
+            reference_now=now,
+        )
+        self.assertEqual(res["lifecycle_state"], "UPCOMING")
+        self.assertEqual(res["passenger_status"], "YET TO START")
+        self.assertEqual(res["route_presentation_mode"], "PLANNED_WHITE")
+        self.assertFalse(res["show_estimated_marker"])
+
 
 if __name__ == "__main__":
     unittest.main()

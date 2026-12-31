@@ -2755,6 +2755,181 @@ button:disabled {
   color: #a7f3d0;
 }
 
+.tt-future-banner {
+  background: rgba(102, 191, 255, 0.12);
+  border-color: rgba(102, 191, 255, 0.42);
+  color: #e0f2fe;
+}
+
+.tt-journey-date-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.56);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tt-journey-date-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.tt-journey-date-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.tt-journey-date-current {
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.tt-journey-date-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.tt-journey-date-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tt-date-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  min-height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.tt-date-quick-btn:hover:not(:disabled) {
+  border-color: rgba(102, 191, 255, 0.55);
+  color: #f8fafc;
+}
+
+.tt-date-quick-btn.is-active {
+  border-color: rgba(102, 191, 255, 0.78);
+  background: rgba(102, 191, 255, 0.18);
+  color: #e0f2fe;
+}
+
+.tt-date-quick-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tt-date-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #55dfa5;
+  box-shadow: 0 0 6px rgba(85, 223, 165, 0.7);
+  flex: 0 0 auto;
+}
+
+.tt-date-calendar-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.tt-date-calendar-input {
+  height: 28px;
+  max-width: 128px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-size: 11px;
+  color-scheme: dark;
+  box-sizing: border-box;
+}
+
+.tt-date-calendar-input:focus {
+  outline: none;
+  border-color: rgba(102, 191, 255, 0.78);
+}
+
+.tt-concurrent-runs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.tt-concurrent-label {
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.tt-concurrent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(85, 223, 165, 0.3);
+  background: rgba(85, 223, 165, 0.08);
+  color: #d1fae5;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tt-concurrent-chip.is-active {
+  border-color: rgba(85, 223, 165, 0.75);
+  background: rgba(85, 223, 165, 0.2);
+  color: #ecfdf5;
+}
+
+@media (max-width: 420px) {
+  .tt-journey-date-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tt-date-calendar-input {
+    width: 100%;
+    max-width: none;
+  }
+  .tt-date-quick-btn {
+    padding: 6px 6px;
+    font-size: 11px;
+  }
+}
+
 .tt-historical-pill {
   font-size: 9.5px;
   font-weight: 700;

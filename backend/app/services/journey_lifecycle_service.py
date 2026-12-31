@@ -392,7 +392,7 @@ def resolve_journey_lifecycle(
         )
 
     # 5. UPCOMING for next scheduled operating journey when today's departure passed without live/completion evidence
-    if running_days is not None and (sched_dep_dt is None or now_dt >= sched_dep_dt):
+    if svc_date >= today_ist and running_days is not None and (sched_dep_dt is None or now_dt >= sched_dep_dt):
         next_date = find_next_scheduled_service_date(
             max(svc_date, today_ist),
             running_days,

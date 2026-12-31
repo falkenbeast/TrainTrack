@@ -22,7 +22,14 @@ test("derives the previous date for a running overnight train before origin time
 
 test("keeps a same-day running journey on today when origin time has passed", () => {
   const now = new Date("2026-12-25T04:30:00Z"); // 10:00 in India
-  assert.equal(deriveJourneyStartDate(overnightFeed, route({ originDeparture: "08:00" }), now), "2026-12-25");
+  const sameDayRoute = {
+    stops: [
+      { sequence: 1, is_origin: true, station_code: "DNR", station_name: "Danapur", scheduled_departure: "08:00", journey_day: 1 },
+      { sequence: 2, station_code: "BXR", station_name: "Buxar", scheduled_arrival: "09:15", scheduled_departure: "09:20", journey_day: 1 },
+      { sequence: 3, station_code: "ARA", station_name: "Ara", scheduled_arrival: "10:15", scheduled_departure: "10:20", journey_day: 1 },
+    ],
+  };
+  assert.equal(deriveJourneyStartDate(overnightFeed, sameDayRoute, now), "2026-12-25");
 });
 
 test("uses the current timetable stop day to resolve multi-day runs", () => {
