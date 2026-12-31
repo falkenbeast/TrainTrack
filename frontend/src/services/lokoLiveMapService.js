@@ -102,7 +102,9 @@ export async function fetchLokoLiveMap({
         try {
           normalized = normalizeLokoLiveMapResponse(JSON.parse(text));
         } catch {
-          throw new Error("Loko API did not return valid JSON");
+          const parseErr = new Error("Loko API did not return valid JSON");
+          parseErr.nonRetryable = true;
+          throw parseErr;
         }
       } else {
         const rawData = await response.json();
@@ -122,9 +124,10 @@ export async function fetchLokoLiveMap({
         throw err;
       }
       const isTimeoutOrNetwork =
-        err?.name === "AbortError" ||
-        err?.name === "TypeError" ||
-        !err?.status;
+        !err?.nonRetryable &&
+        (err?.name === "AbortError" ||
+          err?.name === "TypeError" ||
+          !err?.status);
       if (isTimeoutOrNetwork && attempt < maxRetries) {
         const backoff = Math.min(
           1000 * 2 ** attempt + Math.floor(Math.random() * 400),

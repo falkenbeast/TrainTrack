@@ -149,6 +149,7 @@ export default function SpotlightSearchIsland({
               <button
                 type="submit"
                 className="tt-spotlight-track-btn"
+                aria-label={searchLoading ? "Tracking train" : "Track train"}
                 disabled={searchLoading || !trainInput.trim()}
               >
                 {searchLoading ? (

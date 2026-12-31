@@ -1,5 +1,5 @@
 import { isValidCoordinatePair } from "./trainUtils.js";
-import { resolveTrainCategory } from "./trainColors.js";
+import { resolveTrainCategory, resolveTrainClassification } from "./trainColors.js";
 import { formatDelayMinutes } from "./delayFormatter.js";
 
 /**
@@ -572,14 +572,16 @@ export function normalizeLokoRecord(raw, context = {}) {
     ? null
     : raw.journey_date ?? raw.journeyDate ?? raw.service_date ?? raw.serviceDate ?? raw.operational_date ?? raw.operationalDate ?? raw.journey_start_date ?? raw.journeyStartDate;
 
+  const rawName = isArr
+    ? null
+    : toCleanString(raw.train_name ?? raw.trainName ?? raw.name);
+  const initialCls = resolveTrainClassification({ trainName: rawName });
+
   return {
     trainNumber,
     typeId: typeId ?? null,
-    trainCategory: resolveTrainCategory({
-      trainName: isArr
-        ? null
-        : toCleanString(raw.train_name ?? raw.trainName ?? raw.name),
-    }),
+    trainCategory: initialCls.isResolved ? initialCls.category : null,
+    enrichmentStatus: initialCls.isResolved ? "RESOLVED" : "PENDING",
     dayOffset,
     journeyDate: normalizeJourneyDate(journeyDateValue),
     feedTimestamp: context.feedTimestamp || null,

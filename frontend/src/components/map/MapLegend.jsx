@@ -43,7 +43,10 @@ export default function MapLegend({
 }) {
   const [isCollapsed, setIsCollapsed] = useState(() => {
     if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-      return window.matchMedia("(max-height: 520px)").matches;
+      return (
+        window.matchMedia("(max-height: 520px)").matches ||
+        window.matchMedia("(max-width: 640px)").matches
+      );
     }
     return false;
   });
@@ -52,17 +55,19 @@ export default function MapLegend({
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return undefined;
     }
-    const mq = window.matchMedia("(max-height: 520px)");
-    const onChange = (e) => {
-      if (e.matches) {
+    const mqH = window.matchMedia("(max-height: 520px)");
+    const mqW = window.matchMedia("(max-width: 640px)");
+    const onChange = () => {
+      if (mqH.matches || mqW.matches) {
         setIsCollapsed(true);
       }
     };
-    if (typeof mq.addEventListener === "function") {
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
-    }
-    return undefined;
+    mqH.addEventListener?.("change", onChange);
+    mqW.addEventListener?.("change", onChange);
+    return () => {
+      mqH.removeEventListener?.("change", onChange);
+      mqW.removeEventListener?.("change", onChange);
+    };
   }, []);
   const isStationMode = mode === "station";
   const activeSet = new Set(

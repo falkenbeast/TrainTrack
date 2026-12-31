@@ -169,3 +169,105 @@ export function resolveTrainClassification({
     source: "UNRESOLVED",
   };
 }
+
+/**
+ * Compute a stable logical identity for a live train marker across refreshes.
+ * Keyed primarily by train number + journey date (or day_offset fallback).
+ */
+export function computeLiveTrainInstanceId(train) {
+  const tn = String(train?.train_number ?? train?.trainNumber ?? "").trim();
+  const jd = String(train?.journey_date ?? train?.journeyDate ?? "").trim();
+  const rawOffset = train?.day_offset ?? train?.dayOffset;
+  if (jd) return `${tn}:${jd}`;
+  if (rawOffset !== "" && rawOffset !== null && rawOffset !== undefined) {
+    return `${tn}:offset_${rawOffset}`;
+  }
+  return `${tn}:active`;
+}
+
+/**
+ * Determine whether a live-train marker should be visible under the active
+ * category filter. Genuinely unresolved trains stay visible whenever at least
+ * one category is enabled so they never disappear just because "Others" is off.
+ */
+export function isTrainVisibleForCategories(cls, activeCategorySet) {
+  if (!activeCategorySet || activeCategorySet.size === 0) return false;
+  if (!cls || !cls.isResolved) return true;
+  return activeCategorySet.has(cls.category);
+}
+
+/**
+ * Authoritative metadata merge for a live train record across initial loads,
+ * periodic refreshes, backend category-map arrivals, and hover enrichments.
+ *
+ * Guarantees:
+ * - Missing/empty fields never overwrite previously valid metadata.
+ * - Newer authoritative verifiedEntry / non-empty trainName can upgrade older
+ *   classification deterministically.
+ * - "Others" (legitimate orange #FF7043) stays distinct from unresolved
+ *   (#64748B, category: null, isResolved: false).
+ * - Live status comes strictly from provider data, never inferred from category.
+ */
+export function mergeLiveTrainMetadata(
+  prevItem,
+  nextItem,
+  { verifiedEntry = null, cachedEntry = null, catStatus = "LOADING" } = {}
+) {
+  const tn = String(nextItem?.train_number ?? prevItem?.train_number ?? "").trim();
+  const clean = (v) => {
+    const s = String(v ?? "").trim();
+    return s.length > 0 ? s : "";
+  };
+
+  const trainName =
+    clean(verifiedEntry?.train_name) ||
+    clean(cachedEntry?.train_name) ||
+    clean(nextItem?.train_name) ||
+    clean(prevItem?.train_name);
+
+  const sourceStation =
+    clean(verifiedEntry?.source_station_name) ||
+    clean(cachedEntry?.source_station_name) ||
+    clean(nextItem?.source_station_name) ||
+    clean(prevItem?.source_station_name);
+
+  const destStation =
+    clean(verifiedEntry?.destination_station_name) ||
+    clean(cachedEntry?.destination_station_name) ||
+    clean(nextItem?.destination_station_name) ||
+    clean(prevItem?.destination_station_name);
+
+  // Explicit category fallback chain: cached authoritative -> incoming -> previous valid
+  const fallbackExplicit =
+    clean(cachedEntry?.train_category) ||
+    clean(nextItem?.train_category) ||
+    clean(prevItem?.train_category) ||
+    null;
+
+  const cls = resolveTrainClassification({
+    verifiedEntry,
+    trainName,
+    explicitCategory: fallbackExplicit,
+  });
+
+  let enrichmentStatus = "PENDING";
+  if (cls.isResolved) {
+    enrichmentStatus = "RESOLVED";
+  } else if (prevItem?.enrichment_status === "UNKNOWN" || catStatus === "READY") {
+    enrichmentStatus = "UNKNOWN";
+  } else if (catStatus === "ERROR") {
+    enrichmentStatus = "FAILED";
+  }
+
+  return {
+    ...(prevItem || {}),
+    ...(nextItem || {}),
+    train_number: tn,
+    train_name: trainName,
+    source_station_name: sourceStation,
+    destination_station_name: destStation,
+    train_category: cls.isResolved ? cls.category : null,
+    train_color: cls.color,
+    enrichment_status: enrichmentStatus,
+  };
+}

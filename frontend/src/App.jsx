@@ -41,6 +41,8 @@ import { getLocalDate } from "./utils/trainUtils";
 import { buildJourneyProgress } from "./utils/journeyProgress";
 import {
   APPROVED_TRAIN_CATEGORIES,
+  isTrainVisibleForCategories,
+  mergeLiveTrainMetadata,
   resolveTrainCategory,
   resolveTrainClassification,
 } from "./utils/trainColors";
@@ -111,6 +113,7 @@ export default function App() {
   );
   const liveTrainsAbortRef = useRef(null);
   const liveTrainsInFlightRef = useRef(false);
+  const liveTrainsSeqRef = useRef(0);
   const hasLiveDataRef = useRef(false);
   const selectedTrainNumberRef = useRef("");
   const initialCatMap = getCachedVerifiedCategoryMapSync();
@@ -121,6 +124,18 @@ export default function App() {
   const stableTrainCacheRef = useRef(new Map());
   const hoverEnrichmentCacheRef = useRef(new Map());
   const hoverEnrichmentInFlightRef = useRef(new Set());
+  const HOVER_EMPTY_RETRY_MS = 5 * 60 * 1000;
+  const HOVER_FAIL_RETRY_MS = 60 * 1000;
+
+  const readHoverCache = (tn) => {
+    const rec = hoverEnrichmentCacheRef.current.get(tn);
+    if (!rec) return { hit: false, entry: null };
+    if (rec.expiresAt && rec.expiresAt <= Date.now()) {
+      hoverEnrichmentCacheRef.current.delete(tn);
+      return { hit: false, entry: null };
+    }
+    return { hit: true, entry: rec.entry || null };
+  };
 
   useEffect(() => {
     let active = true;
@@ -137,57 +152,28 @@ export default function App() {
           prev.map((item) => {
             const tn = String(item?.train_number || "").trim();
             const verified = tn ? catMap[tn] : null;
-            const hoverCached = tn ? hoverEnrichmentCacheRef.current.get(tn) : null;
+            const hoverCached = tn ? readHoverCache(tn).entry : null;
             const stableCached = tn ? stableTrainCacheRef.current.get(tn) : null;
-            const nextName =
-              verified?.train_name ||
-              hoverCached?.train_name ||
-              stableCached?.train_name ||
-              item.train_name ||
-              "";
-            const nextSrc =
-              verified?.source_station_name ||
-              hoverCached?.source_station_name ||
-              stableCached?.source_station_name ||
-              item.source_station_name ||
-              "";
-            const nextDst =
-              verified?.destination_station_name ||
-              hoverCached?.destination_station_name ||
-              stableCached?.destination_station_name ||
-              item.destination_station_name ||
-              "";
-            const cls = resolveTrainClassification({
+            const merged = mergeLiveTrainMetadata(item, item, {
               verifiedEntry: verified,
-              trainName: nextName,
-              explicitCategory:
-                hoverCached?.train_category ||
-                stableCached?.train_category ||
-                item.train_category,
+              cachedEntry: hoverCached || stableCached,
+              catStatus: "READY",
             });
-            const nextCat = cls.isResolved ? cls.category : null;
-            const nextStatus = cls.isResolved ? "RESOLVED" : "UNKNOWN";
-            if (cls.isResolved && tn) {
+            if (merged.enrichment_status === "RESOLVED" && tn) {
               stableTrainCacheRef.current.set(tn, {
-                train_name: nextName,
-                source_station_name: nextSrc,
-                destination_station_name: nextDst,
-                train_category: nextCat,
+                train_name: merged.train_name,
+                source_station_name: merged.source_station_name,
+                destination_station_name: merged.destination_station_name,
+                train_category: merged.train_category,
               });
             }
-            return nextCat !== item.train_category ||
-              nextName !== item.train_name ||
-              nextSrc !== item.source_station_name ||
-              nextDst !== item.destination_station_name ||
-              nextStatus !== item.enrichment_status
-              ? {
-                  ...item,
-                  train_category: nextCat,
-                  train_name: nextName,
-                  source_station_name: nextSrc,
-                  destination_station_name: nextDst,
-                  enrichment_status: nextStatus,
-                }
+            return merged.train_category !== item.train_category ||
+              merged.train_color !== item.train_color ||
+              merged.train_name !== item.train_name ||
+              merged.source_station_name !== item.source_station_name ||
+              merged.destination_station_name !== item.destination_station_name ||
+              merged.enrichment_status !== item.enrichment_status
+              ? merged
               : item;
           })
         );
@@ -242,6 +228,8 @@ export default function App() {
     const controller = new AbortController();
     liveTrainsAbortRef.current = controller;
     liveTrainsInFlightRef.current = true;
+    const reqSeq = liveTrainsSeqRef.current + 1;
+    liveTrainsSeqRef.current = reqSeq;
 
     setLokoMeta((prev) => ({
       ...prev,
@@ -251,98 +239,82 @@ export default function App() {
 
     try {
       const result = await fetchLokoLiveMap({ signal: controller.signal });
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted || reqSeq !== liveTrainsSeqRef.current) return;
 
       const catMap = verifiedCategoryMapRef.current || {};
       const catStatus = verifiedCategoryStatusRef.current;
-      const hoverCache = hoverEnrichmentCacheRef.current;
       const stableCache = stableTrainCacheRef.current;
-      const mapped = result.trains.map((t) => {
-        const tn = String(t.trainNumber || "").trim();
-        const verified = tn ? catMap[tn] : null;
-        const enriched = tn ? hoverCache.get(tn) : null;
-        const stable = tn ? stableCache.get(tn) : null;
-        const trainName =
-          verified?.train_name || enriched?.train_name || stable?.train_name || "";
-        const sourceStation =
-          verified?.source_station_name ||
-          enriched?.source_station_name ||
-          stable?.source_station_name ||
-          "";
-        const destStation =
-          verified?.destination_station_name ||
-          enriched?.destination_station_name ||
-          stable?.destination_station_name ||
-          "";
 
-        const cls = resolveTrainClassification({
-          verifiedEntry: verified,
-          trainName,
-          explicitCategory: enriched?.train_category || stable?.train_category,
-        });
-        let enrichmentStatus = "PENDING";
-        let resolvedCategory = null;
-        if (cls.isResolved) {
-          enrichmentStatus = "RESOLVED";
-          resolvedCategory = cls.category;
-          if (tn) {
-            stableCache.set(tn, {
-              train_name: trainName,
-              source_station_name: sourceStation,
-              destination_station_name: destStation,
-              train_category: resolvedCategory,
-            });
-          }
-        } else if (catStatus === "READY") {
-          enrichmentStatus = "UNKNOWN";
-          resolvedCategory = null;
-        } else if (catStatus === "ERROR") {
-          enrichmentStatus = "FAILED";
-          resolvedCategory = null;
+      setLiveTrains((prev) => {
+        const prevByNumber = new Map();
+        for (const pItem of prev) {
+          const pTn = String(pItem?.train_number || "").trim();
+          if (pTn) prevByNumber.set(pTn, pItem);
         }
 
-        return {
-          provider: "LOKO",
-          train_number: t.trainNumber,
-          train_name: trainName,
-          source_station_name: sourceStation,
-          destination_station_name: destStation,
-          train_category: resolvedCategory,
-          enrichment_status: enrichmentStatus,
-        journey_date: t.journeyDate,
-        day_offset: t.dayOffset,
-        feed_timestamp: t.feedTimestamp,
-        observation_timestamp: t.observationTimestamp,
-        departed: t.departed,
-        latitude: t.latitude,
-        longitude: t.longitude,
-        bearing: t.bearing,
-        delay_minutes: t.delayMinutes,
-        is_live: t.isLive,
-        current_station: t.currentStation,
-        current_kilometre: t.currentKilometre,
-        next_station: t.nextStation,
-        next_kilometre: t.nextKilometre,
-        speed: t.speed,
-        is_stale: false,
-      };
-      });
+        // Guard against transient empty payload wiping valid on-screen markers
+        if (result.trains.length === 0 && prev.length > 0) {
+          return prev.map((item) => ({ ...item, is_stale: true }));
+        }
 
-      hasLiveDataRef.current = mapped.length > 0;
-      setLiveTrains((prev) => {
+        const mapped = result.trains.map((t) => {
+          const tn = String(t.trainNumber || "").trim();
+          const prevItem = tn ? prevByNumber.get(tn) : null;
+          const verified = tn ? catMap[tn] : null;
+          const hoverCached = tn ? readHoverCache(tn).entry : null;
+          const stableCached = tn ? stableCache.get(tn) : null;
+          const nextRaw = {
+            provider: "LOKO",
+            train_number: tn,
+            train_name: "",
+            source_station_name: "",
+            destination_station_name: "",
+            train_category: t.trainCategory || null,
+            journey_date: t.journeyDate,
+            day_offset: t.dayOffset,
+            feed_timestamp: t.feedTimestamp,
+            observation_timestamp: t.observationTimestamp,
+            departed: t.departed,
+            latitude: t.latitude,
+            longitude: t.longitude,
+            bearing: t.bearing,
+            delay_minutes: t.delayMinutes,
+            is_live: t.isLive,
+            current_station: t.currentStation,
+            current_kilometre: t.currentKilometre,
+            next_station: t.nextStation,
+            next_kilometre: t.nextKilometre,
+            speed: t.speed,
+            is_stale: false,
+          };
+          const merged = mergeLiveTrainMetadata(prevItem, nextRaw, {
+            verifiedEntry: verified,
+            cachedEntry: hoverCached || stableCached,
+            catStatus,
+          });
+          if (merged.enrichment_status === "RESOLVED" && tn) {
+            stableCache.set(tn, {
+              train_name: merged.train_name,
+              source_station_name: merged.source_station_name,
+              destination_station_name: merged.destination_station_name,
+              train_category: merged.train_category,
+            });
+          }
+          return merged;
+        });
+
+        hasLiveDataRef.current = mapped.length > 0;
         const activeTn = selectedTrainNumberRef.current;
         if (!activeTn) return mapped;
         const stillPresent = mapped.some(
           (item) => String(item.train_number || "").trim() === activeTn
         );
         if (stillPresent) return mapped;
-        const prevMatch = prev.find(
-          (item) => String(item.train_number || "").trim() === activeTn
-        );
+        const prevMatch = prevByNumber.get(activeTn);
         return prevMatch ? [...mapped, { ...prevMatch, is_stale: true }] : mapped;
       });
       setLokoMeta({
-        status: mapped.length > 0 ? "LIVE" : "DATA_UNAVAILABLE",
+        status: result.trains.length > 0 ? "LIVE" : "DATA_UNAVAILABLE",
         totalReturned: result.totalReturned,
         validCount: result.validCount,
         lastFetchAt: new Date().toISOString(),
@@ -657,7 +629,7 @@ export default function App() {
   const handleRequestTrainEnrichment = useCallback(async (trainNumber) => {
     const tn = String(trainNumber || "").trim();
     if (!tn) return;
-    if (hoverEnrichmentCacheRef.current.has(tn)) return;
+    if (readHoverCache(tn).hit) return;
     if (hoverEnrichmentInFlightRef.current.has(tn)) return;
 
     const verified = verifiedCategoryMapRef.current?.[tn];
@@ -686,56 +658,50 @@ export default function App() {
           trainName: resolvedName,
           explicitCategory: sched.train_category,
         });
-        const resolvedCat = cls.isResolved ? cls.category : null;
         const entry = {
           train_name: resolvedName,
           source_station_name: resolvedSrc,
           destination_station_name: resolvedDst,
-          train_category: resolvedCat,
+          train_category: cls.isResolved ? cls.category : null,
         };
         if (cls.isResolved) {
-          hoverEnrichmentCacheRef.current.set(tn, entry);
+          hoverEnrichmentCacheRef.current.set(tn, { entry, expiresAt: 0 });
           stableTrainCacheRef.current.set(tn, entry);
         } else {
-          hoverEnrichmentCacheRef.current.set(tn, null);
+          hoverEnrichmentCacheRef.current.set(tn, {
+            entry: null,
+            expiresAt: Date.now() + HOVER_EMPTY_RETRY_MS,
+          });
         }
         setLiveTrains((prev) =>
           prev.map((item) => {
             if (String(item?.train_number || "").trim() !== tn) return item;
-            const mergedName = resolvedName || item.train_name;
-            const mergedCls = resolveTrainClassification({
+            return mergeLiveTrainMetadata(item, item, {
               verifiedEntry: verified,
-              trainName: mergedName,
-              explicitCategory: resolvedCat || item.train_category,
+              cachedEntry: entry,
+              catStatus: verifiedCategoryStatusRef.current,
             });
-            return {
-              ...item,
-              train_name: mergedName,
-              source_station_name: resolvedSrc || item.source_station_name,
-              destination_station_name:
-                resolvedDst || item.destination_station_name,
-              train_category: mergedCls.isResolved ? mergedCls.category : null,
-              enrichment_status: mergedCls.isResolved ? "RESOLVED" : "UNKNOWN",
-            };
           })
         );
       } else {
-        hoverEnrichmentCacheRef.current.set(tn, null);
+        hoverEnrichmentCacheRef.current.set(tn, {
+          entry: null,
+          expiresAt: Date.now() + HOVER_EMPTY_RETRY_MS,
+        });
         setLiveTrains((prev) =>
           prev.map((item) =>
             String(item?.train_number || "").trim() === tn &&
             item.enrichment_status !== "RESOLVED"
-              ? {
-                  ...item,
-                  enrichment_status: "UNKNOWN",
-                  train_category: item.train_category || null,
-                }
+              ? { ...item, enrichment_status: "UNKNOWN" }
               : item
           )
         );
       }
     } catch {
-      hoverEnrichmentCacheRef.current.set(tn, null);
+      hoverEnrichmentCacheRef.current.set(tn, {
+        entry: null,
+        expiresAt: Date.now() + HOVER_FAIL_RETRY_MS,
+      });
       setLiveTrains((prev) =>
         prev.map((item) =>
           String(item?.train_number || "").trim() === tn &&
@@ -765,12 +731,12 @@ export default function App() {
       selectedTrain?.train_number || liveSelectionTarget?.trainNumber || ""
     ).trim();
     const verified = activeTn ? verifiedCategoryMapRef.current?.[activeTn] : null;
-    const activeCat = resolveTrainCategory({
+    const activeCls = resolveTrainClassification({
       verifiedEntry: verified,
       trainName: selectedTrain?.train_name || liveSelectionTarget?.trainName || "",
       explicitCategory: selectedTrain?.category || liveSelectionTarget?.category,
     });
-    if (!selectedCategories.includes(activeCat)) {
+    if (!isTrainVisibleForCategories(activeCls, new Set(selectedCategories))) {
       handleClearLiveTracking();
     }
   }, [selectedCategories, selectedTrain, liveSelectionTarget, handleClearLiveTracking]);

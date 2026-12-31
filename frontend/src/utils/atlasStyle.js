@@ -1,4 +1,4 @@
-import { TRAIN_CATEGORY_COLORS } from "./trainColors";
+import { TRAIN_CATEGORY_COLORS, UNRESOLVED_TRAIN_COLOR } from "./trainColors";
 import {
   EMPTY_ZONE_BOUNDARIES_GEOJSON,
   RAILWAY_ZONE_CENTROIDS_GEOJSON,
@@ -89,7 +89,7 @@ export const EMPTY_FEATURE_COLLECTION = {
 export function createAtlasStyle(visualStyleId = "standard") {
   const palette =
     RAIL_VISUAL_STYLES[visualStyleId] || RAIL_VISUAL_STYLES.standard;
-  const trainCategoryColor = ["coalesce", ["get", "train_color"], "#32B8F0"];
+  const trainCategoryColor = ["coalesce", ["get", "train_color"], UNRESOLVED_TRAIN_COLOR];
 
   return {
     version: 8,
@@ -132,6 +132,7 @@ export function createAtlasStyle(visualStyleId = "standard") {
       },
       "live-map-trains": {
         type: "geojson",
+        promoteId: "instance_id",
         data: EMPTY_FEATURE_COLLECTION,
       },
       "railway-zone-boundaries": {
@@ -1151,16 +1152,16 @@ export function createAtlasStyle(visualStyleId = "standard") {
             14.27, 2.6,
             17.0, 2.9,
           ],
-          "circle-color": "#F8FAFC",
+          "circle-color": trainCategoryColor,
           "circle-opacity": [
             "interpolate",
             ["linear"],
             ["zoom"],
-            3.5, 0.42,
-            5.15, 0.46,
+            3.5, 0.32,
+            5.15, 0.36,
             5.65, 0.0,
           ],
-          "circle-blur": 0.15,
+          "circle-blur": 0.25,
         },
       },
       {

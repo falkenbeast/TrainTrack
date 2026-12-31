@@ -24,8 +24,9 @@ import {
 import { getDelayDisplayMeta } from "../../utils/delayFormatter";
 import {
   APPROVED_TRAIN_CATEGORIES,
+  computeLiveTrainInstanceId,
   getTrainCategoryColor,
-  resolveTrainCategory,
+  isTrainVisibleForCategories,
   resolveTrainClassification,
   SELECTED_ROUTE_COLOR,
   UNRESOLVED_TRAIN_COLOR,
@@ -455,14 +456,14 @@ export default function TrainMap({
     ? selectedCategories
     : APPROVED_TRAIN_CATEGORIES;
   const activeCategorySet = new Set(activeCategoryList);
-  const selectedTrainCategory = selectedTrain
-    ? resolveTrainCategory({
+  const selectedTrainCls = selectedTrain
+    ? resolveTrainClassification({
         trainName: selectedTrain.train_name,
         explicitCategory: selectedTrain.category,
       })
     : null;
   const trainMatchesFilters = Boolean(
-    selectedTrain && activeCategorySet.has(selectedTrainCategory)
+    selectedTrain && isTrainVisibleForCategories(selectedTrainCls, activeCategorySet)
   );
 
   const hasValidTrainCoords =
@@ -1364,23 +1365,27 @@ export default function TrainMap({
         : [];
 
       let matchedSelectedInFeed = false;
-      const visibleRows = validRows.filter((t) => {
+      const dedupedById = new Map();
+      for (let i = 0; i < validRows.length; i += 1) {
+        const t = validRows[i];
         const tn = String(t.train_number || "").trim();
         const isSel = selectedNumber && tn === selectedNumber;
         const cls = resolveTrainClassification({
           trainName: t.train_name || (isSel ? selectedTrain?.train_name : ""),
           explicitCategory: t.train_category || (isSel ? selectedTrain?.category : null),
         });
-        if (!cls.isResolved) {
-          return activeCategorySet.size > 0;
+        if (!isTrainVisibleForCategories(cls, activeCategorySet)) {
+          continue;
         }
-        return activeCategorySet.has(cls.category);
-      });
+        const instanceId = computeLiveTrainInstanceId(t);
+        const existing = dedupedById.get(instanceId);
+        if (!existing || (!existing.t.is_live && t.is_live)) {
+          dedupedById.set(instanceId, { t, cls, tn, instanceId });
+        }
+      }
 
-      const features = visibleRows.map((t) => {
-        const tn = String(t.train_number || "").trim();
+      const features = Array.from(dedupedById.values()).map(({ t, cls, tn, instanceId }) => {
         const jd = String(t.journey_date || "").trim();
-        const instanceId = `${tn}:${jd || (t.day_offset !== "" && t.day_offset != null ? `offset_${t.day_offset}` : "active")}`;
 
         let hash = 2166136261;
         for (let c = 0; c < instanceId.length; c += 1) {
@@ -1402,17 +1407,12 @@ export default function TrainMap({
         }
         if (isSelected) matchedSelectedInFeed = true;
 
-        const cls = resolveTrainClassification({
-          trainName: t.train_name || (isSelected ? selectedTrain?.train_name : ""),
-          explicitCategory: t.train_category || (isSelected ? selectedTrain?.category : null),
-        });
         const isUnresolved = !cls.isResolved;
         const resolvedCat = cls.isResolved ? cls.category : "";
         const catColor = cls.color;
 
         return {
           type: "Feature",
-          id: instanceId,
           geometry: {
             type: "Point",
             coordinates: [Number(t.longitude), Number(t.latitude)],
@@ -1458,9 +1458,13 @@ export default function TrainMap({
       // Fallback ONLY when selected train is absent from liveTrains in LIVE mode
       if (selectedNumber && !isHistoricalSelected && !matchedSelectedInFeed && hasValidTrainCoords) {
         const fallbackId = `${selectedNumber}:${selectedDate || "active"}`;
+        const fbCls = selectedTrainCls || {
+          isResolved: false,
+          category: null,
+          color: UNRESOLVED_TRAIN_COLOR,
+        };
         features.push({
           type: "Feature",
-          id: fallbackId,
           geometry: {
             type: "Point",
             coordinates: [
@@ -1475,8 +1479,9 @@ export default function TrainMap({
             train_name: selectedTrain?.train_name || "",
             source_station_name: selectedTrain?.origin?.station_name || "",
             destination_station_name: selectedTrain?.destination?.station_name || "",
-            train_category: selectedTrainCategory || "Others",
-            train_color: getTrainCategoryColor(selectedTrainCategory || "Others").color,
+            train_category: fbCls.isResolved ? fbCls.category : "",
+            enrichment_status: fbCls.isResolved ? "RESOLVED" : "UNKNOWN",
+            train_color: fbCls.color,
             journey_date: selectedDate,
             day_offset: "",
             departed: true,
@@ -1523,9 +1528,9 @@ export default function TrainMap({
             ? 3
             : 4;
         hash = Math.imul(hash ^ statusCode, 16777619);
-        const catStr = `${p.train_category || ""}:${p.train_color || ""}`;
-        for (let ci = 0; ci < catStr.length; ci += 1) {
-          hash = Math.imul(hash ^ catStr.charCodeAt(ci), 16777619);
+        const sigStr = `${p.instance_id}|${p.train_category || ""}|${p.train_color || ""}|${p.train_name || ""}|${p.source_station_name || ""}|${p.destination_station_name || ""}|${p.delay_minutes ?? ""}|${p.speed ?? ""}|${p.is_live ? 1 : 0}`;
+        for (let ci = 0; ci < sigStr.length; ci += 1) {
+          hash = Math.imul(hash ^ sigStr.charCodeAt(ci), 16777619);
         }
       }
       const nextSig = `${features.length}:${selectedNumber}:${selectedDate}:${activeCategoryList.join(",")}:${hash >>> 0}`;
@@ -1603,8 +1608,8 @@ export default function TrainMap({
       "interpolate",
       ["linear"],
       ["zoom"],
-      3.5, 0.42,
-      5.15, 0.46,
+      3.5, 0.32,
+      5.15, 0.36,
       5.65, 0.0,
     ];
 
@@ -1779,8 +1784,8 @@ export default function TrainMap({
             ];
             const targetHighlight = [
               "+",
-              0.42,
-              ["+", ["*", 0.28, wave1], ["*", 0.22, sparkle]],
+              0.24,
+              ["+", ["*", 0.16, wave1], ["*", 0.14, sparkle]],
             ];
             const haloOpacity =
               shimmerWeight >= 0.995

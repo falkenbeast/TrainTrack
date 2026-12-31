@@ -3,13 +3,20 @@ import assert from "node:assert/strict";
 
 import {
   APPROVED_TRAIN_CATEGORIES,
+  computeLiveTrainInstanceId,
   getTrainCategoryColor,
+  isTrainVisibleForCategories,
+  mergeLiveTrainMetadata,
   resolveTrainCategory,
   resolveTrainClassification,
   TRAIN_CATEGORY_COLORS,
   UNRESOLVED_TRAIN_COLOR,
 } from "../src/utils/trainColors.js";
-import { buildUnifiedTrainIntelligence } from "../src/utils/lokoNormalizer.js";
+import {
+  buildUnifiedTrainIntelligence,
+  normalizeLokoLiveMapResponse,
+  normalizeLokoRecord,
+} from "../src/utils/lokoNormalizer.js";
 
 test("incomplete metadata stays unresolved rather than falsely defaulting to Others", () => {
   const cls = resolveTrainClassification({
@@ -145,4 +152,139 @@ test("all 9 approved train categories map to their exact existing colors", () =>
     assert.equal(cls.color, expectedColor);
     assert.equal(getTrainCategoryColor(cat).color, expectedColor);
   }
+});
+
+test("normalizeLokoRecord leaves tuple-array trains unresolved instead of premature Others", () => {
+  const row = ["11001", 3, 0, 19.07, 72.87, 90, 5, 1, 1, "CSTM", 0, "DR", 9, 45];
+  const rec = normalizeLokoRecord(row);
+  assert.ok(rec);
+  assert.equal(rec.trainNumber, "11001");
+  assert.equal(rec.trainCategory, null);
+  assert.equal(rec.enrichmentStatus, "PENDING");
+  assert.equal(rec.isLive, true);
+});
+
+test("normalizeLokoLiveMapResponse deduplicates duplicate train IDs preferring LIVE", () => {
+  const nonLive = ["12533", 2, 0, 26.83, 80.92, 0, 0, 0, 0, "LJN", 0, "CNB", 72, 0];
+  const live = ["12533", 2, 0, 26.5, 80.4, 225, 8, 1, 1, "ON", 18, "CNB", 72, 84];
+  const res = normalizeLokoLiveMapResponse([nonLive, live]);
+  assert.equal(res.duplicateCount, 1);
+  assert.equal(res.validCount, 1);
+  assert.equal(res.trains[0].isLive, true);
+  assert.equal(res.trains[0].latitude, 26.5);
+});
+
+test("mergeLiveTrainMetadata never wipes valid category, color, name, or stations on partial refresh", () => {
+  const prev = {
+    train_number: "12533",
+    train_name: "Pushpak Superfast Express",
+    source_station_name: "Lucknow Jn",
+    destination_station_name: "Mumbai CSMT",
+    train_category: "Superfast Express",
+    train_color: TRAIN_CATEGORY_COLORS["Superfast Express"].color,
+    enrichment_status: "RESOLVED",
+    latitude: 26.5,
+    longitude: 80.4,
+    is_live: true,
+    is_stale: false,
+  };
+  const partialRefresh = {
+    train_number: "12533",
+    train_name: "",
+    source_station_name: "",
+    destination_station_name: "",
+    train_category: null,
+    latitude: 26.2,
+    longitude: 80.1,
+    is_live: true,
+    is_stale: false,
+  };
+  const merged = mergeLiveTrainMetadata(prev, partialRefresh, {
+    verifiedEntry: null,
+    cachedEntry: null,
+    catStatus: "ERROR",
+  });
+  assert.equal(merged.train_name, "Pushpak Superfast Express");
+  assert.equal(merged.source_station_name, "Lucknow Jn");
+  assert.equal(merged.destination_station_name, "Mumbai CSMT");
+  assert.equal(merged.train_category, "Superfast Express");
+  assert.equal(merged.train_color, TRAIN_CATEGORY_COLORS["Superfast Express"].color);
+  assert.equal(merged.enrichment_status, "RESOLVED");
+  assert.equal(merged.latitude, 26.2);
+  assert.equal(merged.longitude, 80.1);
+});
+
+test("mergeLiveTrainMetadata allows newer authoritative verifiedEntry to upgrade classification", () => {
+  const prev = {
+    train_number: "18529",
+    train_name: "",
+    train_category: null,
+    train_color: UNRESOLVED_TRAIN_COLOR,
+    enrichment_status: "UNKNOWN",
+    latitude: 21.1,
+    longitude: 81.3,
+    is_live: true,
+  };
+  const upgraded = mergeLiveTrainMetadata(prev, prev, {
+    verifiedEntry: {
+      category: "Express",
+      train_name: "Durg - Visakhapatnam Express",
+      source_station_name: "Durg Jn",
+      destination_station_name: "Visakhapatnam Jn",
+    },
+    catStatus: "READY",
+  });
+  assert.equal(upgraded.train_category, "Express");
+  assert.equal(upgraded.train_color, TRAIN_CATEGORY_COLORS.Express.color);
+  assert.equal(upgraded.enrichment_status, "RESOLVED");
+  assert.equal(upgraded.train_name, "Durg - Visakhapatnam Express");
+  assert.equal(computeLiveTrainInstanceId(upgraded), computeLiveTrainInstanceId(prev));
+});
+
+test("mergeLiveTrainMetadata keeps Others orange distinct from genuinely unresolved slate grey", () => {
+  const unresolved = mergeLiveTrainMetadata(
+    null,
+    { train_number: "99991", train_name: "", train_category: null, is_live: true },
+    { verifiedEntry: null, catStatus: "READY" }
+  );
+  assert.equal(unresolved.train_category, null);
+  assert.equal(unresolved.train_color, UNRESOLVED_TRAIN_COLOR);
+  assert.equal(unresolved.enrichment_status, "UNKNOWN");
+
+  const genuineOthers = mergeLiveTrainMetadata(
+    null,
+    { train_number: "78815", train_name: "Raipur - Antagarh DEMU", train_category: null, is_live: true },
+    { verifiedEntry: { category: "Others" }, catStatus: "READY" }
+  );
+  assert.equal(genuineOthers.train_category, "Others");
+  assert.equal(genuineOthers.train_color, TRAIN_CATEGORY_COLORS.Others.color);
+  assert.equal(genuineOthers.enrichment_status, "RESOLVED");
+});
+
+test("isTrainVisibleForCategories keeps unresolved trains visible when Others is toggled off", () => {
+  const withoutOthers = new Set(
+    APPROVED_TRAIN_CATEGORIES.filter((c) => c !== "Others")
+  );
+  const unresolvedCls = resolveTrainClassification({ trainName: "", explicitCategory: null });
+  const othersCls = resolveTrainClassification({ verifiedEntry: { category: "Others" } });
+  assert.equal(isTrainVisibleForCategories(unresolvedCls, withoutOthers), true);
+  assert.equal(isTrainVisibleForCategories(othersCls, withoutOthers), false);
+  assert.equal(isTrainVisibleForCategories(unresolvedCls, new Set()), false);
+});
+
+test("mergeLiveTrainMetadata never infers LIVE status from category or name", () => {
+  const merged = mergeLiveTrainMetadata(
+    null,
+    {
+      train_number: "22436",
+      train_name: "Vande Bharat Express",
+      train_category: "Vande Bharat",
+      is_live: false,
+      is_stale: true,
+    },
+    { verifiedEntry: { category: "Vande Bharat" }, catStatus: "READY" }
+  );
+  assert.equal(merged.train_category, "Vande Bharat");
+  assert.equal(merged.is_live, false);
+  assert.equal(merged.is_stale, true);
 });

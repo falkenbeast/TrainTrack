@@ -2722,8 +2722,8 @@ button:disabled {
 
 @media (max-width: 960px) {
   .tt-loko-watermark {
-    top: 10px;
-    right: 12px;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
     font-size: 9.5px;
   }
 }
@@ -5445,7 +5445,7 @@ button:disabled {
 
   .tt-brand-badge {
     top: max(10px, env(safe-area-inset-top));
-    left: 10px;
+    left: max(10px, env(safe-area-inset-left));
     right: auto;
     padding: 5px 10px;
   }
@@ -6418,8 +6418,8 @@ button:disabled {
   .tt-spotlight-wrap:focus-within,
   .tt-spotlight-wrap:has(.tt-spotlight-island:focus-within) {
     top: max(60px, calc(env(safe-area-inset-top) + 52px)) !important;
-    left: 10px !important;
-    right: 10px !important;
+    left: max(10px, env(safe-area-inset-left)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
     width: auto !important;
     max-width: 680px !important;
     margin: 0 auto !important;
@@ -6844,6 +6844,7 @@ body.tt-mobile-panel-open {
     flex-wrap: nowrap !important;
     gap: 6px;
     padding: 4px 6px;
+    min-width: 0;
   }
 
   .tt-spotlight-ac {
@@ -6851,9 +6852,23 @@ body.tt-mobile-panel-open {
     min-width: 0 !important;
   }
 
+  .tt-spotlight-ac .tt-search-field {
+    min-width: 0 !important;
+    height: 40px;
+  }
+
+  .tt-spotlight-ac .tt-search-field input {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .tt-spotlight-track-btn {
     flex-shrink: 0;
-    padding: 0 10px;
+    min-height: 40px;
+    height: 40px;
+    padding: 0 11px;
     font-size: 12.5px;
     white-space: nowrap;
   }
@@ -6874,9 +6889,10 @@ body.tt-mobile-panel-open {
     z-index: 1020;
   }
 
+  /* Stack attribution button cleanly above bottom-right zoom controls so it never collides with scale or nav */
   .tt-map-attribution-control {
-    right: max(54px, calc(env(safe-area-inset-right) + 44px)) !important;
-    bottom: max(40px, calc(env(safe-area-inset-bottom) + 30px)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px)) !important;
     z-index: 1030;
   }
 
@@ -6886,9 +6902,9 @@ body.tt-mobile-panel-open {
   }
 
   .tt-map-legend-wrap {
-    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)) !important;
+    bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px)) !important;
     left: max(10px, env(safe-area-inset-left)) !important;
-    max-width: calc(100vw - 110px) !important;
+    max-width: calc(100vw - 96px) !important;
   }
 }
 
@@ -6898,20 +6914,23 @@ body.tt-mobile-panel-open {
   }
 
   .tt-spotlight-track-btn {
-    width: 38px;
-    min-width: 38px;
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    height: 40px;
     padding: 0;
     justify-content: center;
   }
 
   .tt-map-legend-wrap {
-    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)) !important;
-    max-width: calc(100vw - 102px) !important;
+    bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px)) !important;
+    max-width: calc(100vw - 96px) !important;
   }
 
+  /* Clear both stacked scale bar and zoom controls on narrow 320px screens */
   .tt-map-attribution-control {
-    right: max(52px, calc(env(safe-area-inset-right) + 42px)) !important;
-    bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(112px, calc(env(safe-area-inset-bottom) + 102px)) !important;
   }
 
   .tt-station-filter-row {
