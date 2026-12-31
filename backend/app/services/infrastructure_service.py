@@ -233,10 +233,13 @@ def find_tracks_in_bounds(
     track_types: list[str] | None = None,
     zoom: float | None = None,
     limit: int = 1500,
+    compact: bool = False,
 ) -> dict[str, Any]:
     """
     Query physical railway tracks intersecting a WGS 84 bounding box.
     Applies zoom-appropriate filtering and topology-preserving simplification.
+    When compact=True, emits only the track_type property used by the map style
+    and caps coordinate decimal precision to minimize egress bandwidth.
     """
     b_min_lon, b_min_lat, b_max_lon, b_max_lat = _validate_bbox(
         min_lon, min_lat, max_lon, max_lat
@@ -262,29 +265,40 @@ def find_tracks_in_bounds(
         if simplify_tol > 0
         else RailwayTrack.geometry
     )
-
-    stmt = select(
-        RailwayTrack.id,
-        RailwayTrack.source_name,
-        RailwayTrack.source_feature_id,
-        RailwayTrack.track_type,
-        RailwayTrack.usage,
-        RailwayTrack.service,
-        RailwayTrack.gauge,
-        RailwayTrack.electrified,
-        RailwayTrack.name,
-        RailwayTrack.operator,
-        RailwayTrack.state,
-        RailwayTrack.length_km,
-        func.ST_AsGeoJSON(geom_expr).label("geojson"),
-    ).where(func.ST_Intersects(RailwayTrack.geometry, envelope))
+    if compact:
+        coord_digits = 4 if (zoom is not None and zoom < 10.0) else 5
+        geojson_expr = func.ST_AsGeoJSON(geom_expr, coord_digits).label("geojson")
+        stmt = select(
+            RailwayTrack.id,
+            RailwayTrack.track_type,
+            geojson_expr,
+        ).where(func.ST_Intersects(RailwayTrack.geometry, envelope))
+    else:
+        stmt = select(
+            RailwayTrack.id,
+            RailwayTrack.source_name,
+            RailwayTrack.source_feature_id,
+            RailwayTrack.track_type,
+            RailwayTrack.usage,
+            RailwayTrack.service,
+            RailwayTrack.gauge,
+            RailwayTrack.electrified,
+            RailwayTrack.name,
+            RailwayTrack.operator,
+            RailwayTrack.state,
+            RailwayTrack.length_km,
+            func.ST_AsGeoJSON(geom_expr).label("geojson"),
+        ).where(func.ST_Intersects(RailwayTrack.geometry, envelope))
 
     if effective_types:
         stmt = stmt.where(RailwayTrack.track_type.in_(effective_types))
 
-    # Prioritize primary railway corridors ahead of sidings/yards/spurs
+    # Prioritize primary railway corridors ahead of sidings/yards/spurs (deterministic tie-breaker for stable ETags).
     if zoom is not None and zoom < 7.0:
-        stmt = stmt.order_by(RailwayTrack.length_km.desc().nullslast()).limit(limit)
+        stmt = stmt.order_by(
+            RailwayTrack.length_km.desc().nullslast(),
+            RailwayTrack.id.asc(),
+        ).limit(limit)
     else:
         primary_priority = case(
             (RailwayTrack.track_type.in_(["mainline", "rail", "branch", "narrow_gauge"]), 0),
@@ -294,32 +308,45 @@ def find_tracks_in_bounds(
     rows = db.execute(stmt).all()
 
     features: list[dict[str, Any]] = []
-    for r in rows:
-        if not r.geojson:
-            continue
-        features.append(
-            {
-                "type": "Feature",
-                "id": r.id,
-                "geometry": json.loads(r.geojson),
-                "properties": {
+    if compact:
+        for r in rows:
+            if not r.geojson:
+                continue
+            features.append(
+                {
+                    "type": "Feature",
                     "id": r.id,
-                    "source_name": r.source_name,
-                    "source_feature_id": r.source_feature_id,
-                    "track_type": r.track_type,
-                    "usage": r.usage,
-                    "service": r.service,
-                    "gauge": r.gauge,
-                    "electrified": r.electrified,
-                    "name": r.name,
-                    "operator": r.operator,
-                    "state": r.state,
-                    "length_km": round(float(r.length_km), 3)
-                    if r.length_km is not None
-                    else None,
-                },
-            }
-        )
+                    "geometry": json.loads(r.geojson),
+                    "properties": {"track_type": r.track_type},
+                }
+            )
+    else:
+        for r in rows:
+            if not r.geojson:
+                continue
+            features.append(
+                {
+                    "type": "Feature",
+                    "id": r.id,
+                    "geometry": json.loads(r.geojson),
+                    "properties": {
+                        "id": r.id,
+                        "source_name": r.source_name,
+                        "source_feature_id": r.source_feature_id,
+                        "track_type": r.track_type,
+                        "usage": r.usage,
+                        "service": r.service,
+                        "gauge": r.gauge,
+                        "electrified": r.electrified,
+                        "name": r.name,
+                        "operator": r.operator,
+                        "state": r.state,
+                        "length_km": round(float(r.length_km), 3)
+                        if r.length_km is not None
+                        else None,
+                    },
+                }
+            )
 
     return {
         "type": "FeatureCollection",
@@ -336,30 +363,41 @@ def find_infrastructure_in_bounds(
     max_lat: float,
     feature_types: list[str] | None = None,
     limit: int = 1000,
+    compact: bool = False,
 ) -> dict[str, Any]:
     """
     Query railway infrastructure features (junctions, yards, depots, platforms,
     stations) intersecting a WGS 84 bounding box as a GeoJSON FeatureCollection.
+    When compact=True, emits only properties read by map layers and rounds coordinates.
     """
     b_min_lon, b_min_lat, b_max_lon, b_max_lat = _validate_bbox(
         min_lon, min_lat, max_lon, max_lat
     )
     envelope = func.ST_MakeEnvelope(b_min_lon, b_min_lat, b_max_lon, b_max_lat, 4326)
 
-    stmt = select(
-        RailwayInfrastructureFeature.id,
-        RailwayInfrastructureFeature.source_name,
-        RailwayInfrastructureFeature.source_feature_id,
-        RailwayInfrastructureFeature.feature_type,
-        RailwayInfrastructureFeature.railway_classification,
-        RailwayInfrastructureFeature.name,
-        RailwayInfrastructureFeature.station_code,
-        RailwayInfrastructureFeature.station_id,
-        RailwayInfrastructureFeature.state,
-        RailwayInfrastructureFeature.centroid_lat,
-        RailwayInfrastructureFeature.centroid_lon,
-        func.ST_AsGeoJSON(RailwayInfrastructureFeature.geometry).label("geojson"),
-    ).where(func.ST_Intersects(RailwayInfrastructureFeature.geometry, envelope))
+    if compact:
+        stmt = select(
+            RailwayInfrastructureFeature.id,
+            RailwayInfrastructureFeature.feature_type,
+            RailwayInfrastructureFeature.name,
+            RailwayInfrastructureFeature.station_code,
+            func.ST_AsGeoJSON(RailwayInfrastructureFeature.geometry, 5).label("geojson"),
+        ).where(func.ST_Intersects(RailwayInfrastructureFeature.geometry, envelope))
+    else:
+        stmt = select(
+            RailwayInfrastructureFeature.id,
+            RailwayInfrastructureFeature.source_name,
+            RailwayInfrastructureFeature.source_feature_id,
+            RailwayInfrastructureFeature.feature_type,
+            RailwayInfrastructureFeature.railway_classification,
+            RailwayInfrastructureFeature.name,
+            RailwayInfrastructureFeature.station_code,
+            RailwayInfrastructureFeature.station_id,
+            RailwayInfrastructureFeature.state,
+            RailwayInfrastructureFeature.centroid_lat,
+            RailwayInfrastructureFeature.centroid_lon,
+            func.ST_AsGeoJSON(RailwayInfrastructureFeature.geometry).label("geojson"),
+        ).where(func.ST_Intersects(RailwayInfrastructureFeature.geometry, envelope))
 
     if feature_types:
         stmt = stmt.where(RailwayInfrastructureFeature.feature_type.in_(feature_types))
@@ -368,29 +406,48 @@ def find_infrastructure_in_bounds(
     rows = db.execute(stmt).all()
 
     features: list[dict[str, Any]] = []
-    for r in rows:
-        if not r.geojson:
-            continue
-        features.append(
-            {
-                "type": "Feature",
-                "id": r.id,
-                "geometry": json.loads(r.geojson),
-                "properties": {
+    if compact:
+        for r in rows:
+            if not r.geojson:
+                continue
+            props: dict[str, Any] = {"feature_type": r.feature_type}
+            if r.feature_type == "junction":
+                if r.name is not None:
+                    props["name"] = r.name
+                if r.station_code is not None:
+                    props["station_code"] = r.station_code
+            features.append(
+                {
+                    "type": "Feature",
                     "id": r.id,
-                    "source_name": r.source_name,
-                    "source_feature_id": r.source_feature_id,
-                    "feature_type": r.feature_type,
-                    "railway_classification": r.railway_classification,
-                    "name": r.name,
-                    "station_code": r.station_code,
-                    "station_id": r.station_id,
-                    "state": r.state,
-                    "centroid_lat": r.centroid_lat,
-                    "centroid_lon": r.centroid_lon,
-                },
-            }
-        )
+                    "geometry": json.loads(r.geojson),
+                    "properties": props,
+                }
+            )
+    else:
+        for r in rows:
+            if not r.geojson:
+                continue
+            features.append(
+                {
+                    "type": "Feature",
+                    "id": r.id,
+                    "geometry": json.loads(r.geojson),
+                    "properties": {
+                        "id": r.id,
+                        "source_name": r.source_name,
+                        "source_feature_id": r.source_feature_id,
+                        "feature_type": r.feature_type,
+                        "railway_classification": r.railway_classification,
+                        "name": r.name,
+                        "station_code": r.station_code,
+                        "station_id": r.station_id,
+                        "state": r.state,
+                        "centroid_lat": r.centroid_lat,
+                        "centroid_lon": r.centroid_lon,
+                    },
+                }
+            )
 
     return {
         "type": "FeatureCollection",

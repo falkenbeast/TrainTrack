@@ -2,7 +2,19 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig({
+function normalizeBasePath(raw) {
+  const value = String(raw || "/").trim();
+  if (!value || value === "/") return "/";
+  return `/${value.replace(/^\/+|\/+$/g, "")}/`;
+}
+
+export default defineConfig(({ command }) => ({
+  // Use /traintrack/ for production builds while preserving / for local dev server.
+  base:
+    command === "build"
+      ? normalizeBasePath(process.env.VITE_APP_BASE_PATH || "/traintrack/")
+      : "/",
+
   plugins: [react(), tailwindcss()],
 
   server: {
@@ -43,4 +55,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

@@ -8,6 +8,7 @@ import {
   Clock3,
   Info,
   MapPin,
+  Minimize2,
   Navigation,
   PanelRightClose,
   RefreshCw,
@@ -96,6 +97,7 @@ export default function TrainDetailsPanel({
   positionLoading,
   lifecycleLoading = false,
   ntesActualStatus = "IDLE",
+  refreshState = null,
   segmentStates = {},
   onLoadSegmentPassThroughs = null,
   loadingTarget = null,
@@ -111,11 +113,42 @@ export default function TrainDetailsPanel({
   const [guideOpen, setGuideOpen] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState({});
   const [isClosing, setIsClosing] = useState(false);
+  const [isPhoneViewport, setIsPhoneViewport] = useState(() => {
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return window.matchMedia("(max-width: 640px)").matches;
+    }
+    return false;
+  });
   const drawerBodyRef = useRef(null);
   const savedScrollTopRef = useRef(0);
   const closeTimerRef = useRef(null);
   const autoScrolledKeyRef = useRef(null);
   const userInteractedRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return undefined;
+    }
+    const mq = window.matchMedia("(max-width: 640px)");
+    const sync = () => setIsPhoneViewport(mq.matches);
+    sync();
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", sync);
+      return () => mq.removeEventListener("change", sync);
+    }
+    mq.addListener?.(sync);
+    return () => mq.removeListener?.(sync);
+  }, []);
+
+  const hasPanelContent = Boolean(train || loadingTarget);
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    const shouldLock = isPhoneViewport && hasPanelContent && !isMinimized && !isClosing;
+    document.body.classList.toggle("tt-mobile-panel-open", shouldLock);
+    return () => {
+      document.body.classList.remove("tt-mobile-panel-open");
+    };
+  }, [isPhoneViewport, hasPanelContent, isMinimized, isClosing]);
 
   useEffect(() => {
     setExpandedGroups({});
@@ -335,12 +368,16 @@ export default function TrainDetailsPanel({
               {onMinimize && (
                 <button
                   type="button"
-                  className="tt-icon-btn"
+                  className="tt-icon-btn tt-minimize-btn"
                   onClick={handleMinimizeClick}
-                  title="Minimize panel"
-                  aria-label="Minimize train details panel"
+                  title="Minimize to map"
+                  aria-label="Minimize train details panel to map"
                 >
-                  <PanelRightClose size={15} />
+                  {isPhoneViewport ? (
+                    <Minimize2 size={16} aria-hidden="true" />
+                  ) : (
+                    <PanelRightClose size={15} aria-hidden="true" />
+                  )}
                 </button>
               )}
               <button
@@ -406,14 +443,15 @@ export default function TrainDetailsPanel({
             }`}
             style={catStyle}
             onClick={onRestore}
+            title={`Restore train ${activeLabel} details`}
             aria-label={`Restore train ${activeLabel} details panel`}
             aria-hidden={!isMinimized}
             tabIndex={isMinimized ? 0 : -1}
           >
-            <span className="tt-minimized-dot" />
-            <TrainFront size={15} className="tt-accent-text" />
+            <ChevronLeft size={14} className="tt-minimized-chevron" aria-hidden="true" />
+            <TrainFront size={15} className="tt-accent-text" aria-hidden="true" />
             <span className="tt-minimized-number">{activeLabel}</span>
-            <ChevronLeft size={14} className="tt-minimized-chevron" />
+            <span className="tt-minimized-dot" aria-hidden="true" />
           </button>
         )}
       </>
@@ -490,6 +528,21 @@ export default function TrainDetailsPanel({
     "--tt-selected-cat-glow": catColor.glow,
   };
 
+  const isRefreshing =
+    refreshState?.status === "REFRESHING" || ntesActualStatus === "LOADING";
+  const refreshTone =
+    refreshState?.status === "UPDATED"
+      ? "is-updated"
+      : refreshState?.status === "UNCHANGED"
+      ? "is-unchanged"
+      : refreshState?.status === "TIMEOUT" || refreshState?.status === "ERROR"
+      ? "is-error"
+      : "";
+  const refreshFeedbackText =
+    refreshState?.status && refreshState.status !== "IDLE"
+      ? refreshState.message
+      : "";
+
   return (
     <>
       <aside
@@ -501,6 +554,7 @@ export default function TrainDetailsPanel({
             : "is-open"
         }`}
         style={catStyle}
+        data-panel-mode={isPhoneViewport ? "mobile-overlay" : "desktop-drawer"}
         aria-label="Train details"
         aria-hidden={isMinimized}
       >
@@ -522,6 +576,17 @@ export default function TrainDetailsPanel({
               <div className="tt-header-source-status" data-testid="ntes-header-status">
                 {sourceStatusLabel}
               </div>
+              {refreshFeedbackText ? (
+                <div
+                  className={`tt-refresh-feedback ${refreshTone}`}
+                  data-testid="refresh-status-feedback"
+                  data-refresh-status={refreshState?.status || "IDLE"}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {refreshFeedbackText}
+                </div>
+              ) : null}
             </div>
           </div>
 
@@ -529,39 +594,41 @@ export default function TrainDetailsPanel({
             {onMinimize && (
               <button
                 type="button"
-                className="tt-icon-btn"
+                className="tt-icon-btn tt-minimize-btn"
                 onClick={handleMinimizeClick}
-                title="Minimize panel"
-                aria-label="Minimize train details panel"
+                title="Minimize to map"
+                aria-label="Minimize train details panel to map"
               >
-                <PanelRightClose size={15} />
+                {isPhoneViewport ? (
+                  <Minimize2 size={16} aria-hidden="true" />
+                ) : (
+                  <PanelRightClose size={15} aria-hidden="true" />
+                )}
               </button>
             )}
             <button
               type="button"
-              className={`tt-icon-btn${
-                ntesActualStatus === "LOADING" ? " is-syncing" : ""
-              }`}
+              className={`tt-icon-btn${isRefreshing ? " is-syncing" : ""}`}
               onClick={onRefreshPosition}
-              disabled={ntesActualStatus === "LOADING" || positionLoading}
+              disabled={isRefreshing || positionLoading}
               title={
-                ntesActualStatus === "LOADING"
-                  ? "Synchronising actual train timings"
+                isRefreshing
+                  ? "Checking latest train timings"
                   : "Refresh actual train timings"
               }
               aria-label={
-                ntesActualStatus === "LOADING"
-                  ? "Synchronising actual train timings"
+                isRefreshing
+                  ? "Checking latest train timings"
                   : "Refresh actual train timings"
               }
-              aria-busy={ntesActualStatus === "LOADING"}
+              aria-busy={isRefreshing}
             >
-              {ntesActualStatus === "LOADING" ? (
+              {isRefreshing ? (
                 <CircularTrainLoader
                   size={20}
                   iconSize={10}
                   className="tt-ntes-railway-loader"
-                  ariaLabel="Synchronising actual train timings"
+                  ariaLabel="Checking latest train timings"
                 />
               ) : (
                 <RefreshCw size={15} className={positionLoading ? "spin" : ""} />
@@ -1333,11 +1400,22 @@ export default function TrainDetailsPanel({
                               )}
                               {!isOrigin && arrActual && (
                                 <div
-                                  className="tt-timing-row is-actual"
+                                  className={`tt-timing-row is-actual${
+                                    st.arrival?.actual?.retained_unconfirmed
+                                      ? " is-retained-unconfirmed"
+                                      : ""
+                                  }`}
                                   data-testid="station-actual-arr"
-                                  title="Recorded actual arrival"
+                                  title={
+                                    st.arrival?.actual?.retained_unconfirmed
+                                      ? "Last recorded actual arrival (not confirmed in latest refresh)"
+                                      : "Recorded actual arrival"
+                                  }
                                 >
-                                  <span>Act Arr</span>
+                                  <span>
+                                    Act Arr
+                                    {st.arrival?.actual?.retained_unconfirmed ? "*" : ""}
+                                  </span>
                                   <strong>{arrActual}</strong>
                                 </div>
                               )}
@@ -1394,11 +1472,22 @@ export default function TrainDetailsPanel({
                               )}
                               {!isDestination && depActual && (
                                 <div
-                                  className="tt-timing-row is-actual"
+                                  className={`tt-timing-row is-actual${
+                                    st.departure?.actual?.retained_unconfirmed
+                                      ? " is-retained-unconfirmed"
+                                      : ""
+                                  }`}
                                   data-testid="station-actual-dep"
-                                  title="Recorded actual departure"
+                                  title={
+                                    st.departure?.actual?.retained_unconfirmed
+                                      ? "Last recorded actual departure (not confirmed in latest refresh)"
+                                      : "Recorded actual departure"
+                                  }
                                 >
-                                  <span>Act Dep</span>
+                                  <span>
+                                    Act Dep
+                                    {st.departure?.actual?.retained_unconfirmed ? "*" : ""}
+                                  </span>
                                   <strong>{depActual}</strong>
                                 </div>
                               )}
@@ -1545,14 +1634,15 @@ export default function TrainDetailsPanel({
           }`}
           style={catStyle}
           onClick={onRestore}
+          title={`Restore train ${train.train_number} details`}
           aria-label={`Restore train ${train.train_number} details panel`}
           aria-hidden={!isMinimized}
           tabIndex={isMinimized ? 0 : -1}
         >
-          <span className="tt-minimized-dot" />
-          <TrainFront size={15} className="tt-accent-text" />
+          <ChevronLeft size={14} className="tt-minimized-chevron" aria-hidden="true" />
+          <TrainFront size={15} className="tt-accent-text" aria-hidden="true" />
           <span className="tt-minimized-number">{train.train_number}</span>
-          <ChevronLeft size={14} className="tt-minimized-chevron" />
+          <span className="tt-minimized-dot" aria-hidden="true" />
         </button>
       )}
     </>

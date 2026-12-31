@@ -4,7 +4,7 @@ import logging
 import re
 import time
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.core.database import SessionLocal, get_db
+from app.core.http_cache import json_response_with_cache
 from app.core.security import acquire_scrape_slot, make_rate_limit_dependency
 from app.models.journey import Journey
 from app.models.train import Train
@@ -50,31 +51,48 @@ class TrainSearchRequest(BaseModel):
 
 
 @router.get("/categories/map")
-def get_catalogue_categories_map(db: Session = Depends(get_db)):
-    data = get_verified_category_map(db)
-    return {
-        "success": True,
-        "count": len(data),
-        "data": data,
-    }
+def get_catalogue_categories_map(
+    request: Request,
+    compact: bool = Query(False),
+    db: Session = Depends(get_db),
+):
+    data = get_verified_category_map(db, compact=compact)
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": len(data),
+            "data": data,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/catalogue/search")
 def search_train_catalogue(
+    request: Request,
     q: str = Query(..., min_length=1, max_length=60),
     limit: int = Query(200, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     results = search_catalogue_trains(db, query=q, limit=limit)
-    return {
-        "success": True,
-        "count": len(results),
-        "data": results,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": len(results),
+            "data": results,
+        },
+        request=request,
+        max_age=120,
+        s_maxage=300,
+    )
 
 
 @router.get("/catalogue/{train_number}/route")
 def get_catalogue_train_route(
+    request: Request,
     train_number: str,
     db: Session = Depends(get_db),
 ):
@@ -96,14 +114,21 @@ def get_catalogue_train_route(
             detail=f"No catalogue route found for train {cleaned}.",
         )
 
-    return {
-        "success": True,
-        "data": data,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": data,
+        },
+        request=request,
+        max_age=1800,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/autocomplete")
 def autocomplete_trains(
+    request: Request,
     q: str = Query(..., min_length=1, max_length=60),
     limit: int = Query(200, ge=1, le=200),
     db: Session = Depends(get_db),
@@ -111,11 +136,16 @@ def autocomplete_trains(
     results = search_catalogue_trains(db, query=q, limit=limit)
     if not results:
         results = search_trains_autocomplete(db, query=q, limit=limit)
-    return {
-        "success": True,
-        "count": len(results),
-        "data": results,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": len(results),
+            "data": results,
+        },
+        request=request,
+        max_age=120,
+        s_maxage=300,
+    )
 
 
 @router.post(
@@ -375,6 +405,7 @@ def get_train_position(
 
 @router.get("/{train_number}/route-geometry")
 def get_train_route_geometry(
+    request: Request,
     train_number: str,
     journey_date: date | None = Query(None),
     db: Session = Depends(get_db),
@@ -391,7 +422,13 @@ def get_train_route_geometry(
         train_number=cleaned,
         journey_date=journey_date.isoformat() if journey_date else None,
     )
-    return {
-        "success": True,
-        "data": data,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": data,
+        },
+        request=request,
+        max_age=1800,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )

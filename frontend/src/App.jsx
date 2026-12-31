@@ -42,6 +42,7 @@ import { buildJourneyProgress } from "./utils/journeyProgress";
 import {
   APPROVED_TRAIN_CATEGORIES,
   resolveTrainCategory,
+  resolveTrainClassification,
 } from "./utils/trainColors";
 import { buildPageUrl, parseLocation, pushAppUrl } from "./utils/appRouter";
 import { applyRouteSeo } from "./utils/seoManager";
@@ -111,6 +112,7 @@ export default function App() {
   const liveTrainsAbortRef = useRef(null);
   const liveTrainsInFlightRef = useRef(false);
   const hasLiveDataRef = useRef(false);
+  const selectedTrainNumberRef = useRef("");
   const initialCatMap = getCachedVerifiedCategoryMapSync();
   const verifiedCategoryMapRef = useRef(initialCatMap || {});
   const verifiedCategoryStatusRef = useRef(
@@ -155,8 +157,7 @@ export default function App() {
               stableCached?.destination_station_name ||
               item.destination_station_name ||
               "";
-            const hasEvidence = Boolean(verified || hoverCached || stableCached);
-            const nextCat = resolveTrainCategory({
+            const cls = resolveTrainClassification({
               verifiedEntry: verified,
               trainName: nextName,
               explicitCategory:
@@ -164,8 +165,9 @@ export default function App() {
                 stableCached?.train_category ||
                 item.train_category,
             });
-            const nextStatus = hasEvidence ? "RESOLVED" : "UNKNOWN";
-            if (hasEvidence && tn) {
+            const nextCat = cls.isResolved ? cls.category : null;
+            const nextStatus = cls.isResolved ? "RESOLVED" : "UNKNOWN";
+            if (cls.isResolved && tn) {
               stableTrainCacheRef.current.set(tn, {
                 train_name: nextName,
                 source_station_name: nextSrc,
@@ -273,16 +275,16 @@ export default function App() {
           stable?.destination_station_name ||
           "";
 
-        const hasResolvedSource = Boolean(verified || enriched || stable);
+        const cls = resolveTrainClassification({
+          verifiedEntry: verified,
+          trainName,
+          explicitCategory: enriched?.train_category || stable?.train_category,
+        });
         let enrichmentStatus = "PENDING";
         let resolvedCategory = null;
-        if (hasResolvedSource) {
+        if (cls.isResolved) {
           enrichmentStatus = "RESOLVED";
-          resolvedCategory = resolveTrainCategory({
-            verifiedEntry: verified,
-            trainName,
-            explicitCategory: enriched?.train_category || stable?.train_category,
-          });
+          resolvedCategory = cls.category;
           if (tn) {
             stableCache.set(tn, {
               train_name: trainName,
@@ -293,7 +295,7 @@ export default function App() {
           }
         } else if (catStatus === "READY") {
           enrichmentStatus = "UNKNOWN";
-          resolvedCategory = "Others";
+          resolvedCategory = null;
         } else if (catStatus === "ERROR") {
           enrichmentStatus = "FAILED";
           resolvedCategory = null;
@@ -328,14 +330,14 @@ export default function App() {
 
       hasLiveDataRef.current = mapped.length > 0;
       setLiveTrains((prev) => {
-        if (!selectedTrain?.train_number) return mapped;
-        const tn = String(selectedTrain.train_number).trim();
+        const activeTn = selectedTrainNumberRef.current;
+        if (!activeTn) return mapped;
         const stillPresent = mapped.some(
-          (item) => String(item.train_number || "").trim() === tn
+          (item) => String(item.train_number || "").trim() === activeTn
         );
         if (stillPresent) return mapped;
         const prevMatch = prev.find(
-          (item) => String(item.train_number || "").trim() === tn
+          (item) => String(item.train_number || "").trim() === activeTn
         );
         return prevMatch ? [...mapped, { ...prevMatch, is_stale: true }] : mapped;
       });
@@ -470,6 +472,7 @@ export default function App() {
     positionLoading,
     lifecycleLoading,
     ntesActualStatus,
+    refreshState,
     segmentStates,
     visibleStations,
     visibleRoutes,
@@ -482,6 +485,10 @@ export default function App() {
     loadBoundsData,
     clearSelectedTrain,
   } = useTrainTracking();
+
+  useEffect(() => {
+    selectedTrainNumberRef.current = String(selectedTrain?.train_number || "").trim();
+  }, [selectedTrain?.train_number]);
 
   const clearSelectedStation = useCallback(() => {
     if (stationAbortRef.current) {
@@ -674,30 +681,41 @@ export default function App() {
           sched.destination?.station_name ||
           verified?.destination_station_name ||
           "";
-        const resolvedCat = resolveTrainCategory({
+        const cls = resolveTrainClassification({
           verifiedEntry: verified,
           trainName: resolvedName,
           explicitCategory: sched.train_category,
         });
+        const resolvedCat = cls.isResolved ? cls.category : null;
         const entry = {
           train_name: resolvedName,
           source_station_name: resolvedSrc,
           destination_station_name: resolvedDst,
           train_category: resolvedCat,
         };
-        hoverEnrichmentCacheRef.current.set(tn, entry);
-        stableTrainCacheRef.current.set(tn, entry);
+        if (cls.isResolved) {
+          hoverEnrichmentCacheRef.current.set(tn, entry);
+          stableTrainCacheRef.current.set(tn, entry);
+        } else {
+          hoverEnrichmentCacheRef.current.set(tn, null);
+        }
         setLiveTrains((prev) =>
           prev.map((item) => {
             if (String(item?.train_number || "").trim() !== tn) return item;
+            const mergedName = resolvedName || item.train_name;
+            const mergedCls = resolveTrainClassification({
+              verifiedEntry: verified,
+              trainName: mergedName,
+              explicitCategory: resolvedCat || item.train_category,
+            });
             return {
               ...item,
-              train_name: resolvedName || item.train_name,
+              train_name: mergedName,
               source_station_name: resolvedSrc || item.source_station_name,
               destination_station_name:
                 resolvedDst || item.destination_station_name,
-              train_category: resolvedCat || item.train_category,
-              enrichment_status: "RESOLVED",
+              train_category: mergedCls.isResolved ? mergedCls.category : null,
+              enrichment_status: mergedCls.isResolved ? "RESOLVED" : "UNKNOWN",
             };
           })
         );
@@ -710,7 +728,7 @@ export default function App() {
               ? {
                   ...item,
                   enrichment_status: "UNKNOWN",
-                  train_category: item.train_category || "Others",
+                  train_category: item.train_category || null,
                 }
               : item
           )
@@ -1167,7 +1185,17 @@ export default function App() {
     >
       {((activePage === "Live Map" && FEATURE_FLAGS.LIVE_MAP_ENABLED) ||
         activePage === "Station Explorer") && (
-        <div className="tt-map-workspace">
+        <div
+          className={`tt-map-workspace${
+            selectedStation ||
+            routeIntelligence ||
+            routeLoading ||
+            routeError ||
+            ((selectedTrain || liveSelectionTarget) && !isTrainPanelMinimized)
+              ? " has-side-drawer-open"
+              : ""
+          }`}
+        >
           <div className="tt-map-stage">
             <SpotlightSearchIsland
               mode={activePage === "Station Explorer" ? "station" : "train"}
@@ -1281,6 +1309,7 @@ export default function App() {
                 positionLoading={positionLoading}
                 lifecycleLoading={lifecycleLoading}
                 ntesActualStatus={ntesActualStatus}
+                refreshState={refreshState}
                 segmentStates={segmentStates}
                 onLoadSegmentPassThroughs={loadSegmentPassThroughs}
                 loadingTarget={liveSelectionTarget}

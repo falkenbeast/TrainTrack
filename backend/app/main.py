@@ -4,6 +4,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes import analytics, infrastructure, monitoring, routes, stations, system, topology, trains, travel_tools
@@ -109,6 +110,10 @@ async def safe_unhandled_exception_handler(request: Request, exc: Exception):
         },
     )
 
+
+# Compress responses >= 1 KiB (drastically reduces Cloud Run -> Cloudflare origin egress).
+# Registered before CORSMiddleware so CORS runs outermost on both preflight and compressed responses.
+app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
 
 # Frontend connection (explicit origins only, credentials disabled)
 app.add_middleware(

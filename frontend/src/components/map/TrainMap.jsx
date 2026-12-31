@@ -12,6 +12,10 @@ import {
   EMPTY_FEATURE_COLLECTION,
   RAIL_VISUAL_STYLES,
 } from "../../utils/atlasStyle";
+import {
+  computeScaleKmPer100Px,
+  resolveZoneOverviewMode,
+} from "../../utils/railwayZones";
 import { registerStationExplorerIcons } from "../../utils/stationIcons";
 import {
   formatTimestampIST,
@@ -22,7 +26,9 @@ import {
   APPROVED_TRAIN_CATEGORIES,
   getTrainCategoryColor,
   resolveTrainCategory,
+  resolveTrainClassification,
   SELECTED_ROUTE_COLOR,
+  UNRESOLVED_TRAIN_COLOR,
 } from "../../utils/trainColors";
 import MapLegend from "./MapLegend";
 
@@ -57,7 +63,6 @@ function resetCameraToIndia(map, { animate = true } = {}) {
   }
 }
 const LIVE_MAP_STATION_MIN_CLICK_ZOOM = 9.0;
-const UNRESOLVED_MARKER_COLOR = "#64748B";
 
 const STATION_CATEGORY_META = {
   capital_hub: { label: "Capital Hub", color: "#B58CFF" },
@@ -155,7 +160,10 @@ function buildHoverCardHtml(p) {
     ? `<span class="tt-circular-train-loader" style="width:14px;height:14px;margin-right:6px;vertical-align:middle" aria-hidden="true"><span class="tt-circular-train-ring" style="border-width:1.5px"></span></span>`
     : escapeHtml(`Train ${trainNumber}`);
   const catColor = escapeHtml(
-    p.train_color || getTrainCategoryColor(p.train_category).color
+    p.train_color ||
+      (p.train_category
+        ? getTrainCategoryColor(p.train_category).color
+        : UNRESOLVED_TRAIN_COLOR)
   );
 
   const rawSpeed = p.speed !== "" && p.speed != null ? Number(p.speed) : NaN;
@@ -279,6 +287,7 @@ export const DEFAULT_LAYERS = {
   railwayDepots: true,
   platformInfrastructure: true,
   citiesSettlements: true,
+  railwayZones: true,
   trainMarkers: true,
 };
 
@@ -321,6 +330,11 @@ const LAYER_ID_MAP = {
   railwayDepots: ["infra-depots-circle"],
   platformInfrastructure: ["infra-platforms-fill", "infra-platforms-line"],
   citiesSettlements: ["place-city", "place-town", "place-village"],
+  railwayZones: [
+    "railway-zone-boundaries-line",
+    "railway-zone-centroids",
+    "railway-zone-labels",
+  ],
 };
 
 export default function TrainMap({
@@ -399,6 +413,9 @@ export default function TrainMap({
 
   const [attributionOpen, setAttributionOpen] = useState(false);
   const attributionControlRef = useRef(null);
+  const [isZoneOverview, setIsZoneOverview] = useState(true);
+  const isZoneOverviewRef = useRef(true);
+  const [currentScaleKm, setCurrentScaleKm] = useState(null);
 
   useEffect(() => {
     if (!attributionOpen) return undefined;
@@ -682,12 +699,35 @@ export default function TrainMap({
     });
     map.on("styledata", ensureStationIcons);
 
+    let initialBoundsEmitted = false;
+    const updateZoneOverviewState = () => {
+      const km = computeScaleKmPer100Px(map);
+      if (Number.isFinite(km)) {
+        setCurrentScaleKm((prev) =>
+          prev === null || Math.abs(prev - km) >= 1 ? Math.round(km) : prev
+        );
+      }
+      const next = resolveZoneOverviewMode(km, isZoneOverviewRef.current);
+      if (next !== isZoneOverviewRef.current) {
+        isZoneOverviewRef.current = next;
+        setIsZoneOverview(next);
+      }
+    };
+
+    const emitBoundsOnceOnLoad = () => {
+      if (initialBoundsEmitted) return;
+      initialBoundsEmitted = true;
+      updateZoneOverviewState();
+      emitBounds();
+    };
     map.on("load", () => {
       ensureStationIcons();
-      emitBounds();
+      emitBoundsOnceOnLoad();
     });
+    map.on("zoom", updateZoneOverviewState);
+    map.on("moveend", updateZoneOverviewState);
     if (map.loaded() || map.isStyleLoaded()) {
-      emitBounds();
+      emitBoundsOnceOnLoad();
     }
     map.on("error", (e) => {
       console.warn("MapLibre:", e?.error?.message || e?.message || "map error");
@@ -1327,18 +1367,14 @@ export default function TrainMap({
       const visibleRows = validRows.filter((t) => {
         const tn = String(t.train_number || "").trim();
         const isSel = selectedNumber && tn === selectedNumber;
-        const isUnresolved =
-          (t.enrichment_status === "PENDING" || t.enrichment_status === "FAILED") &&
-          !t.train_category &&
-          !isSel;
-        if (isUnresolved) {
-          return activeCategorySet.size > 0;
-        }
-        const resolvedCat = resolveTrainCategory({
+        const cls = resolveTrainClassification({
           trainName: t.train_name || (isSel ? selectedTrain?.train_name : ""),
           explicitCategory: t.train_category || (isSel ? selectedTrain?.category : null),
         });
-        return activeCategorySet.has(resolvedCat);
+        if (!cls.isResolved) {
+          return activeCategorySet.size > 0;
+        }
+        return activeCategorySet.has(cls.category);
       });
 
       const features = visibleRows.map((t) => {
@@ -1366,19 +1402,13 @@ export default function TrainMap({
         }
         if (isSelected) matchedSelectedInFeed = true;
 
-        const isUnresolved =
-          (t.enrichment_status === "PENDING" || t.enrichment_status === "FAILED") &&
-          !t.train_category &&
-          !isSelected;
-        const resolvedCat = isUnresolved
-          ? ""
-          : resolveTrainCategory({
-              trainName: t.train_name || (isSelected ? selectedTrain?.train_name : ""),
-              explicitCategory: t.train_category || (isSelected ? selectedTrain?.category : null),
-            });
-        const catColor = isUnresolved
-          ? UNRESOLVED_MARKER_COLOR
-          : getTrainCategoryColor(resolvedCat).color;
+        const cls = resolveTrainClassification({
+          trainName: t.train_name || (isSelected ? selectedTrain?.train_name : ""),
+          explicitCategory: t.train_category || (isSelected ? selectedTrain?.category : null),
+        });
+        const isUnresolved = !cls.isResolved;
+        const resolvedCat = cls.isResolved ? cls.category : "";
+        const catColor = cls.color;
 
         return {
           type: "Feature",
@@ -1493,6 +1523,10 @@ export default function TrainMap({
             ? 3
             : 4;
         hash = Math.imul(hash ^ statusCode, 16777619);
+        const catStr = `${p.train_category || ""}:${p.train_color || ""}`;
+        for (let ci = 0; ci < catStr.length; ci += 1) {
+          hash = Math.imul(hash ^ catStr.charCodeAt(ci), 16777619);
+        }
       }
       const nextSig = `${features.length}:${selectedNumber}:${selectedDate}:${activeCategoryList.join(",")}:${hash >>> 0}`;
       if (lastLiveTrainsSigRef.current !== nextSig) {
@@ -1909,6 +1943,8 @@ export default function TrainMap({
 
     const applyVisibility = () => {
       const isStationMode = mode === "station";
+      const zoneOverviewActive =
+        isZoneOverview && layers.railwayZones !== false;
       for (const [key, layerIds] of Object.entries(LAYER_ID_MAP)) {
         let visible =
           key === "railwayStations"
@@ -1917,10 +1953,34 @@ export default function TrainMap({
         if (key === "trainMarkers" && (isStationMode || !infraNetworkReady)) {
           visible = false;
         }
+        if (key === "railwayZones") {
+          visible = Boolean(layers.railwayZones !== false) && isZoneOverview;
+        }
+        // In national railway-zone overview mode, suppress city/town/village labels,
+        // state name labels, and individual station/junction markers & labels.
+        if (zoneOverviewActive && key === "citiesSettlements") {
+          visible = false;
+        }
         for (const lid of layerIds) {
           if (map.getLayer(lid)) {
             let layerVisible = visible;
-            if (key === "railwayStations") {
+            if (zoneOverviewActive) {
+              if (lid === "place-state") {
+                layerVisible = false;
+              } else if (
+                lid === "infra-junctions-circle" ||
+                lid === "infra-junctions-label" ||
+                lid === "traintrack-stations-circle" ||
+                lid === "traintrack-stations-label" ||
+                lid === "traintrack-junctions-circle" ||
+                lid === "station-explorer-hubs-label" ||
+                lid === "station-explorer-tier2-label" ||
+                lid === "station-explorer-regional-pin"
+              ) {
+                layerVisible = false;
+              }
+            }
+            if (key === "railwayStations" && layerVisible) {
               if (lid === "traintrack-stations-circle") {
                 layerVisible = visible && !isStationMode;
               } else if (lid === "station-explorer-hubs-pin" || lid === "station-explorer-hubs-label") {
@@ -1970,6 +2030,7 @@ export default function TrainMap({
       }
       if (map.getLayer("traintrack-junctions-circle")) {
         const juncVisible =
+          !zoneOverviewActive &&
           !isStationMode &&
           layers.majorJunctions !== false &&
           Boolean(filters.showStations);
@@ -1987,7 +2048,7 @@ export default function TrainMap({
     }
     map.once("load", applyVisibility);
       return () => map.off("load", applyVisibility);
-  }, [mode, layers, filters.showStations, infraNetworkReady, selectedStationCategories]);
+  }, [mode, layers, filters.showStations, infraNetworkReady, selectedStationCategories, isZoneOverview]);
 
   // Lightweight shared WebGL floating animation for HoloStation markers (Station Explorer only)
   useEffect(() => {
@@ -2074,7 +2135,15 @@ export default function TrainMap({
   }, [mode, layers.railwayStations, filters.showStations]);
 
   return (
-    <div className="tt-map-container">
+    <div
+      className="tt-map-container"
+      data-map-view-mode={
+        isZoneOverview && layers.railwayZones !== false
+          ? "zone-overview"
+          : "detailed"
+      }
+      data-scale-km={currentScaleKm ?? ""}
+    >
       <div ref={containerRef} className="tt-leaflet-map" />
 
       {selectedTrain &&

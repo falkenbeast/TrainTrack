@@ -32,18 +32,27 @@ def get_current_position_id(journey_date):
 
 
 def parse_time_value(value):
-    """Parse NTES time values such as '13:35 23-Dec*'."""
+    """Parse NTES time values such as '13:35 23-Dec*' or '13:35*'."""
     value = clean_text(value)
     match = re.search(r"(\d{1,2}:\d{2})\s+(\d{1,2}-[A-Za-z]{3})(\*)?", value)
 
-    if not match:
-        return {"time": None, "date": None, "is_dynamic": False}
+    if match:
+        return {
+            "time": match.group(1),
+            "date": match.group(2),
+            "is_dynamic": bool(match.group(3)),
+        }
 
-    return {
-        "time": match.group(1),
-        "date": match.group(2),
-        "is_dynamic": bool(match.group(3)),
-    }
+    # Handle time-only cells (e.g. '13:35' or '13:35*') without dropping valid actuals
+    time_only = re.search(r"\b(\d{1,2}:\d{2})(\*)?(?=\s|$|[^\w])", value)
+    if time_only:
+        return {
+            "time": time_only.group(1),
+            "date": None,
+            "is_dynamic": bool(time_only.group(2)),
+        }
+
+    return {"time": None, "date": None, "is_dynamic": False}
 
 
 def parse_delay(value):
@@ -591,7 +600,10 @@ async def scrape_train_async(train_number, journey_date):
     train_number = str(train_number).strip()
 
     async with async_playwright() as playwright:
-        browser = await playwright.chromium.launch(headless=True)
+        browser = await playwright.chromium.launch(
+            headless=True,
+            args=["--disable-dev-shm-usage"],
+        )
         page = await browser.new_page()
 
         try:
@@ -635,7 +647,15 @@ async def scrape_train_async(train_number, journey_date):
             )
 
             await page.evaluate("() => window.onTrainInputFind('S')")
-            await page.wait_for_timeout(8000)
+            panel_selector = f"#{get_date_panel_id(journey_date)}"
+            try:
+                await page.wait_for_selector(
+                    f"{panel_selector} .stopRow, {panel_selector} .nonStopRow",
+                    state="attached",
+                    timeout=8000,
+                )
+            except PlaywrightTimeoutError:
+                pass
 
             html = await page.content()
             raw_text = await page.locator("body").inner_text()

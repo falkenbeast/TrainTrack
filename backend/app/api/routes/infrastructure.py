@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.http_cache import json_response_with_cache
 from app.services.infrastructure_service import (
     find_infrastructure_in_bounds,
     find_tracks_in_bounds,
@@ -25,7 +26,7 @@ def _parse_csv_filter(value: str | None) -> list[str] | None:
 
 @router.get("/railway-tracks/bounds")
 def get_railway_tracks_in_bounds(
-    response: Response,
+    request: Request,
     min_lon: float = Query(..., ge=-180.0, le=180.0),
     min_lat: float = Query(..., ge=-90.0, le=90.0),
     max_lon: float = Query(..., ge=-180.0, le=180.0),
@@ -36,6 +37,7 @@ def get_railway_tracks_in_bounds(
     ),
     zoom: float | None = Query(None, ge=0.0, le=22.0),
     limit: int = Query(15000, ge=1, le=65000),
+    compact: bool = Query(False),
     db: Session = Depends(get_db),
 ):
     try:
@@ -48,25 +50,33 @@ def get_railway_tracks_in_bounds(
             track_types=_parse_csv_filter(track_type),
             zoom=zoom,
             limit=limit,
+            compact=compact,
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
 
-    response.headers["Cache-Control"] = "public, max-age=3600"
-    return {
-        "success": True,
-        "count": geojson["count"],
-        "data": geojson,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": geojson["count"],
+            "data": geojson,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/stations/bounds")
 def get_infrastructure_stations_in_bounds(
+    request: Request,
     min_lon: float = Query(..., ge=-180.0, le=180.0),
     min_lat: float = Query(..., ge=-90.0, le=90.0),
     max_lon: float = Query(..., ge=-180.0, le=180.0),
     max_lat: float = Query(..., ge=-90.0, le=90.0),
     limit: int = Query(1000, ge=1, le=3000),
+    compact: bool = Query(False),
     db: Session = Depends(get_db),
 ):
     try:
@@ -78,24 +88,33 @@ def get_infrastructure_stations_in_bounds(
             max_lat=max_lat,
             feature_types=["station", "halt"],
             limit=limit,
+            compact=compact,
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
 
-    return {
-        "success": True,
-        "count": geojson["count"],
-        "data": geojson,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": geojson["count"],
+            "data": geojson,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/junctions/bounds")
 def get_infrastructure_junctions_in_bounds(
+    request: Request,
     min_lon: float = Query(..., ge=-180.0, le=180.0),
     min_lat: float = Query(..., ge=-90.0, le=90.0),
     max_lon: float = Query(..., ge=-180.0, le=180.0),
     max_lat: float = Query(..., ge=-90.0, le=90.0),
     limit: int = Query(500, ge=1, le=2000),
+    compact: bool = Query(False),
     db: Session = Depends(get_db),
 ):
     try:
@@ -107,19 +126,27 @@ def get_infrastructure_junctions_in_bounds(
             max_lat=max_lat,
             feature_types=["junction"],
             limit=limit,
+            compact=compact,
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
 
-    return {
-        "success": True,
-        "count": geojson["count"],
-        "data": geojson,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": geojson["count"],
+            "data": geojson,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/yards/bounds")
 def get_infrastructure_yards_in_bounds(
+    request: Request,
     min_lon: float = Query(..., ge=-180.0, le=180.0),
     min_lat: float = Query(..., ge=-90.0, le=90.0),
     max_lon: float = Query(..., ge=-180.0, le=180.0),
@@ -129,6 +156,7 @@ def get_infrastructure_yards_in_bounds(
         description="Optional comma-separated filter among yard,depot,platform.",
     ),
     limit: int = Query(1000, ge=1, le=3000),
+    compact: bool = Query(False),
     db: Session = Depends(get_db),
 ):
     allowed = {"yard", "depot", "platform"}
@@ -153,15 +181,22 @@ def get_infrastructure_yards_in_bounds(
             max_lat=max_lat,
             feature_types=types,
             limit=limit,
+            compact=compact,
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
 
-    return {
-        "success": True,
-        "count": geojson["count"],
-        "data": geojson,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": geojson["count"],
+            "data": geojson,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/features/{feature_id}")
@@ -183,8 +218,17 @@ def get_infrastructure_feature(
 
 
 @router.get("/coverage")
-def read_infrastructure_coverage(db: Session = Depends(get_db)):
-    return {
-        "success": True,
-        "data": get_infrastructure_coverage(db),
-    }
+def read_infrastructure_coverage(
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": get_infrastructure_coverage(db),
+        },
+        request=request,
+        max_age=300,
+        s_maxage=3600,
+        stale_while_revalidate=3600,
+    )

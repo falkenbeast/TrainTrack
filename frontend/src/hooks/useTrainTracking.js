@@ -21,6 +21,9 @@ import {
 } from "../services/trainApi";
 import {
   buildUnifiedTrainIntelligence,
+  computeTrainTimingsFingerprint,
+  finalizeUnresolvedStations,
+  mergeLiveStatusActuals,
   mergeNtesActualTimes,
   mergeNoStopSegment,
   needsNtesActualFallback,
@@ -63,7 +66,16 @@ function evaluateNtesActualStatus(ntesStations) {
   return recordedCount >= target.length ? "SUCCESS" : "PARTIAL";
 }
 
-const NTES_TIMEOUT_MS = 22000;
+const NTES_TIMEOUT_MS = 20000;
+const LOKO_REFRESH_TIMEOUT_MS = 10000;
+const LIVE_STATUS_POLL_INTERVAL_MS = 60000;
+
+const INITIAL_REFRESH_STATE = {
+  status: "IDLE", // IDLE | REFRESHING | UPDATED | UNCHANGED | TIMEOUT | ERROR
+  message: "",
+  lastCheckedAt: null,
+  lastUpdatedAt: null,
+};
 
 export function useTrainTracking() {
   const [backendStatus, setBackendStatus] = useState("Checking");
@@ -78,6 +90,7 @@ export function useTrainTracking() {
   const [positionLoading, setPositionLoading] = useState(false);
   const [lifecycleLoading, setLifecycleLoading] = useState(false);
   const [ntesActualStatus, setNtesActualStatus] = useState("IDLE");
+  const [refreshState, setRefreshState] = useState(INITIAL_REFRESH_STATE);
   const [segmentStates, setSegmentStates] = useState({});
   const [appMode, setAppMode] = useState(TRACKING_MODES.LIVE);
   const [selectionContext, setSelectionContext] = useState(null);
@@ -90,18 +103,36 @@ export function useTrainTracking() {
   const searchAbortRef = useRef(null);
   const posAbortRef = useRef(null);
   const ntesAbortRef = useRef(null);
+  const refreshAbortRef = useRef(null);
   const mapAbortRef = useRef(null);
   const activeSearchSeqRef = useRef(0);
   const selectionContextRef = useRef(null);
+  const selectedTrainRef = useRef(null);
   const routeGeometriesRef = useRef({});
   const visibleRoutesRef = useRef([]);
+  const selectedPositionSourceRef = useRef(null);
   const segmentCacheRef = useRef(new Map());
   const segmentInFlightRef = useRef(new Set());
   const ntesCacheRef = useRef(new Map());
   const ntesInFlightMapRef = useRef(new Map());
   const ntesInFlightRef = useRef(null);
+  const refreshInFlightRef = useRef(null);
   const loadedStationRegionsRef = useRef([]);
   const stationsCacheRef = useRef(new Map());
+
+  useEffect(() => {
+    selectedTrainRef.current = selectedTrain;
+  }, [selectedTrain]);
+
+  useEffect(() => {
+    return () => {
+      searchAbortRef.current?.abort();
+      posAbortRef.current?.abort();
+      ntesAbortRef.current?.abort();
+      refreshAbortRef.current?.abort();
+      mapAbortRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     routeGeometriesRef.current = routeGeometries;
@@ -111,18 +142,22 @@ export function useTrainTracking() {
     visibleRoutesRef.current = visibleRoutes;
   }, [visibleRoutes]);
 
-  const refreshSystem = useCallback(async () => {
+  useEffect(() => {
+    selectedPositionSourceRef.current = selectedPosition?.source || null;
+  }, [selectedPosition]);
+
+  const refreshSystem = useCallback(async ({ includeScheduler = false } = {}) => {
     const controller = new AbortController();
     try {
-      const [healthRes, schedRes] = await Promise.all([
-        getSystemHealth(controller.signal),
-        getSchedulerStatus(controller.signal).catch(() => null),
-      ]);
+      const healthRes = await getSystemHealth(controller.signal);
       setBackendStatus(
         healthRes?.status === "operational" ? "Connected" : "Unavailable"
       );
-      if (schedRes?.scheduler) {
-        setSchedulerStatus(schedRes.scheduler);
+      if (includeScheduler) {
+        const schedRes = await getSchedulerStatus(controller.signal).catch(() => null);
+        if (schedRes?.scheduler) {
+          setSchedulerStatus(schedRes.scheduler);
+        }
       }
       setLastSystemCheckAt(new Date().toISOString());
     } catch (err) {
@@ -133,12 +168,13 @@ export function useTrainTracking() {
   }, []);
 
   useEffect(() => {
-    refreshSystem();
+    refreshSystem({ includeScheduler: true });
+    // Poll lightweight health status every 2 min (instead of 30s) when tab is visible.
     const timer = setInterval(() => {
       if (document.visibilityState === "visible") {
-        refreshSystem();
+        refreshSystem({ includeScheduler: false });
       }
-    }, 30000);
+    }, 120000);
     return () => clearInterval(timer);
   }, [refreshSystem]);
 
@@ -185,14 +221,18 @@ export function useTrainTracking() {
     []
   );
 
-  // Periodic read-only polling of selected train position (LIVE mode only, never historical)
+  // Periodic read-only polling of selected train position (LIVE mode only, never historical or LOKO-owned)
   useEffect(() => {
     if (!selectedTrain?.train_number || selectedTrain?.data_mode === "HISTORICAL") {
       return undefined;
     }
     const seqAtMount = activeSearchSeqRef.current;
     const timer = setInterval(() => {
-      if (document.visibilityState === "visible") {
+      if (
+        document.visibilityState === "visible" &&
+        selectedPositionSourceRef.current !== "LOKO" &&
+        selectedPositionSourceRef.current !== "HISTORICAL"
+      ) {
         fetchPositionReadOnly(
           selectedTrain.train_number,
           selectedTrain.journey_date,
@@ -315,6 +355,8 @@ export function useTrainTracking() {
       if (searchAbortRef.current) searchAbortRef.current.abort();
       if (posAbortRef.current) posAbortRef.current.abort();
       if (ntesAbortRef.current) ntesAbortRef.current.abort();
+      if (refreshAbortRef.current) refreshAbortRef.current.abort();
+      refreshInFlightRef.current = null;
 
       const controller = new AbortController();
       searchAbortRef.current = controller;
@@ -324,6 +366,7 @@ export function useTrainTracking() {
       setSelectedPosition(null);
       setSelectedRouteGeometry(null);
       setNtesActualStatus("IDLE");
+      setRefreshState(INITIAL_REFRESH_STATE);
       setSegmentStates({});
       setSearchLoading(true);
       setLifecycleLoading(true);
@@ -484,16 +527,6 @@ export function useTrainTracking() {
         }
 
         // 2. Atomic Loko -> NTES fallback (ONLY when at least one stopping station lacks a complete actual pair)
-        const finalizeUnresolvedStations = (trainObj) => {
-          if (!trainObj || !Array.isArray(trainObj.stations)) return trainObj;
-          const updated = trainObj.stations.map((st) =>
-            st?.actual_timing_status === "PENDING"
-              ? { ...st, actual_timing_status: "UNRESOLVED" }
-              : st
-          );
-          return { ...trainObj, stations: updated };
-        };
-
         const applyNtesAndReconcileLifecycle = async (ntesData, signal) => {
           const mergedTrain = finalizeUnresolvedStations(
             mergeNtesActualTimes(hydratedTrain, ntesData)
@@ -936,80 +969,310 @@ export function useTrainTracking() {
   );
 
   const refreshNtesActuals = useCallback(
-    async (trainNumber, journeyDate) => {
+    async (trainNumber, journeyDate, { silent = false } = {}) => {
       const cleanedTrain = String(trainNumber || "").trim();
       const cleanedDate = String(journeyDate || "").trim() || getTodayISTDate();
       if (!cleanedTrain) return null;
 
       const reqKey = `${cleanedTrain}::${cleanedDate}`;
-      if (ntesInFlightRef.current === reqKey) {
+      // Deduplicate concurrent refreshes for the same active train/date
+      if (refreshInFlightRef.current === reqKey) {
         return null;
       }
 
-      if (ntesAbortRef.current) {
-        ntesAbortRef.current.abort();
+      if (refreshAbortRef.current) {
+        refreshAbortRef.current.abort();
       }
       const controller = new AbortController();
-      ntesAbortRef.current = controller;
-      ntesInFlightRef.current = reqKey;
+      refreshAbortRef.current = controller;
+      refreshInFlightRef.current = reqKey;
 
       const seq = activeSearchSeqRef.current;
       const mode = selectionContextRef.current?.mode || TRACKING_MODES.LIVE;
       const ntesKey = `${mode}::${cleanedTrain}::${cleanedDate}`;
       const cacheTtlMs = mode === TRACKING_MODES.HISTORICAL ? 10 * 60 * 1000 : 45 * 1000;
+      const beforeFingerprint = computeTrainTimingsFingerprint(selectedTrainRef.current);
+      const checkedAt = new Date().toISOString();
 
-      setNtesActualStatus("LOADING");
+      if (!silent) {
+        setRefreshState((prev) => ({
+          ...prev,
+          status: "REFRESHING",
+          message: "Checking latest timings…",
+          lastCheckedAt: checkedAt,
+        }));
+      }
+
+      let lokoSucceeded = false;
+      let lokoTimedOut = false;
+      let ntesSucceeded = false;
+      let ntesTimedOut = false;
+      let ntesErrored = false;
+      let workingTrain = selectedTrainRef.current;
+      let returnData = null;
 
       try {
-        let reqPromise = ntesInFlightMapRef.current.get(reqKey);
-        if (!reqPromise) {
-          const sharedController = new AbortController();
-          const sharedTimeoutId = setTimeout(() => {
-            sharedController.abort();
-          }, NTES_TIMEOUT_MS);
-          reqPromise = searchTrain(cleanedTrain, cleanedDate, sharedController.signal).finally(() => {
-            clearTimeout(sharedTimeoutId);
-            ntesInFlightMapRef.current.delete(reqKey);
+        // Step 1: Fast Loko live/status refresh (bypass cache on manual refresh)
+        if (mode === TRACKING_MODES.LIVE) {
+          const lokoTimer = setTimeout(() => {
+            if (!controller.signal.aborted) {
+              lokoTimedOut = true;
+              controller.abort();
+            }
+          }, LOKO_REFRESH_TIMEOUT_MS);
+          try {
+            const rawLoko = await getLokoTrainLiveStatus(cleanedTrain, cleanedDate, {
+              signal: controller.signal,
+              bypassCache: !silent,
+            });
+            clearTimeout(lokoTimer);
+            if (seq !== activeSearchSeqRef.current) return null;
+            const liveStatus = normalizeLokoLiveStatus(rawLoko, cleanedTrain, cleanedDate);
+            if (liveStatus) {
+              lokoSucceeded = true;
+              returnData = liveStatus;
+              if (workingTrain) {
+                workingTrain = mergeLiveStatusActuals(workingTrain, liveStatus);
+                setSelectedTrain((prev) =>
+                  prev && seq === activeSearchSeqRef.current
+                    ? mergeLiveStatusActuals(prev, liveStatus)
+                    : prev
+                );
+              } else {
+                setSelectedTrain((prev) => {
+                  if (!prev || seq !== activeSearchSeqRef.current) return prev;
+                  return mergeLiveStatusActuals(prev, liveStatus);
+                });
+              }
+              if (
+                typeof liveStatus.latitude === "number" &&
+                typeof liveStatus.longitude === "number" &&
+                isValidCoordinatePair(liveStatus.latitude, liveStatus.longitude)
+              ) {
+                setSelectedPosition((prev) => {
+                  if (!prev || prev.source === "HISTORICAL") return prev;
+                  return {
+                    ...prev,
+                    latitude: liveStatus.latitude,
+                    longitude: liveStatus.longitude,
+                    is_stale: false,
+                    source: "LOKO",
+                    position_status:
+                      liveStatus.departed_cur_stn === false
+                        ? "CONFIRMED_AT_STATION"
+                        : "ESTIMATED_IN_TRANSIT",
+                    source_updated_at:
+                      liveStatus.source_updated_at || prev.source_updated_at,
+                    calculated_at: new Date().toISOString(),
+                    last_departed_station: liveStatus.current_station_code
+                      ? {
+                          ...(prev.last_departed_station || {}),
+                          station_code: liveStatus.current_station_code,
+                          station_name:
+                            liveStatus.current_station_name ||
+                            prev.last_departed_station?.station_name ||
+                            liveStatus.current_station_code,
+                        }
+                      : prev.last_departed_station,
+                    upcoming_station: liveStatus.next_station_code
+                      ? {
+                          ...(prev.upcoming_station || {}),
+                          station_code: liveStatus.next_station_code,
+                          station_name:
+                            liveStatus.next_station_name ||
+                            prev.upcoming_station?.station_name ||
+                            liveStatus.next_station_code,
+                        }
+                      : prev.upcoming_station,
+                  };
+                });
+              }
+            }
+          } catch (lokoErr) {
+            clearTimeout(lokoTimer);
+            if (seq !== activeSearchSeqRef.current) return null;
+            if (lokoErr?.name === "AbortError" && !lokoTimedOut) {
+              return null;
+            }
+          }
+        }
+
+        // For silent background auto-updates, stop after Loko to avoid heavy NTES Playwright polling
+        if (silent) {
+          if (seq === activeSearchSeqRef.current && lokoSucceeded) {
+            const afterFp = computeTrainTimingsFingerprint(workingTrain);
+            if (afterFp && afterFp !== beforeFingerprint) {
+              setRefreshState((prev) =>
+                prev.status === "REFRESHING"
+                  ? prev
+                  : {
+                      ...prev,
+                      lastCheckedAt: checkedAt,
+                      lastUpdatedAt: new Date().toISOString(),
+                    }
+              );
+            }
+          }
+          return returnData;
+        }
+
+        // Step 2: Run NTES fallback ONLY if stopping stations still lack complete actual pairs
+        const stillNeedsNtes = !workingTrain || needsNtesActualFallback(workingTrain);
+        if (stillNeedsNtes && ntesInFlightRef.current !== reqKey) {
+          const ntesController = new AbortController();
+          const onOuterAbort = () => ntesController.abort();
+          // Only cascade manual cancellation if user switched/closed train (not Loko timeout)
+          if (controller.signal.aborted && lokoTimedOut) {
+            // Do not block NTES fallback just because Loko timed out
+          } else {
+            controller.signal.addEventListener("abort", onOuterAbort, { once: true });
+          }
+
+          ntesInFlightRef.current = reqKey;
+          setNtesActualStatus("LOADING");
+          let sharedTimeoutId = null;
+          try {
+            let reqPromise = ntesInFlightMapRef.current.get(reqKey);
+            if (!reqPromise) {
+              sharedTimeoutId = setTimeout(() => {
+                ntesTimedOut = true;
+                ntesController.abort();
+              }, NTES_TIMEOUT_MS);
+              reqPromise = searchTrain(cleanedTrain, cleanedDate, ntesController.signal).finally(() => {
+                if (sharedTimeoutId) clearTimeout(sharedTimeoutId);
+                ntesInFlightMapRef.current.delete(reqKey);
+              });
+              ntesInFlightMapRef.current.set(reqKey, reqPromise);
+            }
+            const ntesRes = await reqPromise;
+            if (seq !== activeSearchSeqRef.current) return null;
+            if (ntesRes?.success && Array.isArray(ntesRes?.data?.stations)) {
+              ntesSucceeded = true;
+              returnData = ntesRes.data;
+              ntesCacheRef.current.set(ntesKey, {
+                data: ntesRes.data,
+                expiresAt: Date.now() + cacheTtlMs,
+              });
+              if (workingTrain) {
+                workingTrain = finalizeUnresolvedStations(
+                  mergeNtesActualTimes(workingTrain, ntesRes.data)
+                );
+              }
+              setSelectedTrain((prev) =>
+                prev && seq === activeSearchSeqRef.current
+                  ? finalizeUnresolvedStations(mergeNtesActualTimes(prev, ntesRes.data))
+                  : prev
+              );
+              setNtesActualStatus(evaluateNtesActualStatus(ntesRes.data.stations));
+            } else {
+              setSelectedTrain((prev) =>
+                prev && seq === activeSearchSeqRef.current
+                  ? finalizeUnresolvedStations(prev)
+                  : prev
+              );
+              setNtesActualStatus("UNAVAILABLE");
+            }
+          } catch (ntesErr) {
+            if (seq !== activeSearchSeqRef.current) return null;
+            if (ntesErr?.name === "CanceledError" || ntesErr?.name === "AbortError") {
+              setSelectedTrain((prev) =>
+                prev && seq === activeSearchSeqRef.current
+                  ? finalizeUnresolvedStations(prev)
+                  : prev
+              );
+              setNtesActualStatus("UNAVAILABLE");
+              if (!ntesTimedOut && controller.signal.aborted && !lokoTimedOut) {
+                return null;
+              }
+            } else {
+              ntesErrored = true;
+              setSelectedTrain((prev) =>
+                prev && seq === activeSearchSeqRef.current
+                  ? finalizeUnresolvedStations(prev)
+                  : prev
+              );
+              setNtesActualStatus("ERROR");
+            }
+          } finally {
+            if (sharedTimeoutId) clearTimeout(sharedTimeoutId);
+            controller.signal.removeEventListener("abort", onOuterAbort);
+            if (ntesInFlightRef.current === reqKey) {
+              ntesInFlightRef.current = null;
+            }
+          }
+        } else if (!stillNeedsNtes) {
+          setNtesActualStatus("SUCCESS");
+        }
+
+        if (seq !== activeSearchSeqRef.current) return null;
+
+        const afterFingerprint = computeTrainTimingsFingerprint(workingTrain);
+        const nowIso = new Date().toISOString();
+        const hasAnySuccess = lokoSucceeded || ntesSucceeded;
+        const hasChanged = Boolean(afterFingerprint && afterFingerprint !== beforeFingerprint);
+
+        if (hasAnySuccess && hasChanged) {
+          setRefreshState({
+            status: "UPDATED",
+            message: "Updated with latest timings",
+            lastCheckedAt: nowIso,
+            lastUpdatedAt: nowIso,
           });
-          ntesInFlightMapRef.current.set(reqKey, reqPromise);
+        } else if (hasAnySuccess) {
+          setRefreshState((prev) => ({
+            status: "UNCHANGED",
+            message: "Up to date · no newer timings",
+            lastCheckedAt: nowIso,
+            lastUpdatedAt: prev.lastUpdatedAt || nowIso,
+          }));
+        } else if (lokoTimedOut || ntesTimedOut) {
+          setRefreshState((prev) => ({
+            ...prev,
+            status: "TIMEOUT",
+            message: "Refresh timed out · showing last known data",
+            lastCheckedAt: nowIso,
+          }));
+        } else if (ntesErrored || !hasAnySuccess) {
+          setRefreshState((prev) => ({
+            ...prev,
+            status: "ERROR",
+            message: "Unable to refresh · showing last known data",
+            lastCheckedAt: nowIso,
+          }));
         }
-        const ntesRes = await reqPromise;
-        if (seq !== activeSearchSeqRef.current) {
-          return null;
-        }
-        if (ntesRes?.success && Array.isArray(ntesRes?.data?.stations)) {
-          ntesCacheRef.current.set(ntesKey, {
-            data: ntesRes.data,
-            expiresAt: Date.now() + cacheTtlMs,
-          });
-          setSelectedTrain((prev) =>
-            prev && seq === activeSearchSeqRef.current
-              ? mergeNtesActualTimes(prev, ntesRes.data)
-              : prev
-          );
-          setNtesActualStatus(evaluateNtesActualStatus(ntesRes.data.stations));
-          return ntesRes.data;
-        }
-        setNtesActualStatus("UNAVAILABLE");
-        return null;
-      } catch (err) {
-        if (
-          err?.name === "CanceledError" ||
-          err?.name === "AbortError" ||
-          seq !== activeSearchSeqRef.current
-        ) {
-          return null;
-        }
-        setNtesActualStatus("ERROR");
-        return null;
+
+        return returnData;
       } finally {
-        if (ntesInFlightRef.current === reqKey) {
-          ntesInFlightRef.current = null;
+        if (refreshInFlightRef.current === reqKey) {
+          refreshInFlightRef.current = null;
+        }
+        if (refreshAbortRef.current === controller) {
+          refreshAbortRef.current = null;
         }
       }
     },
     []
   );
+
+  // Single deduplicated background live-status polling loop for the open LIVE train
+  useEffect(() => {
+    if (
+      !selectedTrain?.train_number ||
+      selectedTrain?.data_mode === "HISTORICAL" ||
+      appMode === TRACKING_MODES.HISTORICAL
+    ) {
+      return undefined;
+    }
+    const tn = selectedTrain.train_number;
+    const jd = selectedTrain.journey_date;
+    const timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+      refreshNtesActuals(tn, jd, { silent: true });
+    }, LIVE_STATUS_POLL_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [selectedTrain?.train_number, selectedTrain?.journey_date, selectedTrain?.data_mode, appMode, refreshNtesActuals]);
 
   const clearSelectedTrain = useCallback(() => {
     activeSearchSeqRef.current += 1;
@@ -1019,12 +1282,15 @@ export function useTrainTracking() {
     if (searchAbortRef.current) searchAbortRef.current.abort();
     if (posAbortRef.current) posAbortRef.current.abort();
     if (ntesAbortRef.current) ntesAbortRef.current.abort();
+    if (refreshAbortRef.current) refreshAbortRef.current.abort();
     ntesInFlightRef.current = null;
+    refreshInFlightRef.current = null;
 
     setSelectedTrain(null);
     setSelectedPosition(null);
     setSelectedRouteGeometry(null);
     setNtesActualStatus("IDLE");
+    setRefreshState(INITIAL_REFRESH_STATE);
     setSegmentStates({});
     setSearchLoading(false);
     setLifecycleLoading(false);
@@ -1048,6 +1314,7 @@ export function useTrainTracking() {
     positionLoading,
     lifecycleLoading,
     ntesActualStatus,
+    refreshState,
     segmentStates,
     visibleStations,
     visibleRoutes,

@@ -1,9 +1,10 @@
 import re
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.http_cache import json_response_with_cache
 from app.services.geospatial_service import (
     find_routes_in_bounds,
     get_route_geometry,
@@ -19,6 +20,7 @@ router = APIRouter(
 
 @router.get("/train/{train_number}/intelligence")
 def read_train_route_intelligence(
+    request: Request,
     train_number: str,
     db: Session = Depends(get_db),
 ):
@@ -40,14 +42,21 @@ def read_train_route_intelligence(
             detail=f"No route intelligence found for train {cleaned}.",
         )
 
-    return {
-        "success": True,
-        "data": data,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": data,
+        },
+        request=request,
+        max_age=1800,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/bounds")
 def get_routes_in_bounds(
+    request: Request,
     min_lon: float = Query(..., ge=-180.0, le=180.0),
     min_lat: float = Query(..., ge=-90.0, le=90.0),
     max_lon: float = Query(..., ge=-180.0, le=180.0),
@@ -67,15 +76,22 @@ def get_routes_in_bounds(
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
 
-    return {
-        "success": True,
-        "count": len(routes),
-        "data": routes,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": len(routes),
+            "data": routes,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )
 
 
 @router.get("/{route_id}/geometry")
 def read_route_geometry(
+    request: Request,
     route_id: int,
     db: Session = Depends(get_db),
 ):
@@ -86,7 +102,13 @@ def read_route_geometry(
     if data is None:
         raise HTTPException(status_code=404, detail="Route not found.")
 
-    return {
-        "success": True,
-        "data": data,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": data,
+        },
+        request=request,
+        max_age=1800,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )

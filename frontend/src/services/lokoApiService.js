@@ -34,14 +34,16 @@ function setCached(key, data, ttlMs) {
   responseCache.set(key, { data, expiresAt: Date.now() + ttlMs });
 }
 
-async function lokoRequest(path, { method = "GET", body = null, ttlMs = DEFAULT_TTL_MS, signal } = {}) {
+async function lokoRequest(path, { method = "GET", body = null, ttlMs = DEFAULT_TTL_MS, bypassCache = false, signal } = {}) {
   const url = `${LOKO_API_BASE}${path}`;
   const cacheKey = `${method}:${url}:${body ? JSON.stringify(body) : ""}`;
 
-  const cached = getCached(cacheKey);
-  if (cached !== null) return cached;
+  if (!bypassCache) {
+    const cached = getCached(cacheKey);
+    if (cached !== null) return cached;
+  }
 
-  if (!signal && inFlightRequests.has(cacheKey)) {
+  if (!signal && !bypassCache && inFlightRequests.has(cacheKey)) {
     return inFlightRequests.get(cacheKey);
   }
 
@@ -129,7 +131,7 @@ export function getLokoTrainSchedule(trainNumber, { signal } = {}) {
   });
 }
 
-export function getLokoTrainLiveStatus(trainNumber, date, { signal } = {}) {
+export function getLokoTrainLiveStatus(trainNumber, date, { signal, bypassCache = false } = {}) {
   const tn = String(trainNumber || "").trim();
   return lokoRequest("/train/live/status", {
     method: "POST",
@@ -138,6 +140,7 @@ export function getLokoTrainLiveStatus(trainNumber, date, { signal } = {}) {
       ...(date ? { date: String(date).trim() } : {}),
     },
     ttlMs: DEFAULT_TTL_MS,
+    bypassCache,
     signal,
   });
 }

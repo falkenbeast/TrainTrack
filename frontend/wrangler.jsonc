@@ -1,0 +1,32 @@
+{
+  // Cloudflare Worker configuration for TrainTrack frontend under /traintrack/
+  // Separate Worker — does NOT touch `portfolio-web` or root domain routes.
+  "name": "traintrack-frontend",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": true,
+
+  // Serve frontend/dist via Workers Static Assets, running worker.js first so
+  // the /traintrack prefix is stripped deterministically before asset lookup.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+
+  // Strictly scoped to /traintrack and /traintrack/* so portfolio-web keeps root domain.
+  // (Equivalently attach `falkenbeast.in/traintrack*` in the Cloudflare Dashboard if preferred;
+  // worker.js also enforces strict boundary matching and rejects paths outside /traintrack.)
+  "routes": [
+    {
+      "pattern": "falkenbeast.in/traintrack",
+      "zone_name": "falkenbeast.in"
+    },
+    {
+      "pattern": "falkenbeast.in/traintrack/*",
+      "zone_name": "falkenbeast.in"
+    }
+  ]
+}

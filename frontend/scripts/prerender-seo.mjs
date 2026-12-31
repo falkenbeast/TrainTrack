@@ -14,15 +14,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildCanonicalUrl,
   buildJsonLd,
+  buildOgImageUrl,
+  getCanonicalSiteRoot,
   getConfiguredSiteUrl,
   SEO_ROUTES,
   SITE_NAME,
 } from "../src/utils/seoConfig.js";
+import { normalizeAppBase, withAppBase } from "../src/utils/appRouter.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "..", "dist");
 const BASE_HTML_PATH = path.join(DIST_DIR, "index.html");
+const APP_BASE = normalizeAppBase(process.env.VITE_APP_BASE_PATH || "/traintrack/");
 
 function escapeHtml(str) {
   return String(str || "")
@@ -32,11 +37,10 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function injectSeo(baseHtml, routeMeta, siteUrl) {
-  const canonicalUrl = siteUrl
-    ? `${siteUrl}${routeMeta.path === "/" ? "" : routeMeta.path}`
-    : "";
-  const jsonLd = JSON.stringify(buildJsonLd(routeMeta, siteUrl));
+function injectSeo(baseHtml, routeMeta, siteUrl, appBase) {
+  const canonicalUrl = buildCanonicalUrl(routeMeta.path, siteUrl, appBase);
+  const ogImageUrl = buildOgImageUrl(siteUrl, appBase);
+  const jsonLd = JSON.stringify(buildJsonLd(routeMeta, siteUrl, appBase));
 
   const tags = [
     `<!-- tt-seo-head-start -->`,
@@ -48,9 +52,16 @@ function injectSeo(baseHtml, routeMeta, siteUrl) {
     `<meta property="og:title" content="${escapeHtml(routeMeta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(routeMeta.description)}" />`,
     canonicalUrl ? `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />` : "",
-    `<meta name="twitter:card" content="summary" />`,
+    ogImageUrl ? `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />` : "",
+    ogImageUrl ? `<meta property="og:image:width" content="1200" />` : "",
+    ogImageUrl ? `<meta property="og:image:height" content="630" />` : "",
+    ogImageUrl
+      ? `<meta property="og:image:alt" content="${escapeHtml(`${SITE_NAME} — Indian Railways train tracking and route explorer`)}" />`
+      : "",
+    `<meta name="twitter:card" content="${ogImageUrl ? "summary_large_image" : "summary"}" />`,
     `<meta name="twitter:title" content="${escapeHtml(routeMeta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(routeMeta.description)}" />`,
+    ogImageUrl ? `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />` : "",
     `<script id="tt-seo-jsonld" type="application/ld+json">${jsonLd}</script>`,
     `<!-- tt-seo-head-end -->`,
   ]
@@ -68,7 +79,10 @@ function injectSeo(baseHtml, routeMeta, siteUrl) {
     .replace("</head>", `    ${tags}\n  </head>`);
 
   const navLinks = SEO_ROUTES.filter((r) => r.indexable)
-    .map((r) => `<li><a href="${escapeHtml(r.path)}">${escapeHtml(r.heading)}</a></li>`)
+    .map(
+      (r) =>
+        `<li><a href="${escapeHtml(withAppBase(r.path, appBase))}">${escapeHtml(r.heading)}</a></li>`
+    )
     .join("");
   const noscriptBlock = `<!-- tt-seo-noscript-start --><noscript><main><h1>${escapeHtml(routeMeta.heading)}</h1><p>${escapeHtml(routeMeta.description)}</p><nav aria-label="TrainTrack pages"><ul>${navLinks}</ul></nav></main></noscript><!-- tt-seo-noscript-end -->`;
   html = html.replace("</body>", `  ${noscriptBlock}\n  </body>`);
@@ -81,9 +95,10 @@ function main() {
   }
   const baseHtml = fs.readFileSync(BASE_HTML_PATH, "utf-8");
   const siteUrl = getConfiguredSiteUrl();
+  const canonicalRoot = getCanonicalSiteRoot(siteUrl, APP_BASE);
 
   for (const route of SEO_ROUTES) {
-    const outHtml = injectSeo(baseHtml, route, siteUrl);
+    const outHtml = injectSeo(baseHtml, route, siteUrl, APP_BASE);
     if (route.path === "/") {
       fs.writeFileSync(BASE_HTML_PATH, outHtml, "utf-8");
     } else {
@@ -94,19 +109,19 @@ function main() {
   }
 
   // Generate sitemap.xml (NEVER emit localhost URLs)
-  const sitemapXml = siteUrl
+  const sitemapXml = canonicalRoot
     ? [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         ...SEO_ROUTES.filter((r) => r.indexable).map(
           (r) =>
-            `  <url>\n    <loc>${escapeHtml(`${siteUrl}${r.path === "/" ? "" : r.path}`)}</loc>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
+            `  <url>\n    <loc>${escapeHtml(buildCanonicalUrl(r.path, siteUrl, APP_BASE))}</loc>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
         ),
         "</urlset>",
       ].join("\n")
     : [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        "<!-- Set VITE_SITE_URL=https://your-production-domain before building to populate canonical sitemap URLs. -->",
+        "<!-- Set VITE_SITE_URL=https://falkenbeast.in/traintrack before building to populate canonical sitemap URLs. -->",
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         "</urlset>",
       ].join("\n");
@@ -115,14 +130,16 @@ function main() {
 
   const robotsLines = [
     "User-agent: *",
-    "Allow: /",
+    `Allow: ${APP_BASE}`,
     "Disallow: /api/",
-    ...(siteUrl ? [`Sitemap: ${siteUrl}/sitemap.xml`] : ["# Set VITE_SITE_URL before build to emit Sitemap directive."]),
+    ...(canonicalRoot
+      ? [`Sitemap: ${canonicalRoot}/sitemap.xml`]
+      : ["# Set VITE_SITE_URL before build to emit Sitemap directive."]),
   ];
   fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), robotsLines.join("\n") + "\n", "utf-8");
 
   console.log(
-    `[prerender-seo] Generated ${SEO_ROUTES.length} static route HTML files, sitemap.xml, and robots.txt (siteUrl=${siteUrl || "UNSET"})`
+    `[prerender-seo] Generated ${SEO_ROUTES.length} static route HTML files, sitemap.xml, and robots.txt (base=${APP_BASE}, siteUrl=${canonicalRoot || "UNSET"})`
   );
 }
 

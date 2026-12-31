@@ -1,0 +1,21 @@
+{
+  // Separate Cloudflare Worker for TrainTrack API Custom Domain (`api.falkenbeast.in`).
+  // Does NOT touch `traintrack-frontend`, `portfolio-web`, or root domain routes.
+  "name": "traintrack-api-proxy",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+
+  // Fixed upstream Google Cloud Run backend origin (never derived from client requests).
+  "vars": {
+    "UPSTREAM_ORIGIN": "https://traintrack-backend-dxnphnp5gq-el.a.run.app"
+  },
+
+  // Cloudflare Custom Domain: Cloudflare manages DNS record + TLS certificate automatically.
+  "routes": [
+    {
+      "pattern": "api.falkenbeast.in",
+      "custom_domain": true
+    }
+  ]
+}

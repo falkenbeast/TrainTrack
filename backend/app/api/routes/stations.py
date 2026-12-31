@@ -1,9 +1,10 @@
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.http_cache import json_response_with_cache
 from app.services.geospatial_service import (
     find_stations_in_bounds,
     find_stations_nearby,
@@ -52,20 +53,27 @@ def get_nearby_stations(
 
 @router.get("/search")
 def search_stations(
+    request: Request,
     q: str = Query(..., min_length=1, max_length=60),
     limit: int = Query(15, ge=1, le=25),
     db: Session = Depends(get_db),
 ):
     results = search_stations_catalog(db, query=q, limit=limit)
-    return {
-        "success": True,
-        "count": len(results),
-        "data": results,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": len(results),
+            "data": results,
+        },
+        request=request,
+        max_age=120,
+        s_maxage=300,
+    )
 
 
 @router.get("/{station_code}/intelligence")
 def station_intelligence(
+    request: Request,
     station_code: str,
     db: Session = Depends(get_db),
 ):
@@ -77,10 +85,16 @@ def station_intelligence(
     if data is None:
         raise HTTPException(status_code=404, detail="Station not found.")
 
-    return {
-        "success": True,
-        "data": data,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": data,
+        },
+        request=request,
+        max_age=600,
+        s_maxage=3600,
+        stale_while_revalidate=3600,
+    )
 
 
 @router.get("/{station_code}/trains")
@@ -151,6 +165,7 @@ def station_timetable_board(
 
 @router.get("/{station_code}/nearby-connectivity")
 def station_nearby_connectivity(
+    request: Request,
     station_code: str,
     radius_km: float = Query(50.0, gt=0.0, le=100.0),
     limit: int = Query(20, ge=1, le=50),
@@ -169,10 +184,16 @@ def station_nearby_connectivity(
     if data is None:
         raise HTTPException(status_code=404, detail="Station not found.")
 
-    return {
-        "success": True,
-        "data": data,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "data": data,
+        },
+        request=request,
+        max_age=600,
+        s_maxage=3600,
+        stale_while_revalidate=3600,
+    )
 
 
 @router.get("/{station_code}/connections/{target_code}")
@@ -203,6 +224,7 @@ def station_pair_connections(
 
 @router.get("/bounds")
 def get_stations_in_bounds(
+    request: Request,
     min_lon: float = Query(..., ge=-180.0, le=180.0),
     min_lat: float = Query(..., ge=-90.0, le=90.0),
     max_lon: float = Query(..., ge=-180.0, le=180.0),
@@ -222,8 +244,14 @@ def get_stations_in_bounds(
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
 
-    return {
-        "success": True,
-        "count": len(stations),
-        "data": stations,
-    }
+    return json_response_with_cache(
+        {
+            "success": True,
+            "count": len(stations),
+            "data": stations,
+        },
+        request=request,
+        max_age=3600,
+        s_maxage=86400,
+        stale_while_revalidate=86400,
+    )

@@ -244,11 +244,15 @@ def search_catalogue_trains(
     return results
 
 
-def get_verified_category_map(db: Session) -> dict[str, dict[str, Any]]:
+def get_verified_category_map(
+    db: Session,
+    compact: bool = False,
+) -> dict[str, dict[str, Any]]:
     """
     Return the authoritative hybrid 7-category map keyed by train_number.
     Uses Priority 1 (verified Stage 3.5 HIGH records) -> Priority 2 (canonical
     train-name matching) -> Priority 3 (verified local catalogue) -> Priority 4 (Others).
+    When compact=True, omits internal audit fields unused by map rendering/search.
     """
     from app.services.train_classification_service import classify_train
 
@@ -277,18 +281,27 @@ def get_verified_category_map(db: Session) -> dict[str, dict[str, Any]]:
             train_name=r["train_name"],
             catalogue_type=r["train_type"],
         )
-        out[tn] = {
-            "category": res.category_name,
-            "category_id": res.category_id,
-            "category_color": res.category_color,
-            "train_name": res.canonical_train_name,
-            "source_station_name": r["source_station_name"],
-            "destination_station_name": r["destination_station_name"],
-            "classification_method": res.classification_method,
-            "matched_keyword": res.matched_keyword,
-            "has_conflict": res.has_conflict,
-            "conflict_reason": res.conflict_reason,
-        }
+        if compact:
+            out[tn] = {
+                "category": res.category_name,
+                "category_id": res.category_id,
+                "train_name": res.canonical_train_name,
+                "source_station_name": r["source_station_name"],
+                "destination_station_name": r["destination_station_name"],
+            }
+        else:
+            out[tn] = {
+                "category": res.category_name,
+                "category_id": res.category_id,
+                "category_color": res.category_color,
+                "train_name": res.canonical_train_name,
+                "source_station_name": r["source_station_name"],
+                "destination_station_name": r["destination_station_name"],
+                "classification_method": res.classification_method,
+                "matched_keyword": res.matched_keyword,
+                "has_conflict": res.has_conflict,
+                "conflict_reason": res.conflict_reason,
+            }
 
     extra_rows = db.execute(
         text(
@@ -315,16 +328,25 @@ def get_verified_category_map(db: Session) -> dict[str, dict[str, Any]]:
             train_name=r["train_name"],
             curated_record=dict(r),
         )
-        out[tn] = {
-            "category": res.category_name,
-            "category_id": res.category_id,
-            "category_color": res.category_color,
-            "train_name": res.canonical_train_name,
-            "source_station_name": r["origin_station"],
-            "destination_station_name": r["destination_station"],
-            "classification_method": res.classification_method,
-            "matched_keyword": res.matched_keyword,
-            "has_conflict": res.has_conflict,
-            "conflict_reason": res.conflict_reason,
-        }
+        if compact:
+            out[tn] = {
+                "category": res.category_name,
+                "category_id": res.category_id,
+                "train_name": res.canonical_train_name,
+                "source_station_name": r["origin_station"],
+                "destination_station_name": r["destination_station"],
+            }
+        else:
+            out[tn] = {
+                "category": res.category_name,
+                "category_id": res.category_id,
+                "category_color": res.category_color,
+                "train_name": res.canonical_train_name,
+                "source_station_name": r["origin_station"],
+                "destination_station_name": r["destination_station"],
+                "classification_method": res.classification_method,
+                "matched_keyword": res.matched_keyword,
+                "has_conflict": res.has_conflict,
+                "conflict_reason": res.conflict_reason,
+            }
     return out

@@ -669,46 +669,43 @@ function StationDetailsPanel({
           </div>
 
           <div
+            className="tt-station-board-toolbar"
             role="tablist"
             aria-label="Station timetable direction"
-            style={{ display: "flex", gap: "6px", marginBottom: "8px", flexWrap: "wrap", alignItems: "center" }}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={boardType === "departures"}
-              className={`tt-station-page-btn ${boardType === "departures" ? "is-active" : ""}`}
-              style={
-                boardType === "departures"
-                  ? { background: "rgba(102, 191, 255, 0.16)", borderColor: "rgba(102, 191, 255, 0.45)", color: "#E2E8F0" }
-                  : undefined
-              }
-              onClick={() => {
-                setBoardType("departures");
-                setPage(1);
-              }}
-            >
-              Departures
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={boardType === "arrivals"}
-              className={`tt-station-page-btn ${boardType === "arrivals" ? "is-active" : ""}`}
-              style={
-                boardType === "arrivals"
-                  ? { background: "rgba(102, 191, 255, 0.16)", borderColor: "rgba(102, 191, 255, 0.45)", color: "#E2E8F0" }
-                  : undefined
-              }
-              onClick={() => {
-                setBoardType("arrivals");
-                setPage(1);
-              }}
-            >
-              Arrivals
-            </button>
+            <div className="tt-station-board-tabs">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={boardType === "departures"}
+                className={`tt-station-page-btn tt-station-board-tab ${
+                  boardType === "departures" ? "is-active" : ""
+                }`}
+                onClick={() => {
+                  setBoardType("departures");
+                  setPage(1);
+                }}
+              >
+                Departures
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={boardType === "arrivals"}
+                className={`tt-station-page-btn tt-station-board-tab ${
+                  boardType === "arrivals" ? "is-active" : ""
+                }`}
+                onClick={() => {
+                  setBoardType("arrivals");
+                  setPage(1);
+                }}
+              >
+                Arrivals
+              </button>
+            </div>
             <input
               type="date"
+              className="tt-station-board-date"
               value={boardDate}
               onChange={(e) => {
                 if (e.target.value) {
@@ -717,19 +714,10 @@ function StationDetailsPanel({
                 }
               }}
               aria-label="Timetable operating date"
-              style={{
-                marginLeft: "auto",
-                background: "rgba(15, 23, 42, 0.55)",
-                border: "1px solid rgba(148, 163, 184, 0.25)",
-                borderRadius: "6px",
-                color: "inherit",
-                fontSize: "11.5px",
-                padding: "3px 6px",
-              }}
             />
           </div>
 
-          <div className="tt-station-trains-controls" style={{ flexWrap: "wrap", gap: "6px" }}>
+          <div className="tt-station-trains-controls">
             <div className="tt-station-trains-search">
               <Search size={13} className="tt-muted-text" />
               <input
@@ -751,45 +739,40 @@ function StationDetailsPanel({
               ) : null}
             </div>
 
-            <select
-              value={categoryFilter}
-              onChange={(e) => {
-                setCategoryFilter(e.target.value);
-                setPage(1);
-              }}
-              aria-label="Filter by train category"
-              style={{
-                background: "rgba(15, 23, 42, 0.55)",
-                border: "1px solid rgba(148, 163, 184, 0.25)",
-                borderRadius: "6px",
-                color: "inherit",
-                fontSize: "11.5px",
-                padding: "4px 6px",
-              }}
-            >
-              <option value="">All Categories</option>
-              {APPROVED_TRAIN_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-
-            <label className="tt-station-trains-sort">
-              <ArrowUpDown size={12} />
+            <div className="tt-station-filter-row">
               <select
-                value={sortBy}
+                className="tt-station-filter-select"
+                value={categoryFilter}
                 onChange={(e) => {
-                  setSortBy(e.target.value);
+                  setCategoryFilter(e.target.value);
                   setPage(1);
                 }}
-                aria-label="Sort trains by"
+                aria-label="Filter by train category"
               >
-                <option value="time">Time</option>
-                <option value="train_number">Train No.</option>
-                <option value="train_name">Train Name</option>
+                <option value="">All Categories</option>
+                {APPROVED_TRAIN_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
               </select>
-            </label>
+
+              <label className="tt-station-trains-sort">
+                <ArrowUpDown size={12} />
+                <select
+                  value={sortBy}
+                  onChange={(e) => {
+                    setSortBy(e.target.value);
+                    setPage(1);
+                  }}
+                  aria-label="Sort trains by"
+                >
+                  <option value="time">Time</option>
+                  <option value="train_number">Train No.</option>
+                  <option value="train_name">Train Name</option>
+                </select>
+              </label>
+            </div>
           </div>
 
           {trainsLoading && !hasLoadedOnce ? (

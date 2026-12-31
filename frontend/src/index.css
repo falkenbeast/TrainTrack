@@ -3843,6 +3843,7 @@ button:disabled {
 .tt-spotlight-selected {
   width: fit-content;
   max-width: min(440px, calc(100vw - 380px));
+  min-width: 0;
   margin: 0 auto;
   justify-content: space-between;
   gap: 8px;
@@ -3853,6 +3854,7 @@ button:disabled {
   width: 34px;
   height: 34px;
   min-width: 34px;
+  flex-shrink: 0;
   border-radius: 8px;
   border: 1px solid transparent;
   background: rgba(160, 180, 215, 0.08);
@@ -3872,6 +3874,7 @@ button:disabled {
 .tt-spotlight-selected-info {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3879,6 +3882,7 @@ button:disabled {
 }
 
 .tt-spotlight-train-title {
+  min-width: 0;
   font-size: 13.5px;
   color: var(--tt-text);
   white-space: nowrap;
@@ -5341,6 +5345,35 @@ button:disabled {
   order: 1;
 }
 
+.maplibregl-ctrl-scale {
+  background-color: rgba(11, 15, 26, 0.78) !important;
+  border: 1.5px solid rgba(102, 191, 255, 0.48) !important;
+  border-top: none !important;
+  border-radius: 0 0 4px 4px;
+  box-sizing: border-box;
+  color: #e2e8f0 !important;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  padding: 0 5px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] .maplibregl-ctrl-scale,
+.tt-map-container[data-theme="light"] .maplibregl-ctrl-scale {
+  background-color: rgba(248, 250, 252, 0.88) !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.42) !important;
+  border-top: none !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  text-shadow: none;
+}
+
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
   order: 2;
 }
@@ -5477,19 +5510,45 @@ button:disabled {
 }
 
 /* Keep side drawer header clean on desktop (BrandBadge is now top-left) */
+:root {
+  --tt-drawer-desktop-width: clamp(360px, 28vw, 440px);
+  --tt-drawer-edge-gap: 16px;
+}
+
 @media (min-width: 961px) {
   .tt-details-drawer {
     position: fixed;
-    top: 16px;
-    right: 16px;
+    top: var(--tt-drawer-edge-gap);
+    right: var(--tt-drawer-edge-gap);
     bottom: 96px;
     height: auto;
-    width: clamp(360px, 28vw, 440px);
+    width: var(--tt-drawer-desktop-width);
     border-radius: 14px;
     border: 1px solid rgba(148, 163, 184, 0.22);
     background: linear-gradient(165deg, rgba(214, 83, 112, 0.055) 0%, rgba(12, 16, 28, 0.94) 36%, rgba(12, 16, 28, 0.94) 100%);
     backdrop-filter: blur(18px);
     box-shadow: 0 20px 48px rgba(2, 6, 23, 0.72), 0 0 26px rgba(214, 83, 112, 0.16);
+  }
+
+  /* Constrain selected train header / spotlight bar to the exact free corridor left of the open drawer */
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-wrap,
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-wrap:focus-within,
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-wrap:has(.tt-spotlight-island:focus-within) {
+    left: 168px;
+    right: calc(var(--tt-drawer-desktop-width) + var(--tt-drawer-edge-gap) * 2);
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    transform: none;
+    align-items: center;
+    transition: left 260ms var(--tt-motion-ease), right 260ms var(--tt-motion-ease);
+  }
+
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-selected {
+    width: fit-content;
+    max-width: min(560px, 100%);
+    min-width: 0;
   }
 
   .tt-details-drawer::before {
@@ -5519,6 +5578,15 @@ button:disabled {
 
   .tt-details-drawer .tt-drawer-header {
     padding-right: 16px;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-wrap,
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-wrap:focus-within,
+  .tt-map-workspace.has-side-drawer-open .tt-spotlight-wrap:has(.tt-spotlight-island:focus-within) {
+    top: 72px;
+    left: 16px;
   }
 }
 
@@ -5818,16 +5886,16 @@ button:disabled {
 }
 
 .tt-details-drawer-anim {
-  transform-origin: top right;
+  transform-origin: right center;
   will-change: transform, opacity;
-  transition: transform 300ms var(--tt-motion-ease),
+  transition: transform 320ms var(--tt-motion-ease),
     opacity 220ms var(--tt-motion-io);
   animation: ttDrawerEnter var(--tt-motion-open) var(--tt-motion-ease);
 }
 
 .tt-details-drawer-anim.is-open {
   opacity: 1;
-  transform: scale(1) translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .tt-details-drawer-anim.is-closing {
@@ -5840,33 +5908,33 @@ button:disabled {
 
 .tt-details-drawer-anim.is-minimized {
   opacity: 0;
-  transform: scale(0.92) translate3d(32px, -10px, 0);
+  transform: translate3d(115%, 0, 0) scale(0.96);
   pointer-events: none;
 }
 
 @media (max-width: 960px) {
   .tt-details-drawer-anim.is-minimized {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+    transform: translate3d(115%, 0, 0) scale(0.96);
+    pointer-events: none;
   }
 }
 
 .tt-drawer-minimized-pill {
   position: fixed;
-  top: 84px;
-  right: 16px;
-  z-index: 45;
+  top: max(84px, calc(env(safe-area-inset-top) + 70px));
+  right: max(16px, env(safe-area-inset-right));
+  left: auto;
+  z-index: 1060;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 9px 13px;
   border-radius: 999px;
   border: 1px solid rgba(116, 185, 216, 0.34);
-  background: rgba(12, 16, 28, 0.92);
+  background: rgba(12, 16, 28, 0.94);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #e2e8f0;
   font-size: 12.5px;
   font-weight: 600;
@@ -5874,11 +5942,11 @@ button:disabled {
   box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55);
   cursor: pointer;
   opacity: 0;
-  transform: translate3d(16px, 0, 0);
+  transform: translate3d(24px, 0, 0);
   pointer-events: none;
   will-change: transform, opacity;
-  transition: transform var(--tt-motion-min) var(--tt-motion-io),
-    opacity 190ms var(--tt-motion-io),
+  transition: transform 280ms var(--tt-motion-ease),
+    opacity 200ms var(--tt-motion-io),
     border-color var(--tt-motion-fast) ease;
 }
 
@@ -5911,9 +5979,10 @@ button:disabled {
 
 @media (max-width: 960px) {
   .tt-drawer-minimized-pill {
-    top: 126px;
-    right: 12px;
-    z-index: 60;
+    top: max(122px, calc(env(safe-area-inset-top) + 114px));
+    right: max(12px, env(safe-area-inset-right));
+    left: auto;
+    z-index: 1060;
   }
 }
 
@@ -6345,13 +6414,15 @@ button:disabled {
     justify-content: center;
   }
 
-  .tt-spotlight-wrap {
+  .tt-spotlight-wrap,
+  .tt-spotlight-wrap:focus-within,
+  .tt-spotlight-wrap:has(.tt-spotlight-island:focus-within) {
     top: max(60px, calc(env(safe-area-inset-top) + 52px)) !important;
     left: 10px !important;
     right: 10px !important;
     width: auto !important;
     max-width: 680px !important;
-    margin: 0 auto;
+    margin: 0 auto !important;
     transform: none !important;
   }
 
@@ -6548,7 +6619,7 @@ button:disabled {
     left: 10px;
     right: 10px;
     bottom: max(70px, calc(env(safe-area-inset-bottom) + 62px));
-    transform: translate3d(0, calc(100% + 90px), 0);
+    transform: translate3d(115%, 0, 0) scale(0.96);
     pointer-events: none;
     opacity: 0;
   }
@@ -6593,5 +6664,420 @@ button:disabled {
 @media (min-width: 1920px) {
   .tt-spotlight-wrap {
     max-width: 720px;
+  }
+}
+
+/* =========================================================
+   Mobile Experience, Atlas Layers Icon, Refresh Feedback &
+   Station Explorer Responsive Filters
+   ========================================================= */
+
+/* Atlas Layers button: icon + "Atlas Layers" on desktop/tablet (> 640px), compact icon-only on phones (<= 640px) */
+.tt-atlas-trigger-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tt-atlas-label {
+  display: inline;
+  line-height: 1;
+}
+
+.tt-atlas-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #66bfff;
+  box-shadow: 0 0 8px rgba(102, 191, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.tt-atlas-count-pill {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #93c5fd;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(102, 191, 255, 0.14);
+  border: 1px solid rgba(102, 191, 255, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Manual refresh honest status feedback */
+.tt-refresh-feedback {
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #94a3b8;
+  letter-spacing: 0.01em;
+}
+
+.tt-refresh-feedback.is-updated {
+  color: #6ee7b7;
+}
+
+.tt-refresh-feedback.is-unchanged {
+  color: #93c5fd;
+}
+
+.tt-refresh-feedback.is-error {
+  color: #fca5a5;
+}
+
+.tt-timing-row.is-actual.is-retained-unconfirmed strong {
+  opacity: 0.88;
+}
+
+/* Station Explorer responsive timetable & filter controls */
+.tt-station-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tt-station-board-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tt-station-board-tab.is-active {
+  background: rgba(102, 191, 255, 0.16);
+  border-color: rgba(102, 191, 255, 0.45);
+  color: #e2e8f0;
+}
+
+.tt-station-board-date {
+  min-width: 0;
+  max-width: 100%;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 7px;
+  color: var(--tt-text);
+  font-size: 12px;
+  padding: 5px 8px;
+  color-scheme: dark;
+}
+
+.tt-station-trains-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tt-station-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.tt-station-filter-select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: rgba(11, 14, 23, 0.82);
+  border: 1px solid var(--tt-border);
+  border-radius: 7px;
+  color: var(--tt-text);
+  font-size: 12px;
+  padding: 6px 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+.tt-station-filter-select option {
+  background: #101522;
+  color: #f2f5fc;
+}
+
+.tt-station-trains-sort {
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+  padding: 5px 8px;
+}
+
+.tt-station-trains-sort select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Lock background page scroll while the phone full-screen details overlay is open */
+body.tt-mobile-panel-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .tt-station-board-tab,
+  .tt-station-board-date,
+  .tt-station-filter-select,
+  .tt-station-trains-sort,
+  .tt-station-trains-search {
+    min-height: 38px;
+  }
+
+  .tt-station-trains-search input,
+  .tt-station-filter-select,
+  .tt-station-trains-sort select,
+  .tt-station-board-date {
+    font-size: 13px;
+  }
+}
+
+/* Single-row mobile search bar (icon-only Atlas Layers keeps room on 320px+) */
+@media (max-width: 768px) {
+  .tt-spotlight-row {
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tt-spotlight-island {
+    flex-wrap: nowrap !important;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  .tt-spotlight-ac {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .tt-spotlight-track-btn {
+    flex-shrink: 0;
+    padding: 0 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .tt-spotlight-row .tt-atlas-panel {
+    width: min(280px, calc(100vw - 20px));
+    max-width: calc(100vw - 20px);
+    max-height: min(62dvh, 420px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 1090;
+  }
+
+  .tt-loko-status-pill {
+    top: max(118px, calc(env(safe-area-inset-top) + 110px));
+    right: max(10px, env(safe-area-inset-right));
+    max-width: min(210px, calc(100vw - 20px));
+    z-index: 1020;
+  }
+
+  .tt-map-attribution-control {
+    right: max(54px, calc(env(safe-area-inset-right) + 44px)) !important;
+    bottom: max(40px, calc(env(safe-area-inset-bottom) + 30px)) !important;
+    z-index: 1030;
+  }
+
+  .tt-attribution-eye-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tt-map-legend-wrap {
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)) !important;
+    left: max(10px, env(safe-area-inset-left)) !important;
+    max-width: calc(100vw - 110px) !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .tt-spotlight-track-btn span {
+    display: none;
+  }
+
+  .tt-spotlight-track-btn {
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tt-map-legend-wrap {
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)) !important;
+    max-width: calc(100vw - 102px) !important;
+  }
+
+  .tt-map-attribution-control {
+    right: max(52px, calc(env(safe-area-inset-right) + 42px)) !important;
+    bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px)) !important;
+  }
+
+  .tt-station-filter-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phone-only nearly full-screen opaque dark Train Details & Station overlay */
+@media (max-width: 640px) {
+  .tt-atlas-trigger-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px;
+    gap: 0;
+  }
+
+  .tt-atlas-trigger-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .tt-atlas-label {
+    display: none;
+  }
+
+  .tt-atlas-active-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .tt-details-drawer {
+    position: fixed !important;
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    background: #0a0f1d !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 26px rgba(214, 83, 112, 0.18) !important;
+    overflow: hidden !important;
+    z-index: 1200 !important;
+  }
+
+  /* Keep the signature two-color revolving neon border crisp and unclipped */
+  .tt-details-drawer::before {
+    inset: 0 !important;
+    padding: 1.5px !important;
+    border-radius: 16px !important;
+    z-index: 3 !important;
+    opacity: 0.92 !important;
+  }
+
+  .tt-details-drawer .tt-drawer-header {
+    position: relative;
+    z-index: 1;
+    background: #0c1222;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    flex-shrink: 0;
+  }
+
+  .tt-details-drawer .tt-drawer-body {
+    position: relative;
+    z-index: 1;
+    background: #0a0f1d;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 12px 14px max(22px, env(safe-area-inset-bottom));
+  }
+
+  .tt-details-drawer .tt-drawer-actions {
+    gap: 6px;
+  }
+
+  .tt-details-drawer .tt-drawer-actions .tt-icon-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tt-details-drawer .tt-drawer-train-name {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .tt-details-drawer .tt-header-source-status {
+    white-space: normal;
+  }
+
+  .tt-details-drawer-anim.is-minimized {
+    position: fixed !important;
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    transform: translate3d(115%, 0, 0) scale(0.96) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Compact floating right-side restore button clear of search, legend & bottom zoom controls */
+  .tt-drawer-minimized-pill {
+    top: 50% !important;
+    bottom: auto !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    left: auto !important;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #0c1222;
+    transform: translate3d(24px, -50%, 0);
+    z-index: 1060 !important;
+  }
+
+  .tt-drawer-minimized-pill.is-visible {
+    transform: translate3d(0, -50%, 0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .tt-details-drawer .tt-station-close-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+  }
+
+  .tt-station-board-toolbar {
+    align-items: stretch;
+  }
+
+  .tt-station-board-date {
+    width: 100%;
+  }
+
+  .tt-station-filter-row {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 520px) {
+  .tt-details-drawer {
+    top: max(6px, env(safe-area-inset-top)) !important;
+    bottom: max(6px, env(safe-area-inset-bottom)) !important;
   }
 }

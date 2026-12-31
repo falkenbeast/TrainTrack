@@ -3,12 +3,13 @@ import { Search, TrainFront, X } from "lucide-react";
 
 import { autocompleteTrains } from "../../services/trainApi";
 import { getTrainCategoryColor, resolveTrainCategory } from "../../utils/trainColors";
+import {
+  normalizeTrainKey,
+  rankTrainSuggestions,
+  resolveAutocompleteLiveStatus,
+} from "../../utils/trainSearchRanking";
 
 const FEED_STALE_MS = 5 * 60 * 1000;
-
-function normalizeTrainKey(value) {
-  return String(value ?? "").trim();
-}
 
 function HighlightMatch({ text, query }) {
   if (!text) return null;
@@ -148,6 +149,20 @@ export default function TrainAutocompleteInput({
     };
   }, [value]);
 
+  const trimmed = (value || "").trim();
+  const showDropdown = open && trimmed.length > 0;
+
+  const rankedSuggestions = useMemo(
+    () =>
+      rankTrainSuggestions(suggestions, {
+        query: trimmed,
+        liveTrainMap,
+        isFeedValid,
+        limit: 200,
+      }),
+    [suggestions, trimmed, liveTrainMap, isFeedValid]
+  );
+
   useEffect(() => {
     if (!open || activeIndex < 0) return;
     const el = itemRefs.current[activeIndex];
@@ -167,7 +182,7 @@ export default function TrainAutocompleteInput({
 
   const handleKeyDown = (e) => {
     if (!open) {
-      if (e.key === "ArrowDown" && suggestions.length > 0) {
+      if (e.key === "ArrowDown" && rankedSuggestions.length > 0) {
         setOpen(true);
         setActiveIndex(0);
         e.preventDefault();
@@ -177,27 +192,28 @@ export default function TrainAutocompleteInput({
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      if (suggestions.length > 0) {
-        setActiveIndex((prev) => (prev + 1) % suggestions.length);
+      if (rankedSuggestions.length > 0) {
+        setActiveIndex((prev) => (prev + 1) % rankedSuggestions.length);
       }
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      if (suggestions.length > 0) {
+      if (rankedSuggestions.length > 0) {
         setActiveIndex((prev) =>
-          prev <= 0 ? suggestions.length - 1 : prev - 1
+          prev <= 0 ? rankedSuggestions.length - 1 : prev - 1
         );
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
       setOpen(false);
-    } else if (e.key === "Enter" && activeIndex >= 0 && suggestions[activeIndex]) {
+    } else if (
+      e.key === "Enter" &&
+      activeIndex >= 0 &&
+      rankedSuggestions[activeIndex]
+    ) {
       e.preventDefault();
-      handleSelect(suggestions[activeIndex]);
+      handleSelect(rankedSuggestions[activeIndex]);
     }
   };
-
-  const trimmed = (value || "").trim();
-  const showDropdown = open && trimmed.length > 0;
 
   return (
     <div ref={wrapRef} className={`tt-ac-wrap ${className}`}>
@@ -240,24 +256,19 @@ export default function TrainAutocompleteInput({
 
       {showDropdown && (
         <div className="tt-ac-dropdown" role="listbox">
-          {loading && suggestions.length === 0 ? (
+          {loading && rankedSuggestions.length === 0 ? (
             <div className="tt-ac-empty">Searching train catalog...</div>
-          ) : suggestions.length === 0 ? (
+          ) : rankedSuggestions.length === 0 ? (
             <div className="tt-ac-empty">
               No matching trains found. Press Track with a 4–6 digit train number to search.
             </div>
           ) : (
-            suggestions.map((item, idx) => {
-              const tnKey = normalizeTrainKey(item.train_number);
-              const matchedLive = tnKey ? liveTrainMap.get(tnKey) : null;
-              let statusBadge;
-              if (!isFeedValid || (matchedLive && matchedLive.is_stale)) {
-                statusBadge = { label: "STATUS UNKNOWN", cls: "is-unknown" };
-              } else if (matchedLive) {
-                statusBadge = { label: "LIVE NOW", cls: "is-live" };
-              } else {
-                statusBadge = { label: "NOT LIVE", cls: "is-not-live" };
-              }
+            rankedSuggestions.map((item, idx) => {
+              const { matchedLive, statusBadge } = resolveAutocompleteLiveStatus(
+                item.train_number,
+                liveTrainMap,
+                isFeedValid
+              );
 
               const origin = item.source_station_name || item.origin;
               const dest = item.destination_station_name || item.destination;

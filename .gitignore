@@ -49,6 +49,10 @@ marker-*-review/
 *.sqlite3
 pgdata/
 
+# Local container image archives
+traintrack-backend-cloudrun-slim.tar
+*.tar
+
 # Temporary logs
 *.log
 logs/

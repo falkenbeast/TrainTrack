@@ -20,6 +20,35 @@ export function getConfiguredSiteUrl() {
   return cleaned;
 }
 
+function normalizeSeoBase(rawBase) {
+  const value = String(rawBase || "/").trim();
+  if (!value || value === "/") return "/";
+  return `/${value.replace(/^\/+|\/+$/g, "")}/`;
+}
+
+export function getCanonicalSiteRoot(siteUrl = "", basePath = "/") {
+  const base = String(siteUrl || "").trim().replace(/\/+$/, "");
+  if (!base) return "";
+  const normBase = normalizeSeoBase(basePath);
+  if (normBase === "/") return base;
+  const baseNoTrailing = normBase.slice(0, -1); // e.g. "/traintrack"
+  if (base.toLowerCase().endsWith(baseNoTrailing.toLowerCase())) {
+    return base;
+  }
+  return `${base}${baseNoTrailing}`;
+}
+
+export function buildCanonicalUrl(routePath, siteUrl = "", basePath = "/") {
+  const root = getCanonicalSiteRoot(siteUrl, basePath);
+  if (!root) return "";
+  const normBase = normalizeSeoBase(basePath);
+  const cleanRoute = String(routePath || "/").replace(/\/+$/, "") || "/";
+  if (cleanRoute === "/") {
+    return normBase === "/" ? root : `${root}/`;
+  }
+  return `${root}${cleanRoute.startsWith("/") ? cleanRoute : `/${cleanRoute}`}`;
+}
+
 export const SEO_ROUTES = [
   {
     path: "/",
@@ -211,19 +240,37 @@ export const SEO_ROUTES = [
   },
 ];
 
-export function findSeoRoute(pathname) {
-  const norm = (String(pathname || "/").replace(/\/+$/, "") || "/").toLowerCase();
+export function findSeoRoute(pathname, basePath = "/") {
+  const normBase = normalizeSeoBase(basePath);
+  let raw = String(pathname || "/").replace(/\/+$/, "") || "/";
+  if (normBase !== "/") {
+    const baseNoTrailing = normBase.slice(0, -1).toLowerCase();
+    if (raw.toLowerCase() === baseNoTrailing) {
+      raw = "/";
+    } else if (raw.toLowerCase().startsWith(`${baseNoTrailing}/`)) {
+      raw = raw.slice(baseNoTrailing.length) || "/";
+    }
+  }
+  const norm = raw.toLowerCase();
   return SEO_ROUTES.find((r) => r.path === norm) || SEO_ROUTES[0];
 }
 
-export function buildJsonLd(routeMeta, siteUrl = "") {
-  const base = siteUrl ? siteUrl.replace(/\/+$/, "") : "";
-  const fullUrl = base ? `${base}${routeMeta.path === "/" ? "" : routeMeta.path}` : undefined;
+export function buildOgImageUrl(siteUrl = "", basePath = "/") {
+  const root = getCanonicalSiteRoot(siteUrl, basePath);
+  if (!root) return "";
+  return `${root}/assets/og-image.png`;
+}
+
+export function buildJsonLd(routeMeta, siteUrl = "", basePath = "/") {
+  const base = getCanonicalSiteRoot(siteUrl, basePath);
+  const baseUrl = base ? `${base}/` : undefined;
+  const fullUrl = buildCanonicalUrl(routeMeta.path, siteUrl, basePath) || undefined;
+  const imageUrl = buildOgImageUrl(siteUrl, basePath) || undefined;
 
   const org = {
     "@type": "Organization",
     name: SITE_ORG,
-    ...(base ? { url: base } : {}),
+    ...(baseUrl ? { url: baseUrl } : {}),
   };
 
   const developer = {
@@ -235,7 +282,7 @@ export function buildJsonLd(routeMeta, siteUrl = "") {
     "@type": "WebSite",
     name: SITE_NAME,
     alternateName: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    ...(base ? { url: base } : {}),
+    ...(baseUrl ? { url: baseUrl } : {}),
     publisher: { "@type": "Organization", name: SITE_ORG },
   };
 
@@ -245,6 +292,7 @@ export function buildJsonLd(routeMeta, siteUrl = "") {
     name: routeMeta.title,
     description: routeMeta.description,
     ...(fullUrl ? { url: fullUrl } : {}),
+    ...(imageUrl ? { primaryImageOfPage: imageUrl } : {}),
     ...(isAbout
       ? {
           about: { "@type": "Organization", name: SITE_ORG },
@@ -259,7 +307,7 @@ export function buildJsonLd(routeMeta, siteUrl = "") {
       "@type": "ListItem",
       position: idx + 1,
       name: b.name,
-      ...(base ? { item: `${base}${b.path === "/" ? "" : b.path}` } : {}),
+      ...(base ? { item: buildCanonicalUrl(b.path, siteUrl, basePath) } : {}),
     })),
   };
 
@@ -270,6 +318,8 @@ export function buildJsonLd(routeMeta, siteUrl = "") {
       name: SITE_NAME,
       applicationCategory: "TravelApplication",
       operatingSystem: "Web",
+      ...(baseUrl ? { url: baseUrl } : {}),
+      ...(imageUrl ? { image: imageUrl } : {}),
       description: routeMeta.description,
       creator: { "@type": "Organization", name: SITE_ORG },
       author: developer,

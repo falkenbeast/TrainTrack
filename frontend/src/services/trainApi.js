@@ -1,35 +1,66 @@
 import api from "./api";
 import { searchLokoTrains } from "./lokoApiService";
-import { mapLokoTypeId, normalizeLokoTrainSearch } from "../utils/lokoNormalizer";
+import { normalizeLokoTrainSearch } from "../utils/lokoNormalizer";
+import { resolveTrainCategory } from "../utils/trainColors";
 
-const CATEGORY_MAP_STORAGE_KEY = "tt_verified_cat_map_v1";
-const CATEGORY_MAP_TTL_MS = 30 * 60 * 1000;
+const CATEGORY_MAP_STORAGE_KEY = "tt_verified_cat_map_v2";
+const CATEGORY_MAP_TTL_MS = 24 * 60 * 60 * 1000;
 
 let verifiedCategoryMapCache = null;
 let verifiedCategoryMapPromise = null;
+
+function readCategoryMapStorage() {
+  for (const store of [
+    typeof localStorage !== "undefined" ? localStorage : null,
+    typeof sessionStorage !== "undefined" ? sessionStorage : null,
+  ]) {
+    if (!store) continue;
+    try {
+      const raw = store.getItem(CATEGORY_MAP_STORAGE_KEY);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        typeof parsed.data === "object" &&
+        parsed.data !== null &&
+        Date.now() - Number(parsed.savedAt || 0) < CATEGORY_MAP_TTL_MS
+      ) {
+        return parsed.data;
+      }
+    } catch {
+      // Ignore storage parse/access errors
+    }
+  }
+  return null;
+}
+
+function writeCategoryMapStorage(map) {
+  const payload = JSON.stringify({ savedAt: Date.now(), data: map });
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(CATEGORY_MAP_STORAGE_KEY, payload);
+      return;
+    }
+  } catch {
+    // Fall back to sessionStorage if localStorage quota is exceeded
+  }
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.setItem(CATEGORY_MAP_STORAGE_KEY, payload);
+    }
+  } catch {
+    // Ignore storage quota issues
+  }
+}
 
 export function getCachedVerifiedCategoryMapSync() {
   if (verifiedCategoryMapCache) {
     return verifiedCategoryMapCache;
   }
-  try {
-    if (typeof sessionStorage !== "undefined") {
-      const raw = sessionStorage.getItem(CATEGORY_MAP_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (
-          parsed &&
-          typeof parsed.data === "object" &&
-          parsed.data !== null &&
-          Date.now() - Number(parsed.savedAt || 0) < CATEGORY_MAP_TTL_MS
-        ) {
-          verifiedCategoryMapCache = parsed.data;
-          return verifiedCategoryMapCache;
-        }
-      }
-    }
-  } catch {
-    // Ignore storage parse/quota issues
+  const stored = readCategoryMapStorage();
+  if (stored) {
+    verifiedCategoryMapCache = stored;
+    return verifiedCategoryMapCache;
   }
   return null;
 }
@@ -41,19 +72,16 @@ export const getVerifiedCategoryMap = async (signal) => {
   }
   if (!verifiedCategoryMapPromise) {
     verifiedCategoryMapPromise = api
-      .get("/trains/categories/map", { timeout: 10000, signal })
+      .get("/trains/categories/map", {
+        params: { compact: true },
+        timeout: 10000,
+        signal,
+      })
       .then((res) => {
         const map = res?.data?.data || {};
         verifiedCategoryMapCache = map;
-        try {
-          if (typeof sessionStorage !== "undefined" && Object.keys(map).length > 0) {
-            sessionStorage.setItem(
-              CATEGORY_MAP_STORAGE_KEY,
-              JSON.stringify({ savedAt: Date.now(), data: map })
-            );
-          }
-        } catch {
-          // Ignore storage quota issues
+        if (Object.keys(map).length > 0) {
+          writeCategoryMapStorage(map);
         }
         return map;
       })
@@ -162,11 +190,11 @@ export const autocompleteTrains = async (query, limit = 200, signal, options = {
   const enrichCategory = (item) => {
     const tn = String(item?.train_number || "").trim();
     const verified = tn ? categoryMap[tn] : null;
-    const resolvedCategory =
-      verified?.category ||
-      item?.train_type ||
-      item?.train_category ||
-      "Others";
+    const resolvedCategory = resolveTrainCategory({
+      verifiedEntry: verified,
+      trainName: verified?.train_name || item?.train_name,
+      explicitCategory: item?.train_type || item?.train_category,
+    });
     return {
       ...item,
       train_number: tn,

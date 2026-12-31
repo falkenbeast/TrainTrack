@@ -10,6 +10,7 @@ import {
   Mail,
   Eye,
 } from "lucide-react";
+import { buildPageUrl } from "../utils/appRouter";
 import "./aboutPage.css";
 
 const DATA_SOURCES = [
@@ -138,7 +139,7 @@ export default function AboutPage({ onSelectPage }) {
           <p className="tt-about-inline-nav">
             Explore directly:{" "}
             <a
-              href="/station-explorer"
+              href={buildPageUrl("Station Explorer")}
               className="tt-about-link"
               onClick={(e) => handleInternalNav(e, "Station Explorer")}
             >
@@ -146,7 +147,7 @@ export default function AboutPage({ onSelectPage }) {
             </a>{" "}
             <span aria-hidden="true">·</span>{" "}
             <a
-              href="/travel-tools"
+              href={buildPageUrl("Travel Tools")}
               className="tt-about-link"
               onClick={(e) => handleInternalNav(e, "Travel Tools")}
             >

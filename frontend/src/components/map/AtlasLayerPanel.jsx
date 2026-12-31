@@ -17,6 +17,7 @@ const LAYER_ITEMS = [
     available: true,
   },
   { key: "citiesSettlements", label: "Cities & Settlements", available: true },
+  { key: "railwayZones", label: "Railway Zones (overview)", available: true },
   { key: "trainMarkers", label: "Train Markers", available: true },
 ];
 
@@ -27,6 +28,13 @@ export default function AtlasLayerPanel({
   onToggleOpen,
 }) {
   const wrapRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  const availableItems = LAYER_ITEMS.filter((item) => item.available);
+  const activeLayerCount = availableItems.filter((item) =>
+    Boolean(layers?.[item.key])
+  ).length;
+  const hasCustomFilter = activeLayerCount < availableItems.length;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -38,6 +46,7 @@ export default function AtlasLayerPanel({
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onToggleOpen();
+        triggerRef.current?.focus();
       }
     };
     document.addEventListener("pointerdown", handlePointerDown);
@@ -51,23 +60,45 @@ export default function AtlasLayerPanel({
   return (
     <div className="tt-map-filters-wrap" ref={wrapRef}>
       <button
+        ref={triggerRef}
         type="button"
-        className={`tt-map-chip-btn ${open ? "active" : ""}`}
+        className={`tt-map-chip-btn tt-atlas-trigger-btn ${open ? "active" : ""}${
+          hasCustomFilter ? " has-custom-layers" : ""
+        }`}
+        aria-label="Atlas Layers"
         aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="tt-atlas-layers-popover"
+        title={
+          hasCustomFilter
+            ? `Atlas Layers (${activeLayerCount}/${availableItems.length} active)`
+            : "Atlas Layers"
+        }
         onClick={(e) => {
           e.stopPropagation();
           onToggleOpen();
         }}
       >
-        <Layers size={14} />
-        <span>Atlas Layers</span>
+        <Layers size={14} aria-hidden="true" />
+        <span className="tt-atlas-label">Atlas Layers</span>
+        {hasCustomFilter ? (
+          <span className="tt-atlas-active-dot" aria-hidden="true" />
+        ) : null}
       </button>
 
       {open && (
-        <div className="tt-map-filters-popover tt-atlas-panel">
+        <div
+          id="tt-atlas-layers-popover"
+          className="tt-map-filters-popover tt-atlas-panel"
+          role="region"
+          aria-label="Atlas Layers options"
+        >
           <div className="tt-filter-header">
-            <Layers size={14} />
+            <Layers size={14} aria-hidden="true" />
             <span>Railway GIS Layers</span>
+            <span className="tt-atlas-count-pill">
+              {activeLayerCount}/{availableItems.length}
+            </span>
           </div>
 
           <div className="tt-atlas-layer-list">

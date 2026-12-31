@@ -76,6 +76,7 @@ export const getInfrastructureTracksInBounds = async ({
   maxLat,
   zoom,
   limit = 1500,
+  compact = true,
   signal,
 }) => {
   const response = await api.get("/infrastructure/railway-tracks/bounds", {
@@ -86,6 +87,7 @@ export const getInfrastructureTracksInBounds = async ({
       max_lat: maxLat,
       zoom,
       limit,
+      ...(compact ? { compact: true } : {}),
     },
     timeout: 25000,
     signal,
@@ -99,6 +101,7 @@ export const getInfrastructureJunctionsInBounds = async ({
   maxLon,
   maxLat,
   limit = 500,
+  compact = true,
   signal,
 }) => {
   const response = await api.get("/infrastructure/junctions/bounds", {
@@ -108,6 +111,7 @@ export const getInfrastructureJunctionsInBounds = async ({
       max_lon: maxLon,
       max_lat: maxLat,
       limit,
+      ...(compact ? { compact: true } : {}),
     },
     timeout: 10000,
     signal,
@@ -121,6 +125,7 @@ export const getInfrastructureYardsInBounds = async ({
   maxLon,
   maxLat,
   limit = 1000,
+  compact = true,
   signal,
 }) => {
   const response = await api.get("/infrastructure/yards/bounds", {
@@ -130,6 +135,7 @@ export const getInfrastructureYardsInBounds = async ({
       max_lon: maxLon,
       max_lat: maxLat,
       limit,
+      ...(compact ? { compact: true } : {}),
     },
     timeout: 10000,
     signal,

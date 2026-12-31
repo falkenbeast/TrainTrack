@@ -417,6 +417,34 @@ def compute_and_persist_catalogue_route_geometry(
     ]
     located_stops = len(located)
 
+    # Do not persist UNAVAILABLE rows for zero-stop catalogue stubs so they
+    # cannot poison catalogue_route_geometries or block journey-based fallbacks.
+    if total_stops == 0:
+        existing_complete = db.execute(
+            select(CatalogueRouteGeometry).where(
+                CatalogueRouteGeometry.train_number == cleaned,
+                CatalogueRouteGeometry.geometry_quality == QUALITY_COMPLETE,
+            )
+        ).scalar_one_or_none()
+        if existing_complete is not None:
+            return get_persisted_catalogue_route_geometry(db, cleaned)
+        return {
+            "train_number": cleaned,
+            "journey_date": None,
+            "total_stops": 0,
+            "located_stops": 0,
+            "matched_segments": 0,
+            "covered_hops": 0,
+            "total_hops": 0,
+            "unmatched_hop_indices": [],
+            "incomplete_coverage": True,
+            "geometry_quality": QUALITY_UNAVAILABLE,
+            "geometry_available": False,
+            "geometry_source": "UNAVAILABLE",
+            "failure_reason": "INSUFFICIENT_LOCATED_STOPS",
+            "geometry": None,
+        }
+
     if located_stops < 2:
         quality = QUALITY_UNAVAILABLE
         source = "UNAVAILABLE"

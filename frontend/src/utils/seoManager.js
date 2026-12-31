@@ -1,5 +1,8 @@
+import { getAppBase } from "./appRouter";
 import {
+  buildCanonicalUrl,
   buildJsonLd,
+  buildOgImageUrl,
   findSeoRoute,
   getConfiguredSiteUrl,
   SITE_NAME,
@@ -46,11 +49,11 @@ function upsertJsonLd(payload) {
 
 export function applyRouteSeo(pathname) {
   if (typeof document === "undefined") return;
-  const routeMeta = findSeoRoute(pathname);
+  const appBase = getAppBase();
+  const routeMeta = findSeoRoute(pathname, appBase);
   const siteUrl = getConfiguredSiteUrl();
-  const canonicalUrl = siteUrl
-    ? `${siteUrl}${routeMeta.path === "/" ? "" : routeMeta.path}`
-    : "";
+  const canonicalUrl = buildCanonicalUrl(routeMeta.path, siteUrl, appBase);
+  const ogImageUrl = buildOgImageUrl(siteUrl, appBase);
 
   document.title = routeMeta.title;
   upsertMeta("name", "description", routeMeta.description);
@@ -62,11 +65,18 @@ export function applyRouteSeo(pathname) {
   upsertMeta("property", "og:title", routeMeta.title);
   upsertMeta("property", "og:description", routeMeta.description);
   if (canonicalUrl) upsertMeta("property", "og:url", canonicalUrl);
+  if (ogImageUrl) {
+    upsertMeta("property", "og:image", ogImageUrl);
+    upsertMeta("property", "og:image:width", "1200");
+    upsertMeta("property", "og:image:height", "630");
+    upsertMeta("property", "og:image:alt", `${SITE_NAME} — Indian Railways train tracking and route explorer`);
+  }
 
-  upsertMeta("name", "twitter:card", "summary");
+  upsertMeta("name", "twitter:card", ogImageUrl ? "summary_large_image" : "summary");
   upsertMeta("name", "twitter:title", routeMeta.title);
   upsertMeta("name", "twitter:description", routeMeta.description);
+  if (ogImageUrl) upsertMeta("name", "twitter:image", ogImageUrl);
 
   upsertCanonical(canonicalUrl);
-  upsertJsonLd(buildJsonLd(routeMeta, siteUrl));
+  upsertJsonLd(buildJsonLd(routeMeta, siteUrl, appBase));
 }

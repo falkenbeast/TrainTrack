@@ -205,12 +205,41 @@ function computeEpochDelayMinutes(schTm, actTm) {
   return Math.round((a - s) / 60);
 }
 
-function computeHaltMinutes(arrTime, arrDate, depTime, depDate) {
+function resolveYearlessShortDate(dateVal, fallbackJourneyDate = null) {
+  if (!dateVal) return null;
+  const full = normalizeJourneyDate(dateVal);
+  if (full) return full;
+  const dm = /^(\d{1,2})[\s-]+([A-Za-z]{3})$/.exec(String(dateVal).trim());
+  const baseIso = normalizeJourneyDate(fallbackJourneyDate);
+  if (!dm || !baseIso) return null;
+  const targetDay = Number(dm[1]);
+  const targetMonthStr = MONTH_ABBR_TO_NUM[dm[2].toLowerCase()];
+  if (!targetMonthStr) return null;
+  const targetMonth = Number(targetMonthStr);
+  const baseYear = Number(baseIso.slice(0, 4));
+  const baseMs = Date.parse(`${baseIso}T00:00:00+05:30`);
+  if (!Number.isFinite(baseMs)) return null;
+  let bestIso = null;
+  let bestDiff = Infinity;
+  for (const yr of [baseYear - 1, baseYear, baseYear + 1]) {
+    if (!isValidYmd(yr, targetMonth, targetDay)) continue;
+    const candIso = `${yr}-${targetMonthStr}-${String(targetDay).padStart(2, "0")}`;
+    const candMs = Date.parse(`${candIso}T00:00:00+05:30`);
+    const diff = Math.abs(candMs - baseMs);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIso = candIso;
+    }
+  }
+  return bestIso;
+}
+
+function computeHaltMinutes(arrTime, arrDate, depTime, depDate, fallbackJourneyDate = null) {
   const aMin = parseClockMinutes(arrTime);
   const dMin = parseClockMinutes(depTime);
   if (aMin === null || dMin === null) return null;
-  const aIso = normalizeJourneyDate(arrDate);
-  const dIso = normalizeJourneyDate(depDate);
+  const aIso = resolveYearlessShortDate(arrDate, fallbackJourneyDate);
+  const dIso = resolveYearlessShortDate(depDate, fallbackJourneyDate);
   if (aIso && dIso) {
     const aMs = Date.parse(`${aIso}T${arrTime}:00+05:30`);
     const dMs = Date.parse(`${dIso}T${depTime}:00+05:30`);
@@ -245,7 +274,7 @@ function toHmFromEpochIST(epochSec) {
 function toIstEpochMs(dateVal, timeHm, fallbackJourneyDate = null, dayOffset = 0) {
   const t = cleanTime(timeHm);
   if (!t) return null;
-  let isoDate = normalizeJourneyDate(dateVal);
+  let isoDate = resolveYearlessShortDate(dateVal, fallbackJourneyDate);
   if (!isoDate && fallbackJourneyDate) {
     const baseIso = normalizeJourneyDate(fallbackJourneyDate);
     if (baseIso) {
@@ -431,7 +460,7 @@ export function isValidActualTimingBlock(block) {
  * Validate chronological coherence when BOTH actual arrival and actual departure exist.
  * Returns true if fewer than two actuals exist, or if departure >= arrival (0..360 min halt).
  */
-export function areActualTimingsChronologicallyValid(arrBlock, depBlock) {
+export function areActualTimingsChronologicallyValid(arrBlock, depBlock, fallbackJourneyDate = null) {
   const hasArr = isValidActualTimingBlock(arrBlock);
   const hasDep = isValidActualTimingBlock(depBlock);
   if (!hasArr || !hasDep) return true;
@@ -439,7 +468,8 @@ export function areActualTimingsChronologicallyValid(arrBlock, depBlock) {
     arrBlock.time,
     arrBlock.date,
     depBlock.time,
-    depBlock.date
+    depBlock.date,
+    fallbackJourneyDate
   );
   return halt !== null;
 }
@@ -910,7 +940,18 @@ function mapLokoRunningStatus(rawStatus) {
   return s.toUpperCase();
 }
 
-function normalizeLokoStatusRow(s, { isNotStarted, isCompletedRun, fallbackDate, idx }) {
+function deriveJourneyDay(startDateIso, rowDateIso, fallbackDay = 1) {
+  const startIso = normalizeJourneyDate(startDateIso);
+  const rowIso = normalizeJourneyDate(rowDateIso);
+  if (!startIso || !rowIso) return fallbackDay;
+  const startMs = Date.parse(`${startIso}T00:00:00+05:30`);
+  const rowMs = Date.parse(`${rowIso}T00:00:00+05:30`);
+  if (!Number.isFinite(startMs) || !Number.isFinite(rowMs)) return fallbackDay;
+  const diffDays = Math.round((rowMs - startMs) / 86400000);
+  return diffDays >= 0 && diffDays <= 14 ? diffDays + 1 : fallbackDay;
+}
+
+function normalizeLokoStatusRow(s, { isNotStarted, isCompletedRun, isBeforeCurrentStation = false, fallbackDate, idx }) {
   const code = toCleanString(s?.station_code ?? s?.stationCode ?? s?.code ?? s?.stnCode)?.toUpperCase() || null;
   const sno = toFiniteNumber(s?.sno ?? s?.gtfs_sno ?? s?.sequence ?? s?.seq) ?? idx;
   const isEtaSource = String(s?.source || "").trim().toLowerCase() === "eta";
@@ -944,6 +985,8 @@ function normalizeLokoStatusRow(s, { isNotStarted, isCompletedRun, fallbackDate,
   // - source === "eta" or running_status === "not_started" => NEVER actual, only expected (estimate)
   // - departed === false at a non-current station => NEVER actual, only expected
   // - current station with departed === false (arrived, not departed) => arrival can be actual; departure is NEVER actual
+  // - already-passed station (strictly before current station index, e.g. departed=null omitted by provider)
+  //   with a non-ETA reported time => treat as recorded actual (never fabricate if missing)
   const isLegacySchema =
     !("sch_arrival_time" in (s || {})) &&
     !("actual_arrival_time" in (s || {})) &&
@@ -956,7 +999,11 @@ function normalizeLokoStatusRow(s, { isNotStarted, isCompletedRun, fallbackDate,
         reportedArrTime &&
           !isNotStarted &&
           !isEtaSource &&
-          (rowDeparted === true || hasObservedAt || isCompletedRun || rowIsCurrent)
+          (rowDeparted === true ||
+            hasObservedAt ||
+            isCompletedRun ||
+            rowIsCurrent ||
+            (isBeforeCurrentStation && rowDeparted !== false))
       );
 
   const depIsActual = isLegacySchema
@@ -965,7 +1012,10 @@ function normalizeLokoStatusRow(s, { isNotStarted, isCompletedRun, fallbackDate,
         reportedDepTime &&
           !isNotStarted &&
           !isEtaSource &&
-          (rowDeparted === true || isCompletedRun || (hasObservedAt && rowDeparted !== false))
+          (rowDeparted === true ||
+            isCompletedRun ||
+            (hasObservedAt && rowDeparted !== false) ||
+            (isBeforeCurrentStation && rowDeparted !== false))
       );
 
   const actualArrival = arrIsActual
@@ -988,18 +1038,41 @@ function normalizeLokoStatusRow(s, { isNotStarted, isCompletedRun, fallbackDate,
   const rawDelayArr = toFiniteNumber(s?.delay_in_arrival ?? s?.delay_minutes ?? s?.delayMins ?? s?.delay);
   const rawDelayDep = toFiniteNumber(s?.delay_in_departure ?? s?.delay_minutes ?? s?.delayMins ?? s?.delay);
   const computedArrDelay = actualArrival
-    ? (rawDelayArr ?? computeEpochDelayMinutes(s?.sch_arrival_tm, s?.actual_arrival_tm) ?? (schArrTime ? computeValidDelayMinutes(schArrTime, actualArrival.time) : null))
+    ? (rawDelayArr ??
+        computeEpochDelayMinutes(s?.sch_arrival_tm, s?.actual_arrival_tm) ??
+        (schArrTime
+          ? computeDateAwareDelayMinutes(
+              { time: schArrTime, date: schArrDate },
+              actualArrival,
+              fallbackDate
+            )
+          : null))
     : (expectedArrival ? (rawDelayArr ?? computeEpochDelayMinutes(s?.sch_arrival_tm, s?.actual_arrival_tm)) : null);
   const computedDepDelay = actualDeparture
-    ? (rawDelayDep ?? computeEpochDelayMinutes(s?.sch_departure_tm, s?.actual_departure_tm) ?? (schDepTime ? computeValidDelayMinutes(schDepTime, actualDeparture.time) : null))
+    ? (rawDelayDep ??
+        computeEpochDelayMinutes(s?.sch_departure_tm, s?.actual_departure_tm) ??
+        (schDepTime
+          ? computeDateAwareDelayMinutes(
+              { time: schDepTime, date: schDepDate },
+              actualDeparture,
+              fallbackDate
+            )
+          : null))
     : (expectedDeparture ? (rawDelayDep ?? computeEpochDelayMinutes(s?.sch_departure_tm, s?.actual_departure_tm)) : null);
+
+  const explicitDay = toFiniteNumber(s?.journey_day ?? s?.day ?? s?.dayCount);
+  const inferredDay =
+    explicitDay !== null && explicitDay >= 1
+      ? Math.round(explicitDay)
+      : deriveJourneyDay(fallbackDate, schArrDate || schDepDate || actArrDate || actDepDate, 1);
 
   return {
     sno,
     station_code: code,
     station_name: toCleanString(s?.station_name ?? s?.stationName ?? s?.name ?? s?.stnName) || null,
+    journey_day: inferredDay,
     stops: toOptionalBool(s?.stops),
-    departed: rowDeparted,
+    departed: rowDeparted ?? (isBeforeCurrentStation ? true : null),
     is_current_station: rowIsCurrent,
     is_eta: isEtaSource,
     updated_at: toCleanString(s?.updated_at) || null,
@@ -1045,12 +1118,42 @@ export function normalizeLokoLiveStatus(payload, trainNumber = "", journeyDate =
     ? inner.route
     : [];
 
+  const curStnUpper = toCleanString(
+    inner.current_station ?? inner.curStn ?? inner.last_station
+  )?.toUpperCase() || null;
+  // Locate the authoritative current station index within rawStatusStations so
+  // already-passed stops (even when provider omits `departed: true`) preserve genuine actuals.
+  let rawCurrentIdx = -1;
+  if (!isNotStarted && rawStatusStations.length > 0) {
+    rawCurrentIdx = rawStatusStations.findIndex(
+      (row) => row && typeof row === "object" && row.curStn === true
+    );
+    if (rawCurrentIdx < 0 && curStnUpper) {
+      rawCurrentIdx = rawStatusStations.findIndex((row) => {
+        if (!row || typeof row !== "object") return false;
+        const c = toCleanString(row.station_code ?? row.stationCode ?? row.code ?? row.stnCode)?.toUpperCase();
+        return c ? areStationCodesEquivalent(c, curStnUpper) : false;
+      });
+    }
+    if (rawCurrentIdx < 0) {
+      // Fallback: last row explicitly marked departed=true
+      for (let i = rawStatusStations.length - 1; i >= 0; i -= 1) {
+        const row = rawStatusStations[i];
+        if (row && typeof row === "object" && toOptionalBool(row.departed) === true) {
+          rawCurrentIdx = i;
+          break;
+        }
+      }
+    }
+  }
+
   const stationEvents = rawStatusStations
     .map((s, idx) =>
       s && typeof s === "object"
         ? normalizeLokoStatusRow(s, {
             isNotStarted,
             isCompletedRun,
+            isBeforeCurrentStation: rawCurrentIdx >= 0 && idx < rawCurrentIdx,
             fallbackDate: resolvedStartDate,
             idx,
           })
@@ -1538,7 +1641,7 @@ export function buildUnifiedTrainIntelligence({
           station_code: ev.station_code || null,
           station_name: ev.station_name || ev.station_code || `Stop ${evIdx + 1}`,
           distance_km: ev.distance_km ?? null,
-          journey_day: 1,
+          journey_day: ev.journey_day || 1,
           scheduled_arrival: evIdx === 0 ? null : ev.scheduled_arrival?.time || null,
           scheduled_departure: evIdx === arr.length - 1 ? null : ev.scheduled_departure?.time || null,
           actual_arrival: evIdx === 0 ? null : ev.actual_arrival?.time || null,
@@ -1652,23 +1755,31 @@ export function buildUnifiedTrainIntelligence({
       toFiniteNumber(effectiveLiveRecord?.longitude);
   const hasCoords = isValidCoordinatePair(lat, lon) && !(lat === 0 && lon === 0);
 
-  // Match ordered Loko station_events sequentially (preserves repeated station visits & aliases)
+  // Match ordered Loko station_events sequentially (preserves repeated station visits, aliases & name fallback)
   const liveEvents = Array.isArray(effectiveLiveStatus?.station_events)
     ? effectiveLiveStatus.station_events
     : [];
   const liveByCodeQueue = new Map();
+  const liveByStrictNameQueue = new Map();
   liveEvents.forEach((ev, evIdx) => {
     const c = ev?.station_code;
-    if (!c) return;
-    for (const eq of getStationCodeEquivalents(c)) {
-      if (!liveByCodeQueue.has(eq)) liveByCodeQueue.set(eq, []);
-      liveByCodeQueue.get(eq).push({ ev, evIdx });
+    if (c) {
+      for (const eq of getStationCodeEquivalents(c)) {
+        if (!liveByCodeQueue.has(eq)) liveByCodeQueue.set(eq, []);
+        liveByCodeQueue.get(eq).push({ ev, evIdx });
+      }
+    }
+    const sn = normalizeStationNameStrict(ev?.station_name);
+    if (sn) {
+      if (!liveByStrictNameQueue.has(sn)) liveByStrictNameQueue.set(sn, []);
+      liveByStrictNameQueue.get(sn).push({ ev, evIdx });
     }
   });
   let lastLiveEvIdx = -1;
 
   const stations = orderedStops.map((s, idx) => {
     const codeUpper = toCleanString(s.station_code)?.toUpperCase() || null;
+    const strictName = normalizeStationNameStrict(s.station_name);
     const isOriginStop = s.is_origin || idx === 0;
     const isDestStop = s.is_destination || idx === orderedStops.length - 1;
     let liveStop = null;
@@ -1681,7 +1792,21 @@ export function buildUnifiedTrainIntelligence({
         liveStop = picked.ev;
         lastLiveEvIdx = picked.evIdx;
       }
-    } else if (!liveEvents.length && codeUpper) {
+    }
+    if (!liveStop && strictName && liveByStrictNameQueue.has(strictName)) {
+      const cands = liveByStrictNameQueue.get(strictName);
+      const picked =
+        cands.find((c) => {
+          if (c.evIdx <= lastLiveEvIdx) return false;
+          const evCode = toCleanString(c.ev?.station_code)?.toUpperCase();
+          return !codeUpper || !evCode || areStationCodesEquivalent(codeUpper, evCode);
+        }) || null;
+      if (picked) {
+        liveStop = picked.ev;
+        lastLiveEvIdx = picked.evIdx;
+      }
+    }
+    if (!liveStop && !liveEvents.length && codeUpper) {
       liveStop = effectiveLiveStatus?.station_timings?.[codeUpper] || null;
     }
 
@@ -1735,23 +1860,51 @@ export function buildUnifiedTrainIntelligence({
       : null;
 
     const arrDelayMins = arrActualObj
-      ? (liveStop?.delay_in_arrival ?? (schArrTime ? computeValidDelayMinutes(schArrTime, arrActualObj.time) : null))
+      ? (liveStop?.delay_in_arrival ??
+          (schArrTime
+            ? computeDateAwareDelayMinutes(
+                { time: schArrTime, date: schArrDate },
+                arrActualObj,
+                journeyDate
+              )
+            : null))
       : arrExpectedObj
-      ? (liveStop?.delay_in_arrival ?? (schArrTime ? computeValidDelayMinutes(schArrTime, arrExpectedObj.time) : null))
+      ? (liveStop?.delay_in_arrival ??
+          (schArrTime
+            ? computeDateAwareDelayMinutes(
+                { time: schArrTime, date: schArrDate },
+                arrExpectedObj,
+                journeyDate
+              )
+            : null))
       : null;
     const depDelayMins = depActualObj
-      ? (liveStop?.delay_in_departure ?? (schDepTime ? computeValidDelayMinutes(schDepTime, depActualObj.time) : null))
+      ? (liveStop?.delay_in_departure ??
+          (schDepTime
+            ? computeDateAwareDelayMinutes(
+                { time: schDepTime, date: schDepDate },
+                depActualObj,
+                journeyDate
+              )
+            : null))
       : depExpectedObj
-      ? (liveStop?.delay_in_departure ?? (schDepTime ? computeValidDelayMinutes(schDepTime, depExpectedObj.time) : null))
+      ? (liveStop?.delay_in_departure ??
+          (schDepTime
+            ? computeDateAwareDelayMinutes(
+                { time: schDepTime, date: schDepDate },
+                depExpectedObj,
+                journeyDate
+              )
+            : null))
       : null;
 
     const scheduledHaltMins =
       !isOriginStop && !isDestStop
-        ? computeHaltMinutes(schArrTime, schArrDate, schDepTime, schDepDate)
+        ? computeHaltMinutes(schArrTime, schArrDate, schDepTime, schDepDate, journeyDate)
         : null;
     const actualHaltMins =
       !isOriginStop && !isDestStop && arrActualObj?.time && depActualObj?.time
-        ? computeHaltMinutes(arrActualObj.time, arrActualObj.date, depActualObj.time, depActualObj.date)
+        ? computeHaltMinutes(arrActualObj.time, arrActualObj.date, depActualObj.time, depActualObj.date, journeyDate)
         : null;
 
     const rawStop = {
@@ -1824,18 +1977,14 @@ export function buildUnifiedTrainIntelligence({
     fallbackRouteData?.basic?.train_name ||
     "";
 
-  const curatedFromRecord =
-    liveRecord?.train_category &&
-    CURATED_PREMIUM_CATEGORIES.has(liveRecord.train_category)
-      ? liveRecord.train_category
-      : null;
-  const curatedFromFallback = mapLokoTypeId(
-    fallbackRouteData?.basic?.train_type || fallbackRouteData?.basic?.train_category
-  );
-  const category =
-    curatedFromRecord ||
-    (curatedFromFallback !== "Others" ? curatedFromFallback : null) ||
-    "Others";
+  const category = resolveTrainCategory({
+    trainName,
+    explicitCategory:
+      liveRecord?.train_category ||
+      fallbackRouteData?.basic?.train_category ||
+      fallbackRouteData?.basic?.train_type ||
+      null,
+  });
 
   const routeLabel =
     origin && destination
@@ -2101,7 +2250,8 @@ export function mergeNtesActualTimes(trainData, ntesData) {
     // only reject when BOTH exist and are chronologically conflicting (departure before arrival).
     const pairChronValid = areActualTimingsChronologicallyValid(
       mergedArrActual,
-      mergedDepActual
+      mergedDepActual,
+      trainData.journey_date
     );
     const finalArrActual = pairChronValid ? mergedArrActual : (lokoArrActual || null);
     const finalDepActual = pairChronValid ? mergedDepActual : (lokoDepActual || null);
@@ -2149,13 +2299,41 @@ export function mergeNtesActualTimes(trainData, ntesData) {
     const depSchedTime = st.departure?.scheduled?.time || null;
     const finalArrDelayMins = finalArrActual
       ? finalArrActual.source === "NTES"
-        ? (ntesSt.arrival?.delay_minutes ?? (arrSchedTime ? computeValidDelayMinutes(arrSchedTime, finalArrActual.time) : null))
-        : (st.arrival?.delay_minutes ?? (arrSchedTime ? computeValidDelayMinutes(arrSchedTime, finalArrActual.time) : null))
+        ? (ntesSt.arrival?.delay_minutes ??
+            (arrSchedTime
+              ? computeDateAwareDelayMinutes(
+                  st.arrival?.scheduled,
+                  finalArrActual,
+                  trainData.journey_date
+                )
+              : null))
+        : (st.arrival?.delay_minutes ??
+            (arrSchedTime
+              ? computeDateAwareDelayMinutes(
+                  st.arrival?.scheduled,
+                  finalArrActual,
+                  trainData.journey_date
+                )
+              : null))
       : null;
     const finalDepDelayMins = finalDepActual
       ? finalDepActual.source === "NTES"
-        ? (ntesSt.departure?.delay_minutes ?? (depSchedTime ? computeValidDelayMinutes(depSchedTime, finalDepActual.time) : null))
-        : (st.departure?.delay_minutes ?? (depSchedTime ? computeValidDelayMinutes(depSchedTime, finalDepActual.time) : null))
+        ? (ntesSt.departure?.delay_minutes ??
+            (depSchedTime
+              ? computeDateAwareDelayMinutes(
+                  st.departure?.scheduled,
+                  finalDepActual,
+                  trainData.journey_date
+                )
+              : null))
+        : (st.departure?.delay_minutes ??
+            (depSchedTime
+              ? computeDateAwareDelayMinutes(
+                  st.departure?.scheduled,
+                  finalDepActual,
+                  trainData.journey_date
+                )
+              : null))
       : null;
 
     const finalArrExpectedDelay = !finalArrActual && finalArrExpected
@@ -2167,7 +2345,13 @@ export function mergeNtesActualTimes(trainData, ntesData) {
 
     const actualHaltMins =
       pairComplete && !isOrigin && !isDest && finalArrActual?.time && finalDepActual?.time
-        ? computeHaltMinutes(finalArrActual.time, finalArrActual.date, finalDepActual.time, finalDepActual.date)
+        ? computeHaltMinutes(
+            finalArrActual.time,
+            finalArrActual.date,
+            finalDepActual.time,
+            finalDepActual.date,
+            trainData.journey_date
+          )
         : null;
 
     // Preserve Loko station_type, is_stopping, and scheduled times; fill missing platform from NTES
@@ -2461,5 +2645,309 @@ export function buildTimelineGroups(
     groupCount,
     groupedStationCount,
     departedIdx,
+  };
+}
+
+/**
+ * Mark any remaining PENDING actual timing states as UNRESOLVED after an
+ * upstream fetch completes, times out, or fails so skeletons never spin forever.
+ */
+export function finalizeUnresolvedStations(trainObj) {
+  if (!trainObj || !Array.isArray(trainObj.stations)) return trainObj;
+  let changed = false;
+  const updated = trainObj.stations.map((st) => {
+    if (st?.actual_timing_status !== "PENDING") return st;
+    changed = true;
+    return { ...st, actual_timing_status: "UNRESOLVED" };
+  });
+  return changed ? { ...trainObj, stations: updated } : trainObj;
+}
+
+/**
+ * Deterministic fingerprint of operational timings and current position
+ * so refreshes can honestly distinguish fresh updates from unchanged upstream data.
+ */
+export function computeTrainTimingsFingerprint(trainObj) {
+  if (!trainObj) return "";
+  const curCode = String(trainObj.current_position?.station_code || "").toUpperCase();
+  const nextCode = String(trainObj.upcoming_station?.station_code || "").toUpperCase();
+  const status = String(trainObj.journey_status || "").toUpperCase();
+  const delay = trainObj.delay_minutes ?? "";
+  const dist = trainObj.current_distance_km ?? "";
+  const stopParts = (Array.isArray(trainObj.stations) ? trainObj.stations : []).map((st) => {
+    const code = String(st?.station_code || "").toUpperCase();
+    const aa = st?.arrival?.actual?.time || "";
+    const da = st?.departure?.actual?.time || "";
+    const ad = st?.arrival?.actual?.date || "";
+    const dd = st?.departure?.actual?.date || "";
+    const pf = st?.platform || "";
+    const dep = st?.departed === true ? "1" : st?.departed === false ? "0" : "";
+    return `${code}:${aa}@${ad}|${da}@${dd}|${pf}|${dep}`;
+  });
+  return `${status}|${curCode}|${nextCode}|${delay}|${dist}|${stopParts.join(";")}`;
+}
+
+/**
+ * Non-destructively merge a fresh normalized Loko liveStatus into an existing
+ * train object (preserving repeated station order, aliases, midnight rollovers,
+ * and NEVER overwriting a valid recorded actual timing with null/missing/ETA).
+ */
+export function mergeLiveStatusActuals(trainData, liveStatus) {
+  if (!trainData || !liveStatus || !Array.isArray(trainData.stations)) {
+    return trainData;
+  }
+
+  const liveEvents = Array.isArray(liveStatus.station_events)
+    ? liveStatus.station_events
+    : [];
+  const liveByCodeQueue = new Map();
+  const liveByStrictNameQueue = new Map();
+  liveEvents.forEach((ev, evIdx) => {
+    const c = ev?.station_code;
+    if (c) {
+      for (const eq of getStationCodeEquivalents(c)) {
+        if (!liveByCodeQueue.has(eq)) liveByCodeQueue.set(eq, []);
+        liveByCodeQueue.get(eq).push({ ev, evIdx });
+      }
+    }
+    const sn = normalizeStationNameStrict(ev?.station_name);
+    if (sn) {
+      if (!liveByStrictNameQueue.has(sn)) liveByStrictNameQueue.set(sn, []);
+      liveByStrictNameQueue.get(sn).push({ ev, evIdx });
+    }
+  });
+
+  let lastLiveEvIdx = -1;
+  const totalStops = trainData.stations.length;
+  const mergedStations = trainData.stations.map((st, idx) => {
+    const codeUpper = toCleanString(st?.station_code)?.toUpperCase() || null;
+    const strictName = normalizeStationNameStrict(st?.station_name);
+    const isOrigin = Boolean(st?.is_origin) || idx === 0;
+    const isDest = Boolean(st?.is_destination) || idx === totalStops - 1;
+
+    let liveStop = null;
+    if (codeUpper && liveByCodeQueue.has(codeUpper)) {
+      const cands = liveByCodeQueue.get(codeUpper);
+      const picked = cands.find((c) => c.evIdx > lastLiveEvIdx) || null;
+      if (picked) {
+        liveStop = picked.ev;
+        lastLiveEvIdx = picked.evIdx;
+      }
+    }
+    if (!liveStop && strictName && liveByStrictNameQueue.has(strictName)) {
+      const cands = liveByStrictNameQueue.get(strictName);
+      const picked =
+        cands.find((c) => {
+          if (c.evIdx <= lastLiveEvIdx) return false;
+          const evCode = toCleanString(c.ev?.station_code)?.toUpperCase();
+          return !codeUpper || !evCode || areStationCodesEquivalent(codeUpper, evCode);
+        }) || null;
+      if (picked) {
+        liveStop = picked.ev;
+        lastLiveEvIdx = picked.evIdx;
+      }
+    }
+
+    if (!liveStop) return st;
+
+    const prevArrActual = isValidActualTimingBlock(st.arrival?.actual)
+      ? st.arrival.actual
+      : null;
+    const prevDepActual = isValidActualTimingBlock(st.departure?.actual)
+      ? st.departure.actual
+      : null;
+    const freshArrActual = !isOrigin && isValidActualTimingBlock(liveStop.actual_arrival)
+      ? liveStop.actual_arrival
+      : null;
+    const freshDepActual = !isDest && isValidActualTimingBlock(liveStop.actual_departure)
+      ? liveStop.actual_departure
+      : null;
+
+    // Never overwrite valid existing actuals with missing/ETA values
+    const mergedArrActual = freshArrActual || prevArrActual || null;
+    const mergedDepActual = freshDepActual || prevDepActual || null;
+    const arrRetainedUnconfirmed = Boolean(prevArrActual && !freshArrActual);
+    const depRetainedUnconfirmed = Boolean(prevDepActual && !freshDepActual);
+
+    const pairChronValid = areActualTimingsChronologicallyValid(
+      mergedArrActual,
+      mergedDepActual,
+      trainData.journey_date
+    );
+    const finalArrActual = pairChronValid ? mergedArrActual : (prevArrActual || null);
+    const finalDepActual = pairChronValid ? mergedDepActual : (prevDepActual || null);
+
+    const arrWithMeta = finalArrActual
+      ? arrRetainedUnconfirmed && finalArrActual === prevArrActual
+        ? { ...finalArrActual, retained_unconfirmed: true }
+        : { ...finalArrActual, retained_unconfirmed: false }
+      : null;
+    const depWithMeta = finalDepActual
+      ? depRetainedUnconfirmed && finalDepActual === prevDepActual
+        ? { ...finalDepActual, retained_unconfirmed: true }
+        : { ...finalDepActual, retained_unconfirmed: false }
+      : null;
+
+    const pairComplete = isAtomicActualPairComplete(
+      {
+        is_origin: isOrigin,
+        is_destination: isDest,
+        is_stopping: st.is_stopping,
+        station_type: st.station_type,
+        arrival: { actual: arrWithMeta },
+        departure: { actual: depWithMeta },
+      },
+      { isOrigin, isDest }
+    );
+    const hasAnyActual =
+      isValidActualTimingBlock(arrWithMeta) || isValidActualTimingBlock(depWithMeta);
+
+    const arrSched = st.arrival?.scheduled || liveStop.scheduled_arrival || null;
+    const depSched = st.departure?.scheduled || liveStop.scheduled_departure || null;
+    const arrDelayMins = arrWithMeta
+      ? (freshArrActual ? liveStop.delay_in_arrival : st.arrival?.delay_minutes) ??
+        (arrSched?.time
+          ? computeDateAwareDelayMinutes(arrSched, arrWithMeta, trainData.journey_date)
+          : null)
+      : null;
+    const depDelayMins = depWithMeta
+      ? (freshDepActual ? liveStop.delay_in_departure : st.departure?.delay_minutes) ??
+        (depSched?.time
+          ? computeDateAwareDelayMinutes(depSched, depWithMeta, trainData.journey_date)
+          : null)
+      : null;
+
+    const actualHaltMins =
+      pairComplete && !isOrigin && !isDest && arrWithMeta?.time && depWithMeta?.time
+        ? computeHaltMinutes(
+            arrWithMeta.time,
+            arrWithMeta.date,
+            depWithMeta.time,
+            depWithMeta.date,
+            trainData.journey_date
+          )
+        : null;
+
+    return {
+      ...st,
+      journey_day: st.journey_day || liveStop.journey_day || 1,
+      platform: liveStop.platform || st.platform || null,
+      departed: liveStop.departed ?? st.departed ?? null,
+      halt_minutes: actualHaltMins ?? st.halt_minutes ?? null,
+      halt_is_actual: actualHaltMins !== null,
+      actual_timing_status: pairComplete
+        ? "COMPLETE"
+        : hasAnyActual
+        ? "PARTIAL"
+        : st.actual_timing_status || "UNRESOLVED",
+      arrival: {
+        ...st.arrival,
+        scheduled: arrSched,
+        actual: arrWithMeta,
+        expected: arrWithMeta ? null : (liveStop.expected_arrival || st.arrival?.expected || null),
+        delay_minutes: arrDelayMins,
+        delay: formatDelayLabel(arrDelayMins),
+        expected_delay_minutes: !arrWithMeta
+          ? (liveStop.expected_arrival ? liveStop.delay_in_arrival : st.arrival?.expected_delay_minutes ?? null)
+          : null,
+      },
+      departure: {
+        ...st.departure,
+        scheduled: depSched,
+        actual: depWithMeta,
+        expected: depWithMeta ? null : (liveStop.expected_departure || st.departure?.expected || null),
+        delay_minutes: depDelayMins,
+        delay: formatDelayLabel(depDelayMins),
+        expected_delay_minutes: !depWithMeta
+          ? (liveStop.expected_departure ? liveStop.delay_in_departure : st.departure?.expected_delay_minutes ?? null)
+          : null,
+      },
+    };
+  });
+
+  const nextCurCode =
+    liveStatus.current_station_code || trainData.current_position?.station_code || null;
+  const nextUpCode =
+    liveStatus.next_station_code || trainData.upcoming_station?.station_code || null;
+  const nextStatus =
+    liveStatus.journey_status || trainData.journey_status || "SCHEDULED";
+  const currentIdx = findRouteValidatedStationIndex(mergedStations, {
+    currentCode: nextCurCode,
+    currentName: liveStatus.current_station_name || trainData.current_position?.station_name,
+    nextCode: nextUpCode,
+    currentDistanceKm: liveStatus.current_distance_km ?? trainData.current_distance_km,
+  });
+  const currentStop = currentIdx >= 0 ? mergedStations[currentIdx] : null;
+  const nextStop =
+    currentIdx >= 0 && nextUpCode
+      ? mergedStations.find(
+          (s, i) =>
+            i > currentIdx &&
+            areStationCodesEquivalent(s?.station_code, nextUpCode)
+        ) || resolveStationStop(mergedStations, nextUpCode)
+      : resolveStationStop(mergedStations, nextUpCode);
+
+  const nextDelay =
+    typeof liveStatus.delay_minutes === "number"
+      ? liveStatus.delay_minutes
+      : trainData.delay_minutes;
+  const nextCovered =
+    typeof liveStatus.current_distance_km === "number"
+      ? trainData.total_distance_km
+        ? Math.max(0, Math.min(trainData.total_distance_km, Math.round(liveStatus.current_distance_km)))
+        : Math.max(0, Math.round(liveStatus.current_distance_km))
+      : trainData.current_distance_km;
+  const nextProgressPct =
+    trainData.total_distance_km > 0 && typeof nextCovered === "number"
+      ? Math.max(0, Math.min(100, Math.round((nextCovered / trainData.total_distance_km) * 100)))
+      : trainData.progress_percentage;
+
+  const finalStations =
+    trainData.data_mode !== "HISTORICAL" && nextStatus === "RUNNING"
+      ? populateUpcomingStationEstimates(mergedStations, {
+          journeyDate: trainData.journey_date || liveStatus.journey_date || null,
+          journeyStatus: nextStatus,
+          currentStationIdx: currentIdx,
+          observedDelayMinutes: nextDelay,
+        })
+      : mergedStations;
+
+  return {
+    ...trainData,
+    journey_status: nextStatus,
+    delay_minutes: nextDelay,
+    speed_kmph:
+      typeof liveStatus.speed === "number" ? liveStatus.speed : trainData.speed_kmph,
+    bearing:
+      typeof liveStatus.bearing === "number" ? liveStatus.bearing : trainData.bearing,
+    current_distance_km: nextCovered,
+    progress_percentage: nextProgressPct,
+    current_position:
+      currentStop || nextCurCode
+        ? {
+            station_code: currentStop?.station_code || nextCurCode,
+            station_name:
+              currentStop?.station_name ||
+              liveStatus.current_station_name ||
+              trainData.current_position?.station_name ||
+              nextCurCode,
+            updated_at:
+              liveStatus.source_updated_at ||
+              trainData.current_position?.updated_at ||
+              null,
+          }
+        : trainData.current_position,
+    upcoming_station:
+      nextStop || nextUpCode
+        ? {
+            station_code: nextStop?.station_code || nextUpCode,
+            station_name:
+              nextStop?.station_name ||
+              liveStatus.next_station_name ||
+              trainData.upcoming_station?.station_name ||
+              nextUpCode,
+          }
+        : trainData.upcoming_station,
+    stations: finalStations,
   };
 }

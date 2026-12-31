@@ -318,17 +318,42 @@ def get_train_matched_route_geometry(
         get_persisted_catalogue_route_geometry,
     )
 
+    catalogue_fallback: dict[str, Any] | None = None
+
     persisted = get_persisted_catalogue_route_geometry(db, train_number)
     if persisted is not None:
         persisted["journey_date"] = journey_date
-        return persisted
+        if persisted.get("geometry_available"):
+            return persisted
+        catalogue_fallback = persisted
+    else:
+        computed = compute_and_persist_catalogue_route_geometry(
+            db, train_number, commit=True
+        )
+        if computed is not None:
+            computed["journey_date"] = journey_date
+            if computed.get("geometry_available"):
+                return computed
+            catalogue_fallback = computed
 
-    computed = compute_and_persist_catalogue_route_geometry(
-        db, train_number, commit=True
-    )
-    if computed is not None:
-        computed["journey_date"] = journey_date
-        return computed
+    def _unavailable(
+        *,
+        total_stops: int = 0,
+        located_stops: int = 0,
+    ) -> dict[str, Any]:
+        if catalogue_fallback is not None:
+            return catalogue_fallback
+        return {
+            "train_number": train_number,
+            "journey_date": journey_date,
+            "total_stops": total_stops,
+            "located_stops": located_stops,
+            "matched_segments": 0,
+            "incomplete_coverage": True,
+            "geometry_available": False,
+            "geometry_source": "UNAVAILABLE",
+            "geometry": None,
+        }
 
     target_journey_id = db.execute(
         text(
@@ -346,17 +371,7 @@ def get_train_matched_route_geometry(
     ).scalar_one_or_none()
 
     if target_journey_id is None:
-        return {
-            "train_number": train_number,
-            "journey_date": journey_date,
-            "total_stops": 0,
-            "located_stops": 0,
-            "matched_segments": 0,
-            "incomplete_coverage": True,
-            "geometry_available": False,
-            "geometry_source": "UNAVAILABLE",
-            "geometry": None,
-        }
+        return _unavailable()
 
     stop_rows = db.execute(
         text(
@@ -376,17 +391,7 @@ def get_train_matched_route_geometry(
     located_stops = len(located)
 
     if located_stops < 2:
-        return {
-            "train_number": train_number,
-            "journey_date": journey_date,
-            "total_stops": total_stops,
-            "located_stops": located_stops,
-            "matched_segments": 0,
-            "incomplete_coverage": True,
-            "geometry_available": False,
-            "geometry_source": "UNAVAILABLE",
-            "geometry": None,
-        }
+        return _unavailable(total_stops=total_stops, located_stops=located_stops)
 
     candidate_rows = db.execute(
         text(
@@ -433,17 +438,7 @@ def get_train_matched_route_geometry(
     ).all()
 
     if not candidate_rows:
-        return {
-            "train_number": train_number,
-            "journey_date": journey_date,
-            "total_stops": total_stops,
-            "located_stops": located_stops,
-            "matched_segments": 0,
-            "incomplete_coverage": True,
-            "geometry_available": False,
-            "geometry_source": "UNAVAILABLE",
-            "geometry": None,
-        }
+        return _unavailable(total_stops=total_stops, located_stops=located_stops)
 
     def _snap(lon: float, lat: float) -> tuple[float, float]:
         return (round(lon, 4), round(lat, 4))
@@ -570,17 +565,7 @@ def get_train_matched_route_geometry(
                 cur = prev
 
     if not used_ids:
-        return {
-            "train_number": train_number,
-            "journey_date": journey_date,
-            "total_stops": total_stops,
-            "located_stops": located_stops,
-            "matched_segments": 0,
-            "incomplete_coverage": True,
-            "geometry_available": False,
-            "geometry_source": "UNAVAILABLE",
-            "geometry": None,
-        }
+        return _unavailable(total_stops=total_stops, located_stops=located_stops)
 
     geojson_str = db.execute(
         text(
@@ -596,17 +581,7 @@ def get_train_matched_route_geometry(
     ).scalar_one_or_none()
 
     if not geojson_str:
-        return {
-            "train_number": train_number,
-            "journey_date": journey_date,
-            "total_stops": total_stops,
-            "located_stops": located_stops,
-            "matched_segments": 0,
-            "incomplete_coverage": True,
-            "geometry_available": False,
-            "geometry_source": "UNAVAILABLE",
-            "geometry": None,
-        }
+        return _unavailable(total_stops=total_stops, located_stops=located_stops)
 
     geojson = json.loads(geojson_str)
     incomplete = located_stops < total_stops or covered_hops < total_hops

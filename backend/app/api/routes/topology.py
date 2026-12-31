@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.http_cache import json_response_with_cache
 from app.core.security import require_admin_key
 from app.services.fleet_scheduler_service import (
     get_fleet_scheduler_summary,
@@ -97,13 +98,25 @@ def execute_vande_bharat_dry_run_queue(
 
 
 @coverage_router.get("/summary")
-def network_coverage_summary(db: Session = Depends(get_db)):
-    return {"success": True, "data": get_network_coverage_summary(db)}
+def network_coverage_summary(request: Request, db: Session = Depends(get_db)):
+    return json_response_with_cache(
+        {"success": True, "data": get_network_coverage_summary(db)},
+        request=request,
+        max_age=300,
+        s_maxage=3600,
+        stale_while_revalidate=3600,
+    )
 
 
 @router.get("/summary")
-def topology_summary(db: Session = Depends(get_db)):
-    return {"success": True, "data": get_topology_summary(db)}
+def topology_summary(request: Request, db: Session = Depends(get_db)):
+    return json_response_with_cache(
+        {"success": True, "data": get_topology_summary(db)},
+        request=request,
+        max_age=300,
+        s_maxage=3600,
+        stale_while_revalidate=3600,
+    )
 
 
 @router.get("/nodes")
