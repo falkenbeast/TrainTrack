@@ -458,6 +458,10 @@ export default function TrainMap({
   const activeCategorySet = new Set(activeCategoryList);
   const selectedTrainCls = selectedTrain
     ? resolveTrainClassification({
+        verifiedEntry:
+          selectedTrain.category && selectedTrain.category !== "Others"
+            ? { category: selectedTrain.category }
+            : null,
         trainName: selectedTrain.train_name,
         explicitCategory: selectedTrain.category,
       })
@@ -1371,6 +1375,12 @@ export default function TrainMap({
         const tn = String(t.train_number || "").trim();
         const isSel = selectedNumber && tn === selectedNumber;
         const cls = resolveTrainClassification({
+          verifiedEntry:
+            t.enrichment_status === "RESOLVED" && t.train_category
+              ? { category: t.train_category }
+              : isSel && selectedTrain?.category && selectedTrain.category !== "Others"
+              ? { category: selectedTrain.category }
+              : null,
           trainName: t.train_name || (isSel ? selectedTrain?.train_name : ""),
           explicitCategory: t.train_category || (isSel ? selectedTrain?.category : null),
         });

@@ -45,15 +45,83 @@ from app.services.train_classification_service import (
     classify_train_by_name,
 )
 
-CLASSIFICATION_VERSION = "2027.01.1"
+CLASSIFICATION_VERSION = "2027.01.2"
 DATA_DIR = BACKEND_ROOT / "data"
 FRONTEND_OVERLAY_PATH = REPO_ROOT / "frontend" / "src" / "data" / "verifiedRegistryOverlay.json"
 REGISTRY_PATH = DATA_DIR / "train_classification_registry.json"
 GOLD_PATH = DATA_DIR / "validation_classification_gold.json"
+AUDIT_LEDGER_PATH = DATA_DIR / "live_train_audit_ledger.json"
+SUPPLEMENTAL_PATH = DATA_DIR / "verified_supplemental_evidence.json"
+
+
+def derive_service_type(train_name: str, display_category: str | None) -> str | None:
+    """Preserve original official Indian Railways service identity separately from the 9-color display category."""
+    if not display_category:
+        return None
+    low = (train_name or "").lower()
+    if "vande bharat sleeper" in low:
+        return "Vande Bharat Sleeper"
+    if "garib rath" in low:
+        return "Garib Rath Express"
+    if "humsafar" in low:
+        return "Humsafar Express"
+    if "amrit bharat" in low or "amritbharat" in low:
+        return "Amrit Bharat Express"
+    if "tejas rajdhani" in low:
+        return "Tejas Rajdhani Express"
+    if "double decker" in low or " dd " in f" {low} ":
+        return "Double Decker Superfast Express" if display_category == "Superfast Express" else "Double Decker"
+    if "ac local" in low:
+        return "Suburban EMU AC Local"
+    if "suburban" in low or "local" in low or " emu" in low:
+        return "Suburban EMU Local"
+    if "memu" in low:
+        return "MEMU"
+    if "demu" in low or " dmu" in low:
+        return "DEMU"
+    if "passenger" in low or " pass" in low or "pgr" in low:
+        return "Passenger"
+    if "sf spl" in low:
+        return "Superfast Special"
+    if "special" in low or " spl" in low:
+        return "Special"
+    if "mail" in low:
+        return "Mail/Express"
+    return {
+        "Vande Bharat": "Vande Bharat Express",
+        "Rajdhani": "Rajdhani Express",
+        "Shatabdi": "Shatabdi Express",
+        "Jan Shatabdi": "Jan Shatabdi Express",
+        "Duronto": "Duronto Express",
+        "Sampark Kranti": "Sampark Kranti Express",
+        "Superfast Express": "Superfast Express",
+        "Express": "Express",
+        "Others": "Other Service",
+    }.get(display_category, display_category)
 
 SCRATCH_DIR = Path(
     r"C:\Users\arsha\.gemini\antigravity\brain\917c2679-0a49-4649-9c05-9e5623fe3dc3\scratch"
 )
+DATAMEET_TRAINS_PATH = SCRATCH_DIR / "datameet_trains.json"
+
+_STOP_WORDS = {
+    "express", "exp", "sf", "superfast", "super", "fast", "mail", "special",
+    "spl", "jn", "junction", "terminal", "terminus", "central", "cantt", "city",
+    "new", "old", "the", "and", "via", "weekly", "daily", "bi", "tri", "ac",
+}
+
+
+def names_corroborate(name_a: str, name_b: str) -> bool:
+    """
+    Confirm two train names refer to the same Indian Railways service
+    (protects against renumbered trains like 12461 Mandore -> Vande Bharat).
+    """
+    import re
+    tok_a = {w for w in re.findall(r"[a-z]{3,}", (name_a or "").lower()) if w not in _STOP_WORDS}
+    tok_b = {w for w in re.findall(r"[a-z]{3,}", (name_b or "").lower()) if w not in _STOP_WORDS}
+    if not tok_a or not tok_b:
+        return False
+    return len(tok_a & tok_b) >= 1
 
 # Official category-specific TAG_2026 PDFs whose document identity independently
 # defines one of TrainTrack's 6 named premium categories.
@@ -128,6 +196,20 @@ def build_registry() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         if str(r.get("new_confidence") or "").upper() == "DISCONTINUED"
         or str(r.get("service_status") or "").upper() == "DISCONTINUED"
     }
+
+    # Load open DataMeet Indian Railways trains.json (CC-BY-4.0) for independent
+    # type corroboration (`SF`, `GR`) — strictly guarded by name corroboration
+    # so stale/renumbered entries can never overwrite modern 2026 identities.
+    dm_raw = load_json(DATAMEET_TRAINS_PATH, {"features": []})
+    datameet: dict[str, dict[str, Any]] = {}
+    for feat in dm_raw.get("features", []):
+        props = feat.get("properties") or {}
+        d_tn = clean_str(props.get("number"))
+        if d_tn:
+            datameet[d_tn] = props
+
+    supplemental_raw = load_json(SUPPLEMENTAL_PATH, {"records": {}})
+    supplemental: dict[str, dict[str, Any]] = supplemental_raw.get("records", {}) if isinstance(supplemental_raw, dict) else {}
 
     # Extract unique active live trains (tracking multi-day dayOffset instances separately)
     live_instances_by_tn: dict[str, list[dict[str, Any]]] = {}
@@ -337,6 +419,30 @@ def build_registry() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             if in_live and not in_backend:
                 resolved_from_previously_unmatched += 1
 
+        # Priority 5b: Independently verified supplemental open GTFS & public timetable evidence
+        elif tn in supplemental:
+            sup = supplemental[tn]
+            cat = sup["display_category"]
+            entry = {
+                "train_number": tn,
+                "service_identity": tn,
+                "train_name": sup["train_name"],
+                "service_type": sup["service_type"],
+                "display_category": cat,
+                "category": cat,
+                "category_id": _CONFIG_BY_NAME[cat]["category_id"],
+                "evidence_source": sup["evidence_source"],
+                "evidence_reference": sup["evidence_reference"],
+                "verification_status": "VERIFIED",
+                "confidence": "HIGH",
+                "last_verified_at": now_iso,
+                "classification_version": CLASSIFICATION_VERSION,
+                "source_station_name": None,
+                "destination_station_name": sup.get("headsign") or None,
+            }
+            if in_live and not in_backend:
+                resolved_from_previously_unmatched += 1
+
         # Priority 6: Unreachable live-feed train — explicitly UNVERIFIED (NEVER dumped to Others!)
         elif in_live:
             unverified_live.append(tn)
@@ -359,6 +465,56 @@ def build_registry() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         if entry is None:
             continue
 
+        # Independent DataMeet type corroboration (strictly name-corroborated):
+        # 1) Upgrades Express -> Superfast Express when Indian Railways omitted
+        #    "Superfast" from the display name (e.g., Vidarbha, Shaan-e-Bhopal, Rewanchal).
+        # 2) Upgrades Garib Rath trains from Others -> Express when "Express" was omitted.
+        dm_p = datameet.get(tn)
+        if (
+            dm_p
+            and entry["category"] is not None
+            and entry["evidence_source"] not in ("INDEPENDENT_WEB_AND_TAG_2026", *TRUSTED_CATEGORY_PDF_MAP.keys())
+            and names_corroborate(entry["train_name"], clean_str(dm_p.get("name")))
+        ):
+            dm_type = clean_str(dm_p.get("type"))
+            if dm_type == "SF" and entry["category"] == "Express":
+                conflicts.append(
+                    {
+                        "train_number": tn,
+                        "chosen": "Superfast Express",
+                        "rejected": "Express",
+                        "reason": f"Name-corroborated DataMeet type='SF' ({entry['train_name']})",
+                        "in_live_feed": in_live,
+                    }
+                )
+                entry["category"] = "Superfast Express"
+                entry["category_id"] = _CONFIG_BY_NAME["Superfast Express"]["category_id"]
+                entry["evidence_source"] = "DATAMEET_VERIFIED_SF_TYPE"
+                entry["evidence_reference"] = f"datameet/railways/trains.json (number={tn}, type=SF)"
+                entry["verification_status"] = "CONFLICT_RESOLVED"
+                entry["confidence"] = "HIGH"
+            elif dm_type == "GR" and entry["category"] == "Others" and "garib rath" in entry["train_name"].lower():
+                conflicts.append(
+                    {
+                        "train_number": tn,
+                        "chosen": "Express",
+                        "rejected": "Others",
+                        "reason": f"Name-corroborated Garib Rath AC Express (type='GR', {entry['train_name']})",
+                        "in_live_feed": in_live,
+                    }
+                )
+                entry["category"] = "Express"
+                entry["category_id"] = _CONFIG_BY_NAME["Express"]["category_id"]
+                entry["evidence_source"] = "DATAMEET_VERIFIED_GARIB_RATH"
+                entry["evidence_reference"] = f"datameet/railways/trains.json (number={tn}, type=GR)"
+                entry["verification_status"] = "CONFLICT_RESOLVED"
+                entry["confidence"] = "HIGH"
+
+        # Ensure service_type & display_category are always populated cleanly
+        entry["display_category"] = entry.get("category")
+        if not entry.get("service_type"):
+            entry["service_type"] = derive_service_type(entry.get("train_name") or "", entry.get("category"))
+
         registry_records[tn] = entry
 
         # Include in compact frontend overlay ONLY when:
@@ -369,6 +525,8 @@ def build_registry() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             if needs_overlay:
                 frontend_overlay[tn] = {
                     "category": entry["category"],
+                    "display_category": entry["display_category"],
+                    "service_type": entry["service_type"],
                     "category_id": entry["category_id"],
                     "train_name": entry["train_name"],
                     "source_station_name": entry["source_station_name"] or "",
@@ -530,11 +688,59 @@ def build_registry() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "records": gold_items,
     }
 
-    return registry_payload, frontend_overlay, gold_payload
+    # Build complete per-train audit ledger covering ALL 1,767 unique live trains
+    ledger_items: list[dict[str, Any]] = []
+    discrepancy_count = 0
+    for tn in sorted(live_tns):
+        rec = registry_records[tn]
+        be = cat_map.get(tn) or {}
+        dm_p = datameet.get(tn) or {}
+        instances = live_instances_by_tn[tn]
+        prev_cat = clean_str(be.get("category")) or None
+        final_cat = rec.get("category")
+        discrepancy = None
+        if prev_cat is None and final_cat is not None:
+            discrepancy = "PREVIOUSLY_MISSING_NOW_RESOLVED"
+        elif prev_cat is not None and final_cat is not None and prev_cat != final_cat:
+            discrepancy = f"RECLASSIFIED:{prev_cat}->{final_cat}"
+        elif final_cat is None:
+            discrepancy = "UNVERIFIED_EXTERNAL_RATE_LIMIT"
+        if discrepancy:
+            discrepancy_count += 1
+        ledger_items.append(
+            {
+                "train_number": tn,
+                "instance_count": len(instances),
+                "day_offsets": sorted({i["day_offset"] for i in instances}),
+                "official_service_name": rec.get("train_name") or "",
+                "origin": rec.get("source_station_name"),
+                "destination": rec.get("destination_station_name"),
+                "previous_backend_category": prev_cat,
+                "registry_category": final_cat,
+                "display_category": rec.get("display_category"),
+                "service_type": rec.get("service_type"),
+                "datameet_type": clean_str(dm_p.get("type")) or None,
+                "evidence_source": rec.get("evidence_source"),
+                "evidence_reference": rec.get("evidence_reference"),
+                "verification_status": rec.get("verification_status"),
+                "discrepancy": discrepancy,
+            }
+        )
+
+    ledger_payload = {
+        "audit_version": CLASSIFICATION_VERSION,
+        "generated_at": now_iso,
+        "total_unique_live_trains": len(ledger_items),
+        "total_discrepancy_rows": discrepancy_count,
+        "discrepancy_counts": dict(Counter(x["discrepancy"] for x in ledger_items if x["discrepancy"]).most_common()),
+        "records": ledger_items,
+    }
+
+    return registry_payload, frontend_overlay, gold_payload, ledger_payload
 
 
 def main() -> None:
-    registry, overlay, gold = build_registry()
+    registry, overlay, gold, ledger = build_registry()
     REGISTRY_PATH.write_text(json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
     FRONTEND_OVERLAY_PATH.parent.mkdir(parents=True, exist_ok=True)
     FRONTEND_OVERLAY_PATH.write_text(
@@ -542,10 +748,13 @@ def main() -> None:
         encoding="utf-8",
     )
     GOLD_PATH.write_text(json.dumps(gold, ensure_ascii=False, indent=2), encoding="utf-8")
+    AUDIT_LEDGER_PATH.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("=== REGISTRY SUMMARY ===")
     print(json.dumps(registry["summary"], indent=2))
     print(f"\nFRONTEND OVERLAY ENTRIES: {len(overlay)} ({FRONTEND_OVERLAY_PATH.stat().st_size} bytes)")
+    print(f"AUDIT LEDGER LIVE TRAINS: {ledger['total_unique_live_trains']} (discrepancies={ledger['total_discrepancy_rows']})")
+    print("LEDGER DISCREPANCY BREAKDOWN:", ledger["discrepancy_counts"])
     print(f"GOLD VALIDATION RECORDS: {gold['total_records']}")
     print("GOLD CATEGORIES:", gold["category_counts"])
     print("GOLD STRATA:", gold["strata_counts"])

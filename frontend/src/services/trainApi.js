@@ -3,7 +3,7 @@ import { searchLokoTrains } from "./lokoApiService";
 import { normalizeLokoTrainSearch } from "../utils/lokoNormalizer";
 import { resolveTrainCategory } from "../utils/trainColors";
 
-const CATEGORY_MAP_STORAGE_KEY = "tt_verified_cat_map_v3";
+const CATEGORY_MAP_STORAGE_KEY = "tt_verified_cat_map_v4";
 const CATEGORY_MAP_TTL_MS = 24 * 60 * 60 * 1000;
 
 let verifiedCategoryMapCache = null;

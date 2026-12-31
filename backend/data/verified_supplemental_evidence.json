@@ -1,0 +1,2677 @@
+{
+  "version": "2027.01.2",
+  "count": 302,
+  "records": {
+    "02563": {
+      "train_number": "02563",
+      "train_name": "BJU NDLS SPL",
+      "service_type": "Special",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=02563)",
+      "headsign": null
+    },
+    "02564": {
+      "train_number": "02564",
+      "train_name": "NDLS BJU SPL",
+      "service_type": "Special",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=02564)",
+      "headsign": null
+    },
+    "02569": {
+      "train_number": "02569",
+      "train_name": "DBG NDLS SPL",
+      "service_type": "Special",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=02569)",
+      "headsign": null
+    },
+    "02570": {
+      "train_number": "02570",
+      "train_name": "NDLS DBG SF SPL",
+      "service_type": "Superfast Special",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=02570)",
+      "headsign": null
+    },
+    "06027": {
+      "train_number": "06027",
+      "train_name": "MAS PTJ SPECIAL",
+      "service_type": "Special",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=06027)",
+      "headsign": null
+    },
+    "11032": {
+      "train_number": "11032",
+      "train_name": "PNVL AMRITBHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=11032)",
+      "headsign": null
+    },
+    "11204": {
+      "train_number": "11204",
+      "train_name": "MAO NGP EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=11204)",
+      "headsign": null
+    },
+    "11420": {
+      "train_number": "11420",
+      "train_name": "KOP-PUNE EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=11420)",
+      "headsign": null
+    },
+    "11631": {
+      "train_number": "11631",
+      "train_name": "BPL DHN EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=11631)",
+      "headsign": null
+    },
+    "11665": {
+      "train_number": "11665",
+      "train_name": "RKMP- AGARTALA EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=11665)",
+      "headsign": null
+    },
+    "13037": {
+      "train_number": "13037",
+      "train_name": "KUMBHA EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=13037)",
+      "headsign": null
+    },
+    "13042": {
+      "train_number": "13042",
+      "train_name": "HIMGIRI EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=13042)",
+      "headsign": null
+    },
+    "13048": {
+      "train_number": "13048",
+      "train_name": "VIBHUTI EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=13048)",
+      "headsign": null
+    },
+    "13065": {
+      "train_number": "13065",
+      "train_name": "AMRIT BHARAT EXP",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=13065)",
+      "headsign": null
+    },
+    "14022": {
+      "train_number": "14022",
+      "train_name": "ANVT PRR EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=14022)",
+      "headsign": null
+    },
+    "14121": {
+      "train_number": "14121",
+      "train_name": "AMRIT BHARAT EXP",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=14121)",
+      "headsign": null
+    },
+    "14623": {
+      "train_number": "14623",
+      "train_name": "S G VARNASI EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=14623)",
+      "headsign": null
+    },
+    "14670": {
+      "train_number": "14670",
+      "train_name": "JAT-CNB EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=14670)",
+      "headsign": null
+    },
+    "15095": {
+      "train_number": "15095",
+      "train_name": "AMRIT BHARAT EXP",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15095)",
+      "headsign": null
+    },
+    "15137": {
+      "train_number": "15137",
+      "train_name": "BUDH PURNIMA EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15137)",
+      "headsign": null
+    },
+    "15138": {
+      "train_number": "15138",
+      "train_name": "BUDHPURNIMA EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15138)",
+      "headsign": null
+    },
+    "15304": {
+      "train_number": "15304",
+      "train_name": "INTERCITY EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15304)",
+      "headsign": null
+    },
+    "15607": {
+      "train_number": "15607",
+      "train_name": "ARONAI EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15607)",
+      "headsign": null
+    },
+    "15608": {
+      "train_number": "15608",
+      "train_name": "SCL TVC EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15608)",
+      "headsign": null
+    },
+    "15628": {
+      "train_number": "15628",
+      "train_name": "SCL CBE EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15628)",
+      "headsign": null
+    },
+    "15649": {
+      "train_number": "15649",
+      "train_name": "AGTL NNGE EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15649)",
+      "headsign": null
+    },
+    "15650": {
+      "train_number": "15650",
+      "train_name": "NNGE AGTL EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15650)",
+      "headsign": null
+    },
+    "15660": {
+      "train_number": "15660",
+      "train_name": "AGTL LTT AC EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15660)",
+      "headsign": null
+    },
+    "15673": {
+      "train_number": "15673",
+      "train_name": "KYQ AMRITBHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15673)",
+      "headsign": null
+    },
+    "15675": {
+      "train_number": "15675",
+      "train_name": "NJP GHY IC EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15675)",
+      "headsign": null
+    },
+    "15676": {
+      "train_number": "15676",
+      "train_name": "GHY NJP IC EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=15676)",
+      "headsign": null
+    },
+    "16223": {
+      "train_number": "16223",
+      "train_name": "SMVB RDP EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=16223)",
+      "headsign": null
+    },
+    "16357": {
+      "train_number": "16357",
+      "train_name": "CHZ AMRIT BHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=16357)",
+      "headsign": null
+    },
+    "16364": {
+      "train_number": "16364",
+      "train_name": "VLNK ERS EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=16364)",
+      "headsign": null
+    },
+    "16523": {
+      "train_number": "16523",
+      "train_name": "SMVB BLGT EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=16523)",
+      "headsign": null
+    },
+    "16707": {
+      "train_number": "16707",
+      "train_name": "MAJN TEN EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=16707)",
+      "headsign": null
+    },
+    "17048": {
+      "train_number": "17048",
+      "train_name": "TCNR CHZ EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17048)",
+      "headsign": null
+    },
+    "17053": {
+      "train_number": "17053",
+      "train_name": "CHZ AKP EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17053)",
+      "headsign": null
+    },
+    "17069": {
+      "train_number": "17069",
+      "train_name": "HYB CAPE EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17069)",
+      "headsign": null
+    },
+    "17071": {
+      "train_number": "17071",
+      "train_name": "HYB BGM EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17071)",
+      "headsign": null
+    },
+    "17292": {
+      "train_number": "17292",
+      "train_name": "TNM NS EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17292)",
+      "headsign": null
+    },
+    "17364": {
+      "train_number": "17364",
+      "train_name": "YNRK UBL EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17364)",
+      "headsign": null
+    },
+    "17434": {
+      "train_number": "17434",
+      "train_name": "RXL TPTY EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17434)",
+      "headsign": null
+    },
+    "17443": {
+      "train_number": "17443",
+      "train_name": "TPTY CHZ EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=17443)",
+      "headsign": null
+    },
+    "18017": {
+      "train_number": "18017",
+      "train_name": "VZR PURI EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18017)",
+      "headsign": null
+    },
+    "18063": {
+      "train_number": "18063",
+      "train_name": "SRC YNK  AC EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18063)",
+      "headsign": null
+    },
+    "18262": {
+      "train_number": "18262",
+      "train_name": "YNK BSP EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18262)",
+      "headsign": null
+    },
+    "18403": {
+      "train_number": "18403",
+      "train_name": "BBS DHN EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18403)",
+      "headsign": null
+    },
+    "18404": {
+      "train_number": "18404",
+      "train_name": "DHN BBS EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18404)",
+      "headsign": null
+    },
+    "18407": {
+      "train_number": "18407",
+      "train_name": "PURI KORAPUT EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18407)",
+      "headsign": null
+    },
+    "18506": {
+      "train_number": "18506",
+      "train_name": "TPTY VSKP EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18506)",
+      "headsign": null
+    },
+    "18515": {
+      "train_number": "18515",
+      "train_name": "VSKP KRDL EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18515)",
+      "headsign": null
+    },
+    "18516": {
+      "train_number": "18516",
+      "train_name": "KRDL VSKP EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18516)",
+      "headsign": null
+    },
+    "18521": {
+      "train_number": "18521",
+      "train_name": "TIRUMALA EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18521)",
+      "headsign": null
+    },
+    "18522": {
+      "train_number": "18522",
+      "train_name": "TIRUMALA EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18522)",
+      "headsign": null
+    },
+    "18524": {
+      "train_number": "18524",
+      "train_name": "BNRS VSKP EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18524)",
+      "headsign": null
+    },
+    "18641": {
+      "train_number": "18641",
+      "train_name": "HTE DURG EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=18641)",
+      "headsign": null
+    },
+    "19058": {
+      "train_number": "19058",
+      "train_name": "MAJN SURAT EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19058)",
+      "headsign": null
+    },
+    "19403": {
+      "train_number": "19403",
+      "train_name": "BHUJ DLI EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19403)",
+      "headsign": null
+    },
+    "19404": {
+      "train_number": "19404",
+      "train_name": "DLI BHUJ EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19404)",
+      "headsign": null
+    },
+    "19407": {
+      "train_number": "19407",
+      "train_name": "SBIB LGH EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19407)",
+      "headsign": null
+    },
+    "19408": {
+      "train_number": "19408",
+      "train_name": "LGH SBIB EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19408)",
+      "headsign": null
+    },
+    "19419": {
+      "train_number": "19419",
+      "train_name": "ADI - TPJ JN EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19419)",
+      "headsign": null
+    },
+    "19423": {
+      "train_number": "19423",
+      "train_name": "BGP AMRIT BHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19423)",
+      "headsign": null
+    },
+    "19525": {
+      "train_number": "19525",
+      "train_name": "HAPA - NAHARLAGUN EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19525)",
+      "headsign": null
+    },
+    "19559": {
+      "train_number": "19559",
+      "train_name": "TPTY OKHA EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19559)",
+      "headsign": null
+    },
+    "19724": {
+      "train_number": "19724",
+      "train_name": "BDTS JP EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19724)",
+      "headsign": null
+    },
+    "19725": {
+      "train_number": "19725",
+      "train_name": "DBG AMRIT BHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19725)",
+      "headsign": null
+    },
+    "19726": {
+      "train_number": "19726",
+      "train_name": "AMRIT BHARAT EXP",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=19726)",
+      "headsign": null
+    },
+    "20154": {
+      "train_number": "20154",
+      "train_name": "REWA CSMT SF",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=20154)",
+      "headsign": null
+    },
+    "20177": {
+      "train_number": "20177",
+      "train_name": "ASV AGC SF EXP",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=20177)",
+      "headsign": null
+    },
+    "20178": {
+      "train_number": "20178",
+      "train_name": "AGC ASV SF EXP",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=20178)",
+      "headsign": null
+    },
+    "20603": {
+      "train_number": "20603",
+      "train_name": "AMRIT BHARAT EXP",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=20603)",
+      "headsign": null
+    },
+    "20610": {
+      "train_number": "20610",
+      "train_name": "NJP AMRIT BHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=20610)",
+      "headsign": null
+    },
+    "20991": {
+      "train_number": "20991",
+      "train_name": "AII DD SUPERFAST",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=20991)",
+      "headsign": null
+    },
+    "21908": {
+      "train_number": "21908",
+      "train_name": "KGM MMCT SF EXP",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=21908)",
+      "headsign": null
+    },
+    "22365": {
+      "train_number": "22365",
+      "train_name": "DNR- SMVB SF EXPRESS",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22365)",
+      "headsign": null
+    },
+    "22366": {
+      "train_number": "22366",
+      "train_name": "SMVB -DNR SF EXPRESS",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22366)",
+      "headsign": null
+    },
+    "22491": {
+      "train_number": "22491",
+      "train_name": "MANDORE EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22491)",
+      "headsign": null
+    },
+    "22492": {
+      "train_number": "22492",
+      "train_name": "MANDORE EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22492)",
+      "headsign": null
+    },
+    "22586": {
+      "train_number": "22586",
+      "train_name": "GNC BNRS EXP",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22586)",
+      "headsign": null
+    },
+    "22589": {
+      "train_number": "22589",
+      "train_name": "AMRIT BHARAT EXP",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22589)",
+      "headsign": null
+    },
+    "22590": {
+      "train_number": "22590",
+      "train_name": "BNRS AMRITBHARAT",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=22590)",
+      "headsign": null
+    },
+    "31541": {
+      "train_number": "31541",
+      "train_name": "SDAH- STB LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=31541)",
+      "headsign": null
+    },
+    "31542": {
+      "train_number": "31542",
+      "train_name": "STB - SDAH LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=31542)",
+      "headsign": null
+    },
+    "33861": {
+      "train_number": "33861",
+      "train_name": "SDAH - BNJ LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=33861)",
+      "headsign": null
+    },
+    "33863": {
+      "train_number": "33863",
+      "train_name": "SDAH - BNJ  LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=33863)",
+      "headsign": null
+    },
+    "34754": {
+      "train_number": "34754",
+      "train_name": "SDAH-LKPR LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=34754)",
+      "headsign": null
+    },
+    "34860": {
+      "train_number": "34860",
+      "train_name": "SDAH DH LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=34860)",
+      "headsign": null
+    },
+    "36855": {
+      "train_number": "36855",
+      "train_name": "HWH - BWN  CHORD LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=36855)",
+      "headsign": null
+    },
+    "36860": {
+      "train_number": "36860",
+      "train_name": "BWN-HWH CHORD  LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=36860)",
+      "headsign": null
+    },
+    "37291": {
+      "train_number": "37291",
+      "train_name": "HWH-BDC LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=37291)",
+      "headsign": null
+    },
+    "37757": {
+      "train_number": "37757",
+      "train_name": "BDC KWAE LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=37757)",
+      "headsign": null
+    },
+    "38321": {
+      "train_number": "38321",
+      "train_name": "HWH-MCA LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=38321)",
+      "headsign": null
+    },
+    "38727": {
+      "train_number": "38727",
+      "train_name": "HWH KGP LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=38727)",
+      "headsign": null
+    },
+    "38830": {
+      "train_number": "38830",
+      "train_name": "MDN HWH LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=38830)",
+      "headsign": null
+    },
+    "40208": {
+      "train_number": "40208",
+      "train_name": "GI-MSB EMU LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=40208)",
+      "headsign": null
+    },
+    "40572": {
+      "train_number": "40572",
+      "train_name": "CGL-MSB EMU LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=40572)",
+      "headsign": null
+    },
+    "42035": {
+      "train_number": "42035",
+      "train_name": "MASS-GPD EMU LOCAL",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=42035)",
+      "headsign": null
+    },
+    "51304": {
+      "train_number": "51304",
+      "train_name": "KLBG-DD FAST PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=51304)",
+      "headsign": null
+    },
+    "51708": {
+      "train_number": "51708",
+      "train_name": "G-JBP PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=51708)",
+      "headsign": null
+    },
+    "55047": {
+      "train_number": "55047",
+      "train_name": "NKE-GKC PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55047)",
+      "headsign": null
+    },
+    "55048": {
+      "train_number": "55048",
+      "train_name": "GKC-NKE PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55048)",
+      "headsign": null
+    },
+    "55055": {
+      "train_number": "55055",
+      "train_name": "CPR-JEA PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55055)",
+      "headsign": null
+    },
+    "55061": {
+      "train_number": "55061",
+      "train_name": "JEA-ASH PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55061)",
+      "headsign": null
+    },
+    "55062": {
+      "train_number": "55062",
+      "train_name": "ASH-GKP PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55062)",
+      "headsign": null
+    },
+    "55073": {
+      "train_number": "55073",
+      "train_name": "GKP-BNY PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55073)",
+      "headsign": null
+    },
+    "55085": {
+      "train_number": "55085",
+      "train_name": "PBE-DAL PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55085)",
+      "headsign": null
+    },
+    "55088": {
+      "train_number": "55088",
+      "train_name": "DAL-MLN PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55088)",
+      "headsign": null
+    },
+    "55094": {
+      "train_number": "55094",
+      "train_name": "GD-GKP PASS",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55094)",
+      "headsign": null
+    },
+    "55095": {
+      "train_number": "55095",
+      "train_name": "NKE-GKC PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55095)",
+      "headsign": null
+    },
+    "55098": {
+      "train_number": "55098",
+      "train_name": "GKC-NKE PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55098)",
+      "headsign": null
+    },
+    "55605": {
+      "train_number": "55605",
+      "train_name": "GHY-SKHV PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55605)",
+      "headsign": null
+    },
+    "55824": {
+      "train_number": "55824",
+      "train_name": "DKGN-RPAN PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=55824)",
+      "headsign": null
+    },
+    "57405": {
+      "train_number": "57405",
+      "train_name": "TPTY KRYP PASS",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=57405)",
+      "headsign": null
+    },
+    "57406": {
+      "train_number": "57406",
+      "train_name": "KRYP TPTY PAS",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=57406)",
+      "headsign": null
+    },
+    "58504": {
+      "train_number": "58504",
+      "train_name": "VSKP-BWIP PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=58504)",
+      "headsign": null
+    },
+    "59551": {
+      "train_number": "59551",
+      "train_name": "RJT-OKHA PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=59551)",
+      "headsign": null
+    },
+    "59552": {
+      "train_number": "59552",
+      "train_name": "OKHA-RJT PASSENGER",
+      "service_type": "Passenger",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=59552)",
+      "headsign": null
+    },
+    "61129": {
+      "train_number": "61129",
+      "train_name": "NK-BD MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=61129)",
+      "headsign": null
+    },
+    "61634": {
+      "train_number": "61634",
+      "train_name": "BINA-KOTA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=61634)",
+      "headsign": null
+    },
+    "63024": {
+      "train_number": "63024",
+      "train_name": "RPH-AZ MEMU PASSENGER",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63024)",
+      "headsign": null
+    },
+    "63075": {
+      "train_number": "63075",
+      "train_name": "RPH-BHW MEMU PGR",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63075)",
+      "headsign": null
+    },
+    "63105": {
+      "train_number": "63105",
+      "train_name": "SDAH-LGL MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63105)",
+      "headsign": null
+    },
+    "63111": {
+      "train_number": "63111",
+      "train_name": "SDAH-RHA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63111)",
+      "headsign": null
+    },
+    "63206": {
+      "train_number": "63206",
+      "train_name": "PNBE-KIUL MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63206)",
+      "headsign": null
+    },
+    "63240": {
+      "train_number": "63240",
+      "train_name": "DDU-BXR MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63240)",
+      "headsign": null
+    },
+    "63259": {
+      "train_number": "63259",
+      "train_name": "PNBE-GAYA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63259)",
+      "headsign": null
+    },
+    "63270": {
+      "train_number": "63270",
+      "train_name": "MFP-SPJ MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63270)",
+      "headsign": null
+    },
+    "63274": {
+      "train_number": "63274",
+      "train_name": "PNBE-RGD MEMU FAST PASS",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63274)",
+      "headsign": null
+    },
+    "63280": {
+      "train_number": "63280",
+      "train_name": "PNBE-BJU MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63280)",
+      "headsign": null
+    },
+    "63295": {
+      "train_number": "63295",
+      "train_name": "GAYA-DDU MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63295)",
+      "headsign": null
+    },
+    "63318": {
+      "train_number": "63318",
+      "train_name": "BBU-ARA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63318)",
+      "headsign": null
+    },
+    "63324": {
+      "train_number": "63324",
+      "train_name": "GAYA-KIUL MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63324)",
+      "headsign": null
+    },
+    "63344": {
+      "train_number": "63344",
+      "train_name": "SPJ-SHC MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63344)",
+      "headsign": null
+    },
+    "63347": {
+      "train_number": "63347",
+      "train_name": "SHC-SPJ MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63347)",
+      "headsign": null
+    },
+    "63373": {
+      "train_number": "63373",
+      "train_name": "DBG-RXL-NKE MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63373)",
+      "headsign": null
+    },
+    "63380": {
+      "train_number": "63380",
+      "train_name": "SHC-LSI MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63380)",
+      "headsign": null
+    },
+    "63381": {
+      "train_number": "63381",
+      "train_name": "LSI-SHC MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63381)",
+      "headsign": null
+    },
+    "63384": {
+      "train_number": "63384",
+      "train_name": "KQR-VSHI MEMU FAST PASS",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63384)",
+      "headsign": null
+    },
+    "63397": {
+      "train_number": "63397",
+      "train_name": "JMP-SHC MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63397)",
+      "headsign": null
+    },
+    "63571": {
+      "train_number": "63571",
+      "train_name": "JSME-MKA MEMU PGR",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=63571)",
+      "headsign": null
+    },
+    "64019": {
+      "train_number": "64019",
+      "train_name": "MTJ-SSB EMU",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64019)",
+      "headsign": null
+    },
+    "64051": {
+      "train_number": "64051",
+      "train_name": "KSV-GZB EMU",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64051)",
+      "headsign": null
+    },
+    "64076": {
+      "train_number": "64076",
+      "train_name": "NDLS-PWL EMU",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64076)",
+      "headsign": null
+    },
+    "64113": {
+      "train_number": "64113",
+      "train_name": "KRJ-GZB EMU",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64113)",
+      "headsign": null
+    },
+    "64217": {
+      "train_number": "64217",
+      "train_name": "MUR-AYC MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64217)",
+      "headsign": null
+    },
+    "64422": {
+      "train_number": "64422",
+      "train_name": "NDLS-GZB EMU",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64422)",
+      "headsign": null
+    },
+    "64565": {
+      "train_number": "64565",
+      "train_name": "MB-SRE MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64565)",
+      "headsign": null
+    },
+    "64702": {
+      "train_number": "64702",
+      "train_name": "LKO-VGLJ MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64702)",
+      "headsign": null
+    },
+    "64910": {
+      "train_number": "64910",
+      "train_name": "SSB-MTJ EMU",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=64910)",
+      "headsign": null
+    },
+    "65112": {
+      "train_number": "65112",
+      "train_name": "PRRB-BNRS MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=65112)",
+      "headsign": null
+    },
+    "65118": {
+      "train_number": "65118",
+      "train_name": "PYGS-GCT MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=65118)",
+      "headsign": null
+    },
+    "66028": {
+      "train_number": "66028",
+      "train_name": "TPTY-KPD MEMU PASS",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=66028)",
+      "headsign": null
+    },
+    "66579": {
+      "train_number": "66579",
+      "train_name": "SBC-AP MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=66579)",
+      "headsign": null
+    },
+    "66580": {
+      "train_number": "66580",
+      "train_name": "AP-SBC MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=66580)",
+      "headsign": null
+    },
+    "67766": {
+      "train_number": "67766",
+      "train_name": "DKJ-KZJ MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=67766)",
+      "headsign": null
+    },
+    "67775": {
+      "train_number": "67775",
+      "train_name": "KCG-MRGA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=67775)",
+      "headsign": null
+    },
+    "67781": {
+      "train_number": "67781",
+      "train_name": "KCG-MBNR MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=67781)",
+      "headsign": null
+    },
+    "68092": {
+      "train_number": "68092",
+      "train_name": "JGM-KGP MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68092)",
+      "headsign": null
+    },
+    "68419": {
+      "train_number": "68419",
+      "train_name": "BBS-PSA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68419)",
+      "headsign": null
+    },
+    "68433": {
+      "train_number": "68433",
+      "train_name": "CTC-GNPR MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68433)",
+      "headsign": null
+    },
+    "68716": {
+      "train_number": "68716",
+      "train_name": "NITR-G MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68716)",
+      "headsign": null
+    },
+    "68723": {
+      "train_number": "68723",
+      "train_name": "R-G MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68723)",
+      "headsign": null
+    },
+    "68726": {
+      "train_number": "68726",
+      "train_name": "DURG-R MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68726)",
+      "headsign": null
+    },
+    "68729": {
+      "train_number": "68729",
+      "train_name": "R-DGG MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68729)",
+      "headsign": null
+    },
+    "68731": {
+      "train_number": "68731",
+      "train_name": "KRBA-BSP MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68731)",
+      "headsign": null
+    },
+    "68736": {
+      "train_number": "68736",
+      "train_name": "BSP-RIG MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68736)",
+      "headsign": null
+    },
+    "68759": {
+      "train_number": "68759",
+      "train_name": "APR-MDGR MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=68759)",
+      "headsign": null
+    },
+    "69107": {
+      "train_number": "69107",
+      "train_name": "BRC-VTA MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=69107)",
+      "headsign": null
+    },
+    "69116": {
+      "train_number": "69116",
+      "train_name": "VTA - ANND MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=69116)",
+      "headsign": null
+    },
+    "69187": {
+      "train_number": "69187",
+      "train_name": "DHD-RTM MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=69187)",
+      "headsign": null
+    },
+    "71451": {
+      "train_number": "71451",
+      "train_name": "SUR-WADI DEMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=71451)",
+      "headsign": null
+    },
+    "73445": {
+      "train_number": "73445",
+      "train_name": "HSDA-BGP DEMU PGR",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=73445)",
+      "headsign": null
+    },
+    "75106": {
+      "train_number": "75106",
+      "train_name": "GKP-THE DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75106)",
+      "headsign": null
+    },
+    "75211": {
+      "train_number": "75211",
+      "train_name": "SPJ-SEE DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75211)",
+      "headsign": null
+    },
+    "75217": {
+      "train_number": "75217",
+      "train_name": "DBG-FBG DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75217)",
+      "headsign": null
+    },
+    "75226": {
+      "train_number": "75226",
+      "train_name": "SHC-PRNC DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75226)",
+      "headsign": null
+    },
+    "75245": {
+      "train_number": "75245",
+      "train_name": "BJU-SEE DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75245)",
+      "headsign": null
+    },
+    "75259": {
+      "train_number": "75259",
+      "train_name": "PRNA-SHC DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75259)",
+      "headsign": null
+    },
+    "75264": {
+      "train_number": "75264",
+      "train_name": "SHC-BHGJ DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75264)",
+      "headsign": null
+    },
+    "75288": {
+      "train_number": "75288",
+      "train_name": "SPJ-SHC DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75288)",
+      "headsign": null
+    },
+    "75742": {
+      "train_number": "75742",
+      "train_name": "DBB-SGUJ IC EXPRESS",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75742)",
+      "headsign": null
+    },
+    "75743": {
+      "train_number": "75743",
+      "train_name": "KIR-SGUJ DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=75743)",
+      "headsign": null
+    },
+    "76802": {
+      "train_number": "76802",
+      "train_name": "TPJ-MQ DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=76802)",
+      "headsign": null
+    },
+    "78809": {
+      "train_number": "78809",
+      "train_name": "G-KGE DMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=78809)",
+      "headsign": null
+    },
+    "91000": {
+      "train_number": "91000",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91000)",
+      "headsign": "Churchgate"
+    },
+    "91004": {
+      "train_number": "91004",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91004)",
+      "headsign": "Churchgate"
+    },
+    "91006": {
+      "train_number": "91006",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91006)",
+      "headsign": "Churchgate"
+    },
+    "91008": {
+      "train_number": "91008",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91008)",
+      "headsign": "Churchgate"
+    },
+    "91009": {
+      "train_number": "91009",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91009)",
+      "headsign": "Bhayandar"
+    },
+    "91011": {
+      "train_number": "91011",
+      "train_name": "Mumbai Suburban Western line -> Borivali",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91011)",
+      "headsign": "Borivali"
+    },
+    "91012": {
+      "train_number": "91012",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91012)",
+      "headsign": "Churchgate"
+    },
+    "91013": {
+      "train_number": "91013",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91013)",
+      "headsign": "Bhayandar"
+    },
+    "91014": {
+      "train_number": "91014",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91014)",
+      "headsign": "Churchgate"
+    },
+    "91015": {
+      "train_number": "91015",
+      "train_name": "Mumbai Suburban Western line -> Virar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91015)",
+      "headsign": "Virar"
+    },
+    "91016": {
+      "train_number": "91016",
+      "train_name": "Mumbai Suburban Western line -> Andheri",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91016)",
+      "headsign": "Andheri"
+    },
+    "91018": {
+      "train_number": "91018",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91018)",
+      "headsign": "Churchgate"
+    },
+    "91019": {
+      "train_number": "91019",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91019)",
+      "headsign": "Bhayandar"
+    },
+    "91022": {
+      "train_number": "91022",
+      "train_name": "Mumbai Suburban Western line -> Churchgate",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91022)",
+      "headsign": "Churchgate"
+    },
+    "91023": {
+      "train_number": "91023",
+      "train_name": "Mumbai Suburban Western line -> Virar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91023)",
+      "headsign": "Virar"
+    },
+    "91025": {
+      "train_number": "91025",
+      "train_name": "Mumbai Suburban Western line -> Virar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91025)",
+      "headsign": "Virar"
+    },
+    "91027": {
+      "train_number": "91027",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91027)",
+      "headsign": "Bhayandar"
+    },
+    "91033": {
+      "train_number": "91033",
+      "train_name": "Mumbai Suburban Western line -> Virar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91033)",
+      "headsign": "Virar"
+    },
+    "91035": {
+      "train_number": "91035",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91035)",
+      "headsign": "Bhayandar"
+    },
+    "91039": {
+      "train_number": "91039",
+      "train_name": "Mumbai Suburban Western line -> Borivali",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91039)",
+      "headsign": "Borivali"
+    },
+    "91043": {
+      "train_number": "91043",
+      "train_name": "Mumbai Suburban Western line -> Virar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91043)",
+      "headsign": "Virar"
+    },
+    "91045": {
+      "train_number": "91045",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91045)",
+      "headsign": "Bhayandar"
+    },
+    "91047": {
+      "train_number": "91047",
+      "train_name": "Mumbai Suburban Western line -> Bandra",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91047)",
+      "headsign": "Bandra"
+    },
+    "91049": {
+      "train_number": "91049",
+      "train_name": "Mumbai Suburban Western line -> Borivali",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91049)",
+      "headsign": "Borivali"
+    },
+    "91051": {
+      "train_number": "91051",
+      "train_name": "Mumbai Suburban Western line -> Bhayandar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91051)",
+      "headsign": "Bhayandar"
+    },
+    "91053": {
+      "train_number": "91053",
+      "train_name": "Mumbai Suburban Western line -> Virar",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=91053)",
+      "headsign": "Virar"
+    },
+    "94151": {
+      "train_number": "94151",
+      "train_name": "Mumbai Suburban Western line AC local -> Bhayandar",
+      "service_type": "Suburban EMU AC Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=94151)",
+      "headsign": "Bhayandar"
+    },
+    "95015": {
+      "train_number": "95015",
+      "train_name": "Mumbai Suburban Central line -> Khopoli",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=95015)",
+      "headsign": "Khopoli"
+    },
+    "95146": {
+      "train_number": "95146",
+      "train_name": "Mumbai Suburban Central line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=95146)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "95423": {
+      "train_number": "95423",
+      "train_name": "Mumbai Suburban Central line -> Kasara",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=95423)",
+      "headsign": "Kasara"
+    },
+    "96002": {
+      "train_number": "96002",
+      "train_name": "Mumbai Suburban Central line -> Karjat",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96002)",
+      "headsign": "Karjat"
+    },
+    "96019": {
+      "train_number": "96019",
+      "train_name": "Mumbai Suburban Central line -> Khopoli",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96019)",
+      "headsign": "Khopoli"
+    },
+    "96020": {
+      "train_number": "96020",
+      "train_name": "Mumbai Suburban Central line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96020)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "96101": {
+      "train_number": "96101",
+      "train_name": "Mumbai Suburban Central line -> Karjat",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96101)",
+      "headsign": "Karjat"
+    },
+    "96110": {
+      "train_number": "96110",
+      "train_name": "Mumbai Suburban Central line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96110)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "96115": {
+      "train_number": "96115",
+      "train_name": "Mumbai Suburban Central line -> Karjat",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96115)",
+      "headsign": "Karjat"
+    },
+    "96227": {
+      "train_number": "96227",
+      "train_name": "Mumbai Suburban Central line -> Badlapur",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96227)",
+      "headsign": "Badlapur"
+    },
+    "96229": {
+      "train_number": "96229",
+      "train_name": "Mumbai Suburban Central line -> Badlapur",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96229)",
+      "headsign": "Badlapur"
+    },
+    "96230": {
+      "train_number": "96230",
+      "train_name": "Mumbai Suburban Central line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96230)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "96301": {
+      "train_number": "96301",
+      "train_name": "Mumbai Suburban Central line -> Ambarnath",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96301)",
+      "headsign": "Ambarnath"
+    },
+    "96332": {
+      "train_number": "96332",
+      "train_name": "Mumbai Suburban Central line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96332)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "96339": {
+      "train_number": "96339",
+      "train_name": "Mumbai Suburban Central line -> Ambarnath",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96339)",
+      "headsign": "Ambarnath"
+    },
+    "96401": {
+      "train_number": "96401",
+      "train_name": "Mumbai Suburban Central line -> Kasara",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96401)",
+      "headsign": "Kasara"
+    },
+    "96651": {
+      "train_number": "96651",
+      "train_name": "Mumbai Suburban Central line -> Titwala",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96651)",
+      "headsign": "Titwala"
+    },
+    "96653": {
+      "train_number": "96653",
+      "train_name": "Mumbai Suburban Central line -> Titwala",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96653)",
+      "headsign": "Titwala"
+    },
+    "96662": {
+      "train_number": "96662",
+      "train_name": "Mumbai Suburban Central line -> Thane",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=96662)",
+      "headsign": "Thane"
+    },
+    "97301": {
+      "train_number": "97301",
+      "train_name": "Mumbai Suburban Central line -> Thane",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=97301)",
+      "headsign": "Thane"
+    },
+    "97435": {
+      "train_number": "97435",
+      "train_name": "Mumbai Suburban Central line AC local -> Thane",
+      "service_type": "Suburban EMU AC Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=97435)",
+      "headsign": "Thane"
+    },
+    "97437": {
+      "train_number": "97437",
+      "train_name": "Mumbai Suburban Central line -> Thane",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=97437)",
+      "headsign": "Thane"
+    },
+    "97441": {
+      "train_number": "97441",
+      "train_name": "Mumbai Suburban Central line -> Thane",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=97441)",
+      "headsign": "Thane"
+    },
+    "98001": {
+      "train_number": "98001",
+      "train_name": "Mumbai Suburban Harbour line -> Panvel",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98001)",
+      "headsign": "Panvel"
+    },
+    "98002": {
+      "train_number": "98002",
+      "train_name": "Mumbai Suburban Harbour line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98002)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "98003": {
+      "train_number": "98003",
+      "train_name": "Mumbai Suburban Harbour line -> Panvel",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98003)",
+      "headsign": "Panvel"
+    },
+    "98005": {
+      "train_number": "98005",
+      "train_name": "Mumbai Suburban Harbour line -> Panvel",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98005)",
+      "headsign": "Panvel"
+    },
+    "98232": {
+      "train_number": "98232",
+      "train_name": "Mumbai Suburban Harbour line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98232)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "98244": {
+      "train_number": "98244",
+      "train_name": "Mumbai Suburban Harbour line -> Chhatrapati Shivaji Maharaj Terminus",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98244)",
+      "headsign": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    "98257": {
+      "train_number": "98257",
+      "train_name": "Mumbai Suburban Harbour line -> Panvel",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98257)",
+      "headsign": "Panvel"
+    },
+    "98259": {
+      "train_number": "98259",
+      "train_name": "Mumbai Suburban Harbour line -> Panvel",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98259)",
+      "headsign": "Panvel"
+    },
+    "98301": {
+      "train_number": "98301",
+      "train_name": "Mumbai Suburban Harbour line -> CBD Belapur",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98301)",
+      "headsign": "CBD Belapur"
+    },
+    "98303": {
+      "train_number": "98303",
+      "train_name": "Mumbai Suburban Harbour line -> CBD Belapur",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98303)",
+      "headsign": "CBD Belapur"
+    },
+    "98567": {
+      "train_number": "98567",
+      "train_name": "Mumbai Suburban Harbour line -> Vashi",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98567)",
+      "headsign": "Vashi"
+    },
+    "98573": {
+      "train_number": "98573",
+      "train_name": "Mumbai Suburban Harbour line AC local -> Vashi",
+      "service_type": "Suburban EMU AC Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98573)",
+      "headsign": "Vashi"
+    },
+    "98702": {
+      "train_number": "98702",
+      "train_name": "Mumbai Suburban Western line -> Mumbai Central",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98702)",
+      "headsign": "Mumbai Central"
+    },
+    "98803": {
+      "train_number": "98803",
+      "train_name": "Mumbai Suburban Harbour line -> Bandra",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=98803)",
+      "headsign": "Bandra"
+    },
+    "99519": {
+      "train_number": "99519",
+      "train_name": "Mumbai Suburban Trans-Harbour line -> Vashi",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "MUMBAI_SUBURBAN_GTFS_2026",
+      "evidence_reference": "TracksideTransport/Mumbai-Suburban-Rail-GTFS msr-20261128.6 (trip=99519)",
+      "headsign": "Vashi"
+    },
+    "99802": {
+      "train_number": "99802",
+      "train_name": "PUNE-LNL SUBURBAN",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=99802)",
+      "headsign": null
+    },
+    "99831": {
+      "train_number": "99831",
+      "train_name": "LNL-PUNE SUBURBAN",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=99831)",
+      "headsign": null
+    },
+    "99833": {
+      "train_number": "99833",
+      "train_name": "LNL-PUNE SUBURBAN",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=99833)",
+      "headsign": null
+    },
+    "99901": {
+      "train_number": "99901",
+      "train_name": "TGN-PUNE SUBURBAN",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "NEO2308_IR_GTFS",
+      "evidence_reference": "Neo2308/indianrailways-gtfs (train=99901)",
+      "headsign": null
+    },
+    "11074": {
+      "train_number": "11074",
+      "train_name": "MGR Chennai Central - Mumbai LTT Weekly Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (11074)"
+    },
+    "11433": {
+      "train_number": "11433",
+      "train_name": "Pune - Beed Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (11433)"
+    },
+    "11434": {
+      "train_number": "11434",
+      "train_name": "Beed - Pune Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (11434)"
+    },
+    "13256": {
+      "train_number": "13256",
+      "train_name": "Chandigarh - Patliputra Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (13256)"
+    },
+    "13291": {
+      "train_number": "13291",
+      "train_name": "Rajgir - New Delhi Shramjeevi Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (13291)"
+    },
+    "13292": {
+      "train_number": "13292",
+      "train_name": "New Delhi - Rajgir Shramjeevi Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (13292)"
+    },
+    "14693": {
+      "train_number": "14693",
+      "train_name": "Saharsa - Amritsar Garib Rath Express",
+      "service_type": "Garib Rath Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (14693)"
+    },
+    "150131": {
+      "train_number": "150131",
+      "train_name": "Ranikhet Express (Link/Portion of 15013)",
+      "service_type": "Slip/Link Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (150131)"
+    },
+    "150351": {
+      "train_number": "150351",
+      "train_name": "Uttarakhand Sampark Kranti Express (Link/Portion of 15035)",
+      "service_type": "Slip/Link Sampark Kranti",
+      "display_category": "Sampark Kranti",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (150351)"
+    },
+    "15087": {
+      "train_number": "15087",
+      "train_name": "Mumbai CSMT - Sawantwadi Road Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (15087)"
+    },
+    "15088": {
+      "train_number": "15088",
+      "train_name": "Sawantwadi Road - Mumbai CSMT Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (15088)"
+    },
+    "15545": {
+      "train_number": "15545",
+      "train_name": "Raxaul - Lokmanya Tilak Terminus Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (15545)"
+    },
+    "15577": {
+      "train_number": "15577",
+      "train_name": "Muzaffarpur - Anand Vihar Terminal Sapt Kranti Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (15577)"
+    },
+    "15578": {
+      "train_number": "15578",
+      "train_name": "Anand Vihar Terminal - Muzaffarpur Sapt Kranti Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (15578)"
+    },
+    "16229": {
+      "train_number": "16229",
+      "train_name": "Mysuru - Varanasi Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (16229)"
+    },
+    "16230": {
+      "train_number": "16230",
+      "train_name": "Varanasi - Mysuru Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (16230)"
+    },
+    "16370": {
+      "train_number": "16370",
+      "train_name": "Mangaluru Central - Lokmanya Tilak Terminus Matsyaganda Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (16370)"
+    },
+    "16372": {
+      "train_number": "16372",
+      "train_name": "Thiruvananthapuram North - Lokmanya Tilak Terminus Garib Rath Express",
+      "service_type": "Garib Rath Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (16372)"
+    },
+    "17083": {
+      "train_number": "17083",
+      "train_name": "Charlapalli - Kamakhya Amrit Bharat Express",
+      "service_type": "Amrit Bharat Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (17083)"
+    },
+    "17379": {
+      "train_number": "17379",
+      "train_name": "Vasco da Gama - Hazrat Nizamuddin Goa Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (17379)"
+    },
+    "17380": {
+      "train_number": "17380",
+      "train_name": "Hazrat Nizamuddin - Vasco da Gama Goa Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (17380)"
+    },
+    "17685": {
+      "train_number": "17685",
+      "train_name": "Kacheguda - Ashokapuram Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (17685)"
+    },
+    "17686": {
+      "train_number": "17686",
+      "train_name": "Ashokapuram - Kacheguda Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (17686)"
+    },
+    "18431": {
+      "train_number": "18431",
+      "train_name": "Puri - Badampahar Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (18431)"
+    },
+    "18432": {
+      "train_number": "18432",
+      "train_name": "Badampahar - Puri Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (18432)"
+    },
+    "19067": {
+      "train_number": "19067",
+      "train_name": "Dadar Western - Ekta Nagar Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (19067)"
+    },
+    "19068": {
+      "train_number": "19068",
+      "train_name": "Ekta Nagar - Dadar Western Express",
+      "service_type": "Express",
+      "display_category": "Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (19068)"
+    },
+    "20611": {
+      "train_number": "20611",
+      "train_name": "Chennai Egmore - Rameswaram Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (20611)"
+    },
+    "20612": {
+      "train_number": "20612",
+      "train_name": "Rameswaram - Chennai Egmore Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (20612)"
+    },
+    "20613": {
+      "train_number": "20613",
+      "train_name": "Tambaram - Rameswaram Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (20613)"
+    },
+    "20614": {
+      "train_number": "20614",
+      "train_name": "Rameswaram - Tambaram Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (20614)"
+    },
+    "20616": {
+      "train_number": "20616",
+      "train_name": "Nagercoil - Lokmanya Tilak Terminus Superfast Express",
+      "service_type": "Superfast Express",
+      "display_category": "Superfast Express",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (20616)"
+    },
+    "27421": {
+      "train_number": "27421",
+      "train_name": "Varanasi - New Delhi Vande Bharat Sleeper Express",
+      "service_type": "Vande Bharat Sleeper",
+      "display_category": "Vande Bharat",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (27421)"
+    },
+    "27422": {
+      "train_number": "27422",
+      "train_name": "New Delhi - Varanasi Vande Bharat Sleeper Express",
+      "service_type": "Vande Bharat Sleeper",
+      "display_category": "Vande Bharat",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (27422)"
+    },
+    "27651": {
+      "train_number": "27651",
+      "train_name": "Mumbai CSMT - SMVT Bengaluru Vande Bharat Sleeper Express",
+      "service_type": "Vande Bharat Sleeper",
+      "display_category": "Vande Bharat",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (27651)"
+    },
+    "27652": {
+      "train_number": "27652",
+      "train_name": "SMVT Bengaluru - Mumbai CSMT Vande Bharat Sleeper Express",
+      "service_type": "Vande Bharat Sleeper",
+      "display_category": "Vande Bharat",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (27652)"
+    },
+    "31125": {
+      "train_number": "31125",
+      "train_name": "Virar - Churchgate Mumbai Suburban Local",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (31125)"
+    },
+    "31126": {
+      "train_number": "31126",
+      "train_name": "Virar - Churchgate Mumbai Suburban Local",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (31126)"
+    },
+    "68804": {
+      "train_number": "68804",
+      "train_name": "Gondia - Balharshah MEMU",
+      "service_type": "MEMU",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (68804)"
+    },
+    "77623": {
+      "train_number": "77623",
+      "train_name": "Purna - Jalna DEMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (77623)"
+    },
+    "77624": {
+      "train_number": "77624",
+      "train_name": "Jalna - Hazur Sahib Nanded DEMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (77624)"
+    },
+    "77650": {
+      "train_number": "77650",
+      "train_name": "Karimnagar - Kacheguda DEMU",
+      "service_type": "DEMU",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (77650)"
+    },
+    "91026": {
+      "train_number": "91026",
+      "train_name": "Virar - Churchgate Local (Mumbai Suburban EMU)",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (91026)"
+    },
+    "91055": {
+      "train_number": "91055",
+      "train_name": "Churchgate - Borivali Local (Mumbai Suburban EMU)",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (91055)"
+    },
+    "95017": {
+      "train_number": "95017",
+      "train_name": "Mumbai CSMT - Khopoli Local (Mumbai Suburban EMU)",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (95017)"
+    },
+    "95335": {
+      "train_number": "95335",
+      "train_name": "Dadar - Ambarnath Fast Local (Mumbai Suburban EMU)",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (95335)"
+    },
+    "95337": {
+      "train_number": "95337",
+      "train_name": "Mumbai CSMT - Ambarnath Local (Mumbai Suburban EMU)",
+      "service_type": "Suburban EMU Local",
+      "display_category": "Others",
+      "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+      "evidence_reference": "Public Indian Railways timetable cross-check (95337)"
+    }
+  }
+}

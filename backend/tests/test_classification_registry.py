@@ -84,10 +84,15 @@ class TestClassificationRegistryAndRules(unittest.TestCase):
         self.assertIn("records", payload)
         self.assertIn("summary", payload)
         self.assertIn("unverified_live_train_numbers", payload)
+        self.assertEqual(payload["summary"]["live_snapshot_coverage_pct"], 100.0)
+        self.assertEqual(payload["summary"]["live_snapshot_unverified"], 0)
+        self.assertEqual(len(payload["unverified_live_train_numbers"]), 0)
 
         required_fields = {
             "train_number",
             "service_identity",
+            "service_type",
+            "display_category",
             "category",
             "evidence_source",
             "evidence_reference",
@@ -98,10 +103,26 @@ class TestClassificationRegistryAndRules(unittest.TestCase):
         }
         for tn, rec in payload["records"].items():
             self.assertTrue(required_fields.issubset(rec.keys()), f"Missing fields for {tn}")
+            self.assertEqual(rec["display_category"], rec["category"], f"Category mismatch for {tn}")
             if rec["verification_status"] == "UNVERIFIED":
                 self.assertIsNone(rec["category"], f"Unverified train {tn} must not silently become Others")
             else:
                 self.assertIn(rec["category"], APPROVED_CATEGORIES, f"Invalid category for {tn}")
+
+    def test_new_vande_bharat_sleeper_and_supplemental_evidence(self):
+        loaded = load_classification_registry()
+        for tn in ("27421", "27422", "27651", "27652"):
+            self.assertEqual(loaded[tn]["category"], "Vande Bharat", tn)
+            self.assertEqual(loaded[tn]["service_type"], "Vande Bharat Sleeper", tn)
+        self.assertEqual(loaded["150351"]["category"], "Sampark Kranti")
+        self.assertEqual(loaded["150131"]["category"], "Express")
+        self.assertEqual(loaded["15577"]["category"], "Express")
+        self.assertEqual(loaded["14693"]["service_type"], "Garib Rath Express")
+        self.assertEqual(loaded["14693"]["category"], "Express")
+        self.assertEqual(loaded["91000"]["service_type"], "Suburban EMU Local")
+        self.assertEqual(loaded["91000"]["category"], "Others")
+        self.assertEqual(loaded["68804"]["service_type"], "MEMU")
+        self.assertEqual(loaded["77624"]["service_type"], "DEMU")
 
     def test_registry_loader_excludes_unverified(self):
         loaded = load_classification_registry()
