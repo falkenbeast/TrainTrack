@@ -349,4 +349,39 @@ def get_verified_category_map(
                 "has_conflict": res.has_conflict,
                 "conflict_reason": res.conflict_reason,
             }
+
+    # Merge verified entries from the persistent auditable classification registry
+    # (covers active live trains missing from train_catalogue and independently
+    # verified reclassifications/conflict resolutions without mutating DB rows).
+    from app.services.train_classification_service import (
+        _CONFIG_BY_NAME,
+        load_classification_registry,
+    )
+
+    for tn, rec in load_classification_registry().items():
+        cat = rec["category"]
+        v_status = str(rec.get("verification_status") or "").upper()
+        if tn in out and v_status != "CONFLICT_RESOLVED" and rec.get("evidence_source") != "INDEPENDENT_WEB_AND_TAG_2026":
+            continue
+        if compact:
+            out[tn] = {
+                "category": cat,
+                "category_id": rec.get("category_id") or _CONFIG_BY_NAME[cat]["category_id"],
+                "train_name": rec.get("train_name") or (out.get(tn) or {}).get("train_name") or "",
+                "source_station_name": rec.get("source_station_name") or (out.get(tn) or {}).get("source_station_name"),
+                "destination_station_name": rec.get("destination_station_name") or (out.get(tn) or {}).get("destination_station_name"),
+            }
+        else:
+            out[tn] = {
+                "category": cat,
+                "category_id": rec.get("category_id") or _CONFIG_BY_NAME[cat]["category_id"],
+                "category_color": _CONFIG_BY_NAME[cat]["category_color"],
+                "train_name": rec.get("train_name") or (out.get(tn) or {}).get("train_name") or "",
+                "source_station_name": rec.get("source_station_name") or (out.get(tn) or {}).get("source_station_name"),
+                "destination_station_name": rec.get("destination_station_name") or (out.get(tn) or {}).get("destination_station_name"),
+                "classification_method": rec.get("evidence_source"),
+                "matched_keyword": None,
+                "has_conflict": v_status == "CONFLICT_RESOLVED",
+                "conflict_reason": rec.get("evidence_reference") if v_status == "CONFLICT_RESOLVED" else None,
+            }
     return out

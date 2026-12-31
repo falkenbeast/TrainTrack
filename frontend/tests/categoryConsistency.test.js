@@ -288,3 +288,47 @@ test("mergeLiveTrainMetadata never infers LIVE status from category or name", ()
   assert.equal(merged.is_live, false);
   assert.equal(merged.is_stale, true);
 });
+
+test("Sampark Kranti official S Kranti abbreviation resolves identically in frontend", () => {
+  for (const name of [
+    "DELHI H NIZAMUDDIN - JABALPUR S Kranti Exp",
+    "JABALPUR - DELHI H NIZAMUDDIN S. Kranti Exp",
+    "Madurai - H. Nizamuddin Tamil Nadu S Kranti",
+  ]) {
+    const cls = resolveTrainClassification({ trainName: name });
+    assert.equal(cls.isResolved, true);
+    assert.equal(cls.category, "Sampark Kranti");
+    assert.equal(cls.color, TRAIN_CATEGORY_COLORS["Sampark Kranti"].color);
+  }
+});
+
+test("directional / multi-day concurrent instances keep distinct stable instance IDs", () => {
+  const runDay1 = computeLiveTrainInstanceId({ train_number: "01449", day_offset: 1 });
+  const runDay2 = computeLiveTrainInstanceId({ train_number: "01449", day_offset: 2 });
+  assert.notEqual(runDay1, runDay2);
+  assert.equal(runDay1, "01449:offset_1");
+  assert.equal(runDay2, "01449:offset_2");
+});
+
+test("frontend verifiedRegistryOverlay.json contains all key verified reclassifications", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const overlayPath = path.resolve(
+    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")),
+    "../src/data/verifiedRegistryOverlay.json"
+  );
+  const payload = JSON.parse(fs.readFileSync(overlayPath, "utf-8"));
+  assert.ok(payload.version);
+  assert.equal(payload.data["12461"]?.category, "Vande Bharat");
+  assert.equal(payload.data["12462"]?.category, "Vande Bharat");
+  assert.equal(payload.data["12121"]?.category, "Sampark Kranti");
+  assert.equal(payload.data["12122"]?.category, "Sampark Kranti");
+  assert.equal(payload.data["12277"]?.category, "Shatabdi");
+  assert.equal(payload.data["12235"]?.category, "Express");
+  assert.equal(payload.data["02423"]?.category, "Rajdhani");
+  assert.equal(payload.data["05697"]?.category, "Express");
+  assert.equal(payload.data["12275"]?.category, "Express");
+  for (const [tn, entry] of Object.entries(payload.data)) {
+    assert.ok(APPROVED_TRAIN_CATEGORIES.includes(entry.category), `${tn}: ${entry.category}`);
+  }
+});

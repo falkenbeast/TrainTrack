@@ -3,11 +3,24 @@ import { searchLokoTrains } from "./lokoApiService";
 import { normalizeLokoTrainSearch } from "../utils/lokoNormalizer";
 import { resolveTrainCategory } from "../utils/trainColors";
 
-const CATEGORY_MAP_STORAGE_KEY = "tt_verified_cat_map_v2";
+const CATEGORY_MAP_STORAGE_KEY = "tt_verified_cat_map_v3";
 const CATEGORY_MAP_TTL_MS = 24 * 60 * 60 * 1000;
 
 let verifiedCategoryMapCache = null;
 let verifiedCategoryMapPromise = null;
+let registryOverlayPromise = null;
+
+async function loadRegistryOverlay() {
+  if (!registryOverlayPromise) {
+    registryOverlayPromise = import("../data/verifiedRegistryOverlay.json")
+      .then((mod) => {
+        const data = mod?.default?.data ?? mod?.data ?? {};
+        return data && typeof data === "object" ? data : {};
+      })
+      .catch(() => ({}));
+  }
+  return registryOverlayPromise;
+}
 
 function readCategoryMapStorage() {
   for (const store of [
@@ -71,19 +84,28 @@ export const getVerifiedCategoryMap = async (signal) => {
     return cached;
   }
   if (!verifiedCategoryMapPromise) {
-    verifiedCategoryMapPromise = api
-      .get("/trains/categories/map", {
-        params: { compact: true },
-        timeout: 10000,
-        signal,
-      })
-      .then((res) => {
-        const map = res?.data?.data || {};
-        verifiedCategoryMapCache = map;
-        if (Object.keys(map).length > 0) {
-          writeCategoryMapStorage(map);
+    verifiedCategoryMapPromise = Promise.all([
+      api
+        .get("/trains/categories/map", {
+          params: { compact: true },
+          timeout: 10000,
+          signal,
+        })
+        .then((res) => ({ ok: true, map: res?.data?.data || {} }))
+        .catch(() => ({ ok: false, map: {} })),
+      loadRegistryOverlay(),
+    ])
+      .then(([backendRes, overlayMap]) => {
+        const backendMap = backendRes.map;
+        const merged = {
+          ...(backendMap && typeof backendMap === "object" ? backendMap : {}),
+          ...(overlayMap && typeof overlayMap === "object" ? overlayMap : {}),
+        };
+        if (backendRes.ok && Object.keys(backendMap).length > 0) {
+          verifiedCategoryMapCache = merged;
+          writeCategoryMapStorage(merged);
         }
-        return map;
+        return merged;
       })
       .finally(() => {
         verifiedCategoryMapPromise = null;

@@ -1,0 +1,3749 @@
+{
+  "validation_version": "2027.01.1",
+  "generated_at": "2026-12-31T19:40:24.770890+00:00",
+  "total_records": 532,
+  "category_counts": {
+    "Vande Bharat": 155,
+    "Express": 86,
+    "Jan Shatabdi": 52,
+    "Others": 49,
+    "Superfast Express": 48,
+    "Duronto": 41,
+    "Rajdhani": 40,
+    "Shatabdi": 36,
+    "Sampark Kranti": 25
+  },
+  "strata_counts": {
+    "official_tag2026_pdf": 330,
+    "stratified_sample": 120,
+    "unmatched_live_holdout": 48,
+    "borderline_and_conflicts": 21,
+    "web_verified_correction": 13
+  },
+  "records": [
+    {
+      "train_number": "12037",
+      "train_name": "Siddhabali Jan Shatabdi Express",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12038",
+      "train_name": "Siddhabali Jan Shatabdi Express",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12121",
+      "train_name": "Madhya Pradesh Sampark Kranti Express",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12122",
+      "train_name": "Madhya Pradesh Sampark Kranti Express",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12243",
+      "train_name": "MGR Chennai Central - Coimbatore Shatabdi Express",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12275",
+      "train_name": "Prayagraj - New Delhi Humsafar Express",
+      "expected_category": "Express",
+      "label_source": "TAG_2026:Humsafar_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12276",
+      "train_name": "New Delhi - Prayagraj Humsafar Express",
+      "expected_category": "Express",
+      "label_source": "TAG_2026:Humsafar_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12277",
+      "train_name": "Howrah - Puri Shatabdi Express",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12278",
+      "train_name": "Puri - Howrah Shatabdi Express",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12461",
+      "train_name": "Jodhpur - Sabarmati Vande Bharat Express",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12462",
+      "train_name": "Sabarmati - Jodhpur Vande Bharat Express",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "22447",
+      "train_name": "New Delhi - Amb Andaura Vande Bharat Express",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "22926",
+      "train_name": "Okha - Sabarmati Vande Bharat Express",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf+web",
+      "strata": "web_verified_correction"
+    },
+    {
+      "train_number": "12001",
+      "train_name": "Rani Kamalapati - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12002",
+      "train_name": "New Delhi - Rani Kamalapati Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12003",
+      "train_name": "Lucknow Jn. - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12004",
+      "train_name": "New Delhi - Lucknow Jn. Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12005",
+      "train_name": "New Delhi - Kalka Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12006",
+      "train_name": "Kalka - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12007",
+      "train_name": "MGR Chennai Central - Mysuru Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12008",
+      "train_name": "Mysuru - MGR Chennai Central Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12009",
+      "train_name": "Mumbai Central - Ahmedabad Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12010",
+      "train_name": "Ahmedabad - Mumbai Central Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12011",
+      "train_name": "New Delhi - Kalka Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12012",
+      "train_name": "Kalka - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12013",
+      "train_name": "New Delhi - Amritsar Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12014",
+      "train_name": "Amritsar - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12015",
+      "train_name": "New Delhi - Ajmer Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12016",
+      "train_name": "Ajmer - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12017",
+      "train_name": "New Delhi - Dehradun Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12018",
+      "train_name": "Dehradun - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12019",
+      "train_name": "Su Howrah - Ranchi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12020",
+      "train_name": "Su Ranchi - Howrah Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12021",
+      "train_name": "Howrah - Barbil Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12022",
+      "train_name": "Barbil - Howrah Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12023",
+      "train_name": "Howrah - Patna Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12024",
+      "train_name": "Patna - Howrah Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12025",
+      "train_name": "Pune - Secunderabad Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12026",
+      "train_name": "Secunderabad - Pune Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12027",
+      "train_name": "MGR Chennai Central - KSR Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12028",
+      "train_name": "KSR Bengaluru - MGR Chennai Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12033",
+      "train_name": "Kanpur Central - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12034",
+      "train_name": "New Delhi - Kanpur Central Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12035",
+      "train_name": "Tanakpur - Delhi Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12036",
+      "train_name": "Delhi - Tanakpur Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12039",
+      "train_name": "Kathgodam - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12040",
+      "train_name": "New Delhi - Kathgodam Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12041",
+      "train_name": "Howrah - New Jalpaiguri Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12042",
+      "train_name": "New Jalpaiguri - Howrah Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12045",
+      "train_name": "New Delhi - Chandigarh Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12046",
+      "train_name": "Chandigarh - New Delhi Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12048",
+      "train_name": "W North Lakhimpur - Guwahati Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12050",
+      "train_name": "H. Nizamuddin - Virangana Lakshmibai Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12052",
+      "train_name": "Madgaon - Chhatrapati Shivaji Maharaj Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12053",
+      "train_name": "Haridwar - Amritsar Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12054",
+      "train_name": "Amritsar - Haridwar Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12055",
+      "train_name": "New Delhi - Dehradun Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12056",
+      "train_name": "Dehradun - New Delhi Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12057",
+      "train_name": "New Delhi - Daulatpur Chowk Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12058",
+      "train_name": "Daulatpur Chowk - New Delhi Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12059",
+      "train_name": "Kota - H. Nizamuddin Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12060",
+      "train_name": "H. Nizamuddin - Kota Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12061",
+      "train_name": "Rani Kamalapati - Madan Mahal Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12062",
+      "train_name": "Madan Mahal - Rani Kamalapati Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12065",
+      "train_name": "Su Ajmer - Delhi Sarai Rohilla Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12066",
+      "train_name": "Su Delhi Sarai Rohilla - Ajmer Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12067",
+      "train_name": "Guwahati - Jorhat Town Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12068",
+      "train_name": "Jorhat Town - Guwahati Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12069",
+      "train_name": "Raigarh - Gondia Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12070",
+      "train_name": "Gondia - Raigarh Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12071",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) - Hingoli Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12072",
+      "train_name": "Hingoli Deccan - Chhatrapati Shivaji Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12073",
+      "train_name": "Howrah - Bhubaneswar Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12074",
+      "train_name": "Bhubaneswar - Howrah Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12075",
+      "train_name": "Kozhikode - Thiruvananthapuram Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12076",
+      "train_name": "Thiruvananthapuram - Kozhikode Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12077",
+      "train_name": "MGR Chennai Central - Vijayawada Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12078",
+      "train_name": "Vijayawada - MGR Chennai Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12079",
+      "train_name": "Bengaluru - SSS Hubballi Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12080",
+      "train_name": "SSS Hubballi - Bengaluru Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12081",
+      "train_name": "Su Kannur - Thiruvananthapuram Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12082",
+      "train_name": "Sa Thiruvananthapuram - Kannur Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12083",
+      "train_name": "Mayiladuturai - Coimbatore Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12084",
+      "train_name": "Coimbatore - Mayiladuturai Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12089",
+      "train_name": "KSR Bengaluru - Shivamogga Town Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12090",
+      "train_name": "Shivamogga Town - KSR Bengaluru Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12091",
+      "train_name": "Th Dehradun - Kathgodam Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12092",
+      "train_name": "Th Kathgodam - Dehradun Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12217",
+      "train_name": "M Thiruvanthapuram North - Chandigarh Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12218",
+      "train_name": "F Chandigarh - Thiruvanthapuram North Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12219",
+      "train_name": "Sa Lokmanya Tilak (T) - Secunderabad Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12220",
+      "train_name": "F Secunderabad - Lokmanya Tilak (T) Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12221",
+      "train_name": "Sa Pune - Howrah Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12222",
+      "train_name": "Howrah - Pune Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12223",
+      "train_name": "Sa Lokmanya Tilak(T) - Ernakulam Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12224",
+      "train_name": "Su Ernakulam - Lokmanya Tilak(T) Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12227",
+      "train_name": "Sa Mumbai Central - Indore Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12228",
+      "train_name": "Su Indore - Mumbai Central Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12239",
+      "train_name": "Tu Mumbai Central - Hisar Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12240",
+      "train_name": "Th Hisar - Mumbai Central Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12244",
+      "train_name": "Coimbatore - MGR Chennai Shatabdi",
+      "expected_category": "Shatabdi",
+      "label_source": "TAG_2026:Shatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12245",
+      "train_name": "Howrah - SMVT Bengaluru Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12246",
+      "train_name": "SMVT Bengaluru - Howrah Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12259",
+      "train_name": "Su Sealdah - Bikaner Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12260",
+      "train_name": "F Bikaner - Sealdah Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12262",
+      "train_name": "F Howrah - Chhatrapati Shivaji Maharaj Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12263",
+      "train_name": "F Pune - H. Nizamuddin Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12264",
+      "train_name": "Th H. Nizamuddin - Pune Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12265",
+      "train_name": "Su Delhi Sarai Rohilla - Jammu Tawi Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12266",
+      "train_name": "M Jammu Tawi - Delhi Sarai Rohilla Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12267",
+      "train_name": "Mumbai Central - Hapa Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12268",
+      "train_name": "Hapa - Mumbai Central Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12269",
+      "train_name": "F MGR Chennai Central - H. Nizamuddin Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12270",
+      "train_name": "Sa H. Nizamuddin - MGR Chennai Central Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12273",
+      "train_name": "F Howrah - New Delhi Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12274",
+      "train_name": "Sa New Delhi - Howrah Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12285",
+      "train_name": "Th Secunderabad - H. Nizamuddin Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12286",
+      "train_name": "F H. Nizamuddin - Secunderabad Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12289",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) - Nagpur Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12290",
+      "train_name": "Nagpur - Chhatrapati Shivaji Maharaj (T) Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12293",
+      "train_name": "F Lokmanya Tilak (T) - Prayagraj Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12294",
+      "train_name": "Sa Prayagraj - Lokmanya Tilak (T) Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12297",
+      "train_name": "Su Ahmedabad - Pune Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12298",
+      "train_name": "Sa Pune - Ahmedabad Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12301",
+      "train_name": "Howrah - New Delhi (via Gaya) Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12302",
+      "train_name": "New Delhi - Howrah (via Gaya) Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12309",
+      "train_name": "Rajendranagar - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12310",
+      "train_name": "New Delhi - Rajendranagar Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12313",
+      "train_name": "Sealdah - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12314",
+      "train_name": "New Delhi - Sealdah Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12365",
+      "train_name": "Patna - Ranchi Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12366",
+      "train_name": "Ranchi - Patna Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12423",
+      "train_name": "Dibrugarh Town - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12424",
+      "train_name": "New Delhi - Dibrugarh Town Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12425",
+      "train_name": "New Delhi - Jammu Tawi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12426",
+      "train_name": "Jammu Tawi - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12431",
+      "train_name": "F Thiruvananthapuram - H. Nizamuddin Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12432",
+      "train_name": "Su H. Nizamuddin - Thiruvananthapuram Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12433",
+      "train_name": "Su MGR Chennai Central - H. Nizamuddin Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12434",
+      "train_name": "F H. Nizamuddin - MGR Chennai Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12441",
+      "train_name": "Th Bilaspur - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12442",
+      "train_name": "Sa New Delhi - Bilaspur Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12445",
+      "train_name": "New Delhi - Shri Mata Vaishno Devi Katra Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12446",
+      "train_name": "Shri Mata Vaishno Devi Katra - New Delhi Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12447",
+      "train_name": "Manikpur - H. Nizamuddin Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12448",
+      "train_name": "H. Nizamuddin - Manikpur Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12449",
+      "train_name": "W Madgaon - Chandigarh Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12450",
+      "train_name": "Sa Chandigarh - Madgaon Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12565",
+      "train_name": "Darbhanga - New Delhi Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12566",
+      "train_name": "New Delhi - Darbhanga Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12629",
+      "train_name": "Th Yesvantpur - H. Nizamuddin Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12630",
+      "train_name": "F H. Nizamuddin - Yesvantpur Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12649",
+      "train_name": "Th Yesvantpur - H. Nizamuddin Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12650",
+      "train_name": "F H. Nizamuddin - Yesvantpur Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12951",
+      "train_name": "Mumbai Central - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12952",
+      "train_name": "New Delhi - Mumbai Central Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12953",
+      "train_name": "Mumbai Central - H. Nizamuddin Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12954",
+      "train_name": "H. Nizamuddin - Mumbai Central Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12957",
+      "train_name": "Sabarmati - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "12958",
+      "train_name": "New Delhi - Sabarmati Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "15125",
+      "train_name": "Banaras - Patna Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "15126",
+      "train_name": "Patna - Banaras Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20101",
+      "train_name": "Nagpur - Secunderabad Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20102",
+      "train_name": "Secunderabad - Nagpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20171",
+      "train_name": "Rani Kamlapati - H. Nizamuddin Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20172",
+      "train_name": "H. Nizamuddin - Rani Kamlapati Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20173",
+      "train_name": "Rani Kamlapati - Rewa Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20174",
+      "train_name": "Rewa - Rani Kamlapati Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20175",
+      "train_name": "Banaras - Agra Cantt. Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20176",
+      "train_name": "Agra Cantt. - Banaras Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20503",
+      "train_name": "F Dibrugarh - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20504",
+      "train_name": "Su New Delhi - Dibrugarh Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20505",
+      "train_name": "F Dibrugarh Town - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20506",
+      "train_name": "Su New Delhi - Dibrugarh Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20607",
+      "train_name": "MGR Chennai Central - Mysuru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20608",
+      "train_name": "Mysuru - MGR Chennai Central Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20627",
+      "train_name": "Chennai Egmore - Nagercoil Jn. Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20628",
+      "train_name": "Nagercoil Jn. - Chennai Egmore Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20633",
+      "train_name": "Kasargod - Thiruvananthapuram Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20634",
+      "train_name": "Thiruvananthapuram - Kasargod Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20641",
+      "train_name": "Bengaluru Cantt - Coimbatore Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20642",
+      "train_name": "Coimbatore - Bengaluru Cantt Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20643",
+      "train_name": "MGR Chennai Central - Coimbatore Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20644",
+      "train_name": "Coimbatore - MGR Chennai Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20645",
+      "train_name": "Madgaon - Mangaluru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20646",
+      "train_name": "Mangaluru - Madgaon Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20661",
+      "train_name": "KSR Bengaluru - Dharwar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20662",
+      "train_name": "Dharwar - KSR Bengaluru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20663",
+      "train_name": "Mysuru - MGR Chennai Central Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20664",
+      "train_name": "MGR Chennai Central - Mysuru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20665",
+      "train_name": "Chennai Egmore - Tirunelveli Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20666",
+      "train_name": "Tirunelveli - Chennai Egmore Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20669",
+      "train_name": "Su SSS Hubballi - Pune Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20670",
+      "train_name": "Sa Pune - SSS Hubballi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20671",
+      "train_name": "Madurai - Bengaluru Cant. Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20672",
+      "train_name": "Bengaluru Cant. - Madurai Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20677",
+      "train_name": "MGR Chennai Central - Narasapur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20678",
+      "train_name": "Narasapur - MGR Chennai Central Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20701",
+      "train_name": "Secunderabad - Tirupati Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20702",
+      "train_name": "Tirupati - Secunderabad Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20703",
+      "train_name": "Kacheguda - Yesvantpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20704",
+      "train_name": "Yesvantpur - Kacheguda Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20705",
+      "train_name": "Nanded - Chhatrapati Shivaji Maharaj (T) Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20706",
+      "train_name": "Chhatrapati Shivaji Maharaj (T) - Nanded Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20707",
+      "train_name": "Secunderabad - Visakhapatnam Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20708",
+      "train_name": "Visakhapatnam - Secunderabad Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20825",
+      "train_name": "Bilaspur - Nagpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20826",
+      "train_name": "Nagpur - Bilaspur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20829",
+      "train_name": "Durg - Visakhapatnam Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20830",
+      "train_name": "Visakhapatnam - Durg Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20833",
+      "train_name": "Visakhapatnam - Secunderabad Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20834",
+      "train_name": "Secunderabad - Visakhapatnam Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20835",
+      "train_name": "Rourkela - Puri Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20836",
+      "train_name": "Puri - Rourkela Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20839",
+      "train_name": "Sa Ranchi - New Delhi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20840",
+      "train_name": "F New Delhi - Ranchi Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20841",
+      "train_name": "Bhubaneswar - Visakhapatnam Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20842",
+      "train_name": "Visakhapatnam - Bhubaneswar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20871",
+      "train_name": "Howrah - Rourkela Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20872",
+      "train_name": "Rourkela - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20887",
+      "train_name": "Ranchi - Varanasi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20888",
+      "train_name": "Varanasi - Ranchi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20891",
+      "train_name": "Tata Nagar - Brahmapur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20892",
+      "train_name": "Brahmapur - Tata Nagar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20893",
+      "train_name": "Sa Tatanagar - Patna Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20894",
+      "train_name": "Sa Patna - Tatanagar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20897",
+      "train_name": "Howrah - Ranchi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20898",
+      "train_name": "Ranchi - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20901",
+      "train_name": "Mumbai Central - Gandhinagar Capital Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20902",
+      "train_name": "Gandhinagar Capital - Mumbai Central Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20911",
+      "train_name": "Indore - Nagpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20912",
+      "train_name": "Nagpur - Indore Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20947",
+      "train_name": "Ahmedabad - Ekta Nagar Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20948",
+      "train_name": "Ekta Nagar - Ahmedabad Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20949",
+      "train_name": "Ahmedabad - Ekta Nagar Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20950",
+      "train_name": "Ekta Nagar - Ahmedabad Jan Shatabdi",
+      "expected_category": "Jan Shatabdi",
+      "label_source": "TAG_2026:Janshatabdi_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20977",
+      "train_name": "Ajmer - Chandigarh Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20978",
+      "train_name": "Chandigarh - Ajmer Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20979",
+      "train_name": "Su Udaipur - Jaipur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20980",
+      "train_name": "Su Jaipur - Udaipur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "20982",
+      "train_name": "Sa Agar Cantt. - Udaipur City Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22201",
+      "train_name": "F Sealdah - Puri Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22202",
+      "train_name": "Sa Puri - Sealdah Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22203",
+      "train_name": "Su Visakhapatnam - Secunderabad Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22204",
+      "train_name": "Sa Secunderabad - Visakhapatnam Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22209",
+      "train_name": "F Mumbai Central - H. Nizamuddin Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22210",
+      "train_name": "Sa H. Nizamuddin - Mumbai Central Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22213",
+      "train_name": "F Shalimar - Patna Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22214",
+      "train_name": "Sa Patna - Shalimar Duronto",
+      "expected_category": "Duronto",
+      "label_source": "TAG_2026:Duronto_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22222",
+      "train_name": "H. Nizamuddin - Chhatrapati Shivaji Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22223",
+      "train_name": "Mumbai CSMT - Sainagar Shirdi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22224",
+      "train_name": "Sainagar Shirdi - Mumbai CSMT Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22225",
+      "train_name": "Mumbai CSMT - Solapur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22226",
+      "train_name": "Solapur - Mumbai CSMT Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22227",
+      "train_name": "New Jalpaiguri - Guwahati Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22228",
+      "train_name": "Guwahati - New Jalpaiguri Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22229",
+      "train_name": "Mumbai CSMT - Madgaon Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22230",
+      "train_name": "Madgaon - Mumbai CSMT Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22231",
+      "train_name": "Kalaburagi - SMVT Bengaluru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22232",
+      "train_name": "SMVT Bengaluru - Kalaburagi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22233",
+      "train_name": "New Jalpaiguri - Patna Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22234",
+      "train_name": "Patna - New Jalpaiguri Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22301",
+      "train_name": "Howrah - New Jalpaiguri Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22302",
+      "train_name": "New Jalpaiguri - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22303",
+      "train_name": "Howrah - Gaya Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22304",
+      "train_name": "Gaya - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22309",
+      "train_name": "Howrah - Jamalpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22310",
+      "train_name": "Jamalpur - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22345",
+      "train_name": "Patna - Gomtinagar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22346",
+      "train_name": "Gomtinagar - Patna Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22347",
+      "train_name": "Howrah - Patna Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22348",
+      "train_name": "Patna - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22349",
+      "train_name": "Patna - Ranchi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22350",
+      "train_name": "Ranchi - Patna Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22414",
+      "train_name": "Sa H. Nizamuddin - Madgaon Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22415",
+      "train_name": "Varanasi - New Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22416",
+      "train_name": "New Delhi - Varanasi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22425",
+      "train_name": "Ayodhya Cantt - Anand Vihar (T) Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22426",
+      "train_name": "Anand Vihar (T) - Ayodhya Cantt Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22435",
+      "train_name": "Varanasi - New Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22436",
+      "train_name": "New Delhi - Varanasi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22439",
+      "train_name": "New Delhi - Shri Mata Vaishno Devi Katra Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22440",
+      "train_name": "Shri Mata Vaishno Devi Katra - New Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22448",
+      "train_name": "Amb Andaura - New Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22449",
+      "train_name": "Sa Guwahati - New Delhi Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22450",
+      "train_name": "Su New Delhi - Guwahati Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22457",
+      "train_name": "Anand Vihar (T) - Dehradun Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22458",
+      "train_name": "Dehradun - Anand Vihar (T) Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22463",
+      "train_name": "Su Delhi Sarai Rohilla - Bikaner Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22464",
+      "train_name": "Sa Bikaner - Delhi Sarai Rohilla Sampark Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "TAG_2026:Sampark_Kranti_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22469",
+      "train_name": "Khajuraho - H. Nizamuddin Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22470",
+      "train_name": "H. Nizamuddin - Khajuraho Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22477",
+      "train_name": "New Delhi - Shri Mata Vaishno Devi Katra Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22478",
+      "train_name": "Shri Mata Vaishno Devi Katra - New Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22487",
+      "train_name": "Delhi - Amritsar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22488",
+      "train_name": "Amritsar - Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22489",
+      "train_name": "Varanasi - Meerut City Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22490",
+      "train_name": "Meerut City - Varanasi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22499",
+      "train_name": "Deoghar - Varanasi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22500",
+      "train_name": "Varanasi - Deoghar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22545",
+      "train_name": "Lucknow Jn - Dehradun Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22546",
+      "train_name": "Dehradun - Lucknow Jn Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22549",
+      "train_name": "Gorakhpur - Prayagraj Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22550",
+      "train_name": "Prayagraj - Gorakhpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22691",
+      "train_name": "KSR Bengaluru - H. Nizamuddin Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22692",
+      "train_name": "H. Nizamuddin - KSR Bengaluru Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22811",
+      "train_name": "Su Bhubaneswar - New Delhi (via Adra) Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22812",
+      "train_name": "F New Delhi - Bhubaneswar (via Adra) Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22823",
+      "train_name": "Th F Bhubaneswar - New Delhi (via Tata) Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22824",
+      "train_name": "Sa New Delhi - Bhubaneswar (via Tata) Rajdhani",
+      "expected_category": "Rajdhani",
+      "label_source": "TAG_2026:Rajdhani_Exp.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22895",
+      "train_name": "Howrah - Puri Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22896",
+      "train_name": "Puri - Howrah Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22925",
+      "train_name": "Ahmedabad - Okha Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22961",
+      "train_name": "Mumbai Central - Ahmedabad Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "22962",
+      "train_name": "Ahmedabad - Mumbai Central Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26101",
+      "train_name": "Pune - Ajni Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26102",
+      "train_name": "Ajni - Pune Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26301",
+      "train_name": "Jogbani - Danapur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26302",
+      "train_name": "Danapur - Jogbani Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26401",
+      "train_name": "Shri Mata Vaishno Devi Katra - Sri Nagar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26402",
+      "train_name": "Sri Nagar - Shri Mata Vaishno Devi Katra Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26403",
+      "train_name": "Shri Mata Vaishno Devi Katra - Sri Nagar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26404",
+      "train_name": "Sri Nagar - Shri Mata Vaishno Devi Katra Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26405",
+      "train_name": "Amritsar - Shri Mata Vaishno Devi Katra Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26406",
+      "train_name": "Shri Mata Vaishno Devi Katra - Amritsar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26461",
+      "train_name": "Delhi - Firozpur Cantt Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26462",
+      "train_name": "Firozpur Cantt - Delhi Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26471",
+      "train_name": "Bikaner - Delhi Cantt Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26472",
+      "train_name": "Delhi Cantt - Bikaner Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26481",
+      "train_name": "Jodhpur - Delhi Cantt Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26482",
+      "train_name": "Delhi Cantt - Jodhpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26501",
+      "train_name": "Patliputra - Gorakhpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26502",
+      "train_name": "Gorakhpur - Patliputra Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26503",
+      "train_name": "Saharanpur - Gomti Nagar Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26504",
+      "train_name": "Gomti Nagar - Saharanpur Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26505",
+      "train_name": "Khajuraho - Banaras Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26506",
+      "train_name": "Banaras - Khajuraho Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26651",
+      "train_name": "KSR Bengluru - Ernakulam Jn. Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26652",
+      "train_name": "Ernakulam Jn. - KSR Bengluru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26751",
+      "train_name": "Belgavi Jn - KSR Bengaluru Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26752",
+      "train_name": "KSR Bengaluru - Belgavi Jn Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26901",
+      "train_name": "Sabarmati - Veraval Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "26902",
+      "train_name": "Veraval - Sabarmati Vande Bharat",
+      "expected_category": "Vande Bharat",
+      "label_source": "TAG_2026:VandeBharatTrains.pdf",
+      "strata": "official_tag2026_pdf"
+    },
+    {
+      "train_number": "06035",
+      "train_name": "Tirunelveli Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "06548",
+      "train_name": "SMVT Bengaluru Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "07814",
+      "train_name": "Tirupati Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "08311",
+      "train_name": "Podanur Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11006",
+      "train_name": "Dadar PDY-DR CHALUKYA EXP",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11021",
+      "train_name": "Dadar Ctrl - Tirunelveli Chalukya Express (Via SMVT Bengaluru)",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11022",
+      "train_name": "Tirunelveli - Dadar Ctrl Chalukya Express (Via SMVT Bengaluru)",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11115",
+      "train_name": "Bhusaval - Itarsi MEMU Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11312",
+      "train_name": "Hassan - Solapur Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11408",
+      "train_name": "Lucknow Jn - Pune Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11409",
+      "train_name": "Howrah DD-NZB EXP",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11410",
+      "train_name": "Nizamabad - Pune Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11416",
+      "train_name": "Hosapete - Solapur DEMU Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11417",
+      "train_name": "Pune - Solapur DEMU Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11419",
+      "train_name": "SCSMT Kolhapur Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11703",
+      "train_name": "Rewa - Dr. Ambedkar Nagar Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11841",
+      "train_name": "Kurukshetra Junction GITA JAYANTI EX",
+      "expected_category": "Others",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "11842",
+      "train_name": "Gita Jayanti Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12250",
+      "train_name": "Swarn Nagari Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12376",
+      "train_name": "Jasidih - Tambaram Weekly SF Express",
+      "expected_category": "Superfast Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12746",
+      "train_name": "Manuguru - Secunderabad SF Express",
+      "expected_category": "Superfast Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12749",
+      "train_name": "Machilipatnam - Bidar SF Express",
+      "expected_category": "Superfast Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12762",
+      "train_name": "Karimnagar - Tirupati SF Express",
+      "expected_category": "Superfast Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12766",
+      "train_name": "Amravati - Tirupati SF Express",
+      "expected_category": "Superfast Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13038",
+      "train_name": "Kumbh Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13044",
+      "train_name": "Raxaul - Howrah Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13045",
+      "train_name": "Mayurakshi Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13047",
+      "train_name": "Vibhuti Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13174",
+      "train_name": "Sabroom - Sealdah Kanchanjungha Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13190",
+      "train_name": "Balurghat - Sealdah Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13205",
+      "train_name": "Purnia Court - Patliputra Janhit Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13214",
+      "train_name": "Saharsa - Jogbani Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13380",
+      "train_name": "Mumbai LTT - Dhanbad Weekly Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "13417",
+      "train_name": "Digha - Malda Town Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14026",
+      "train_name": "Azamgarh KAIFIYAT EXP",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14030",
+      "train_name": "Meerut Cantt. - Shri Ganganagar Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14113",
+      "train_name": "Subedarganj - Dehradun Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14153",
+      "train_name": "Anand Vihar Terminal Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14154",
+      "train_name": "Kanpur Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14229",
+      "train_name": "Prayagraj Sangam - Yog Nagri Rishikesh Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14342",
+      "train_name": "Mussoorie Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14653",
+      "train_name": "Hisar - Amritsar Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14654",
+      "train_name": "Amritsar - Hisar Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14664",
+      "train_name": "New Jalpaiguri Amrit Bharat Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14721",
+      "train_name": "Jodhpur - Bathinda Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14733",
+      "train_name": "Bathinda - Jaipur Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14803",
+      "train_name": "Bhagat Ki Kothi - Jammu Tawi Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "14804",
+      "train_name": "Jammu Tawi - Bhagat Ki Kothi Express",
+      "expected_category": "Express",
+      "label_source": "LOKO_SCHEDULE_API_HOLDOUT",
+      "strata": "unmatched_live_holdout"
+    },
+    {
+      "train_number": "12235",
+      "train_name": "Madhupur - Anand Vihar Terminal Humsafar Express",
+      "expected_category": "Express",
+      "label_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12236",
+      "train_name": "Anand Vihar Terminal - Madhupur Humsafar Express",
+      "expected_category": "Express",
+      "label_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12435",
+      "train_name": "Jaynagar - Anand Vihar Terminal Garib Rath Express",
+      "expected_category": "Express",
+      "label_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12436",
+      "train_name": "Anand Vihar Terminal - Jaynagar Garib Rath Express",
+      "expected_category": "Express",
+      "label_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12349",
+      "train_name": "Godda - New Delhi Humsafar Express",
+      "expected_category": "Express",
+      "label_source": "IR_TIMETABLE_VERIFIED_2026_12",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "05697",
+      "train_name": "Hill Queen Express",
+      "expected_category": "Express",
+      "label_source": "stale_discontinued_audit",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "05698",
+      "train_name": "Hill Queen Express",
+      "expected_category": "Express",
+      "label_source": "stale_discontinued_audit",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "02423",
+      "train_name": "Dibrugarh Guwahati Rajdhani Express",
+      "expected_category": "Rajdhani",
+      "label_source": "stale_discontinued_audit",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "02424",
+      "train_name": "Guwahati Dibrugarh Rajdhani Express",
+      "expected_category": "Rajdhani",
+      "label_source": "stale_discontinued_audit",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "02435",
+      "train_name": "Dibrugarh Guwahati Rajdhani Express",
+      "expected_category": "Rajdhani",
+      "label_source": "stale_discontinued_audit",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "02436",
+      "train_name": "Guwahati Dibrugarh Rajdhani Express",
+      "expected_category": "Rajdhani",
+      "label_source": "stale_discontinued_audit",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "78815",
+      "train_name": "Raipur - Antagarh DEMU",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_demu",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "01020",
+      "train_name": "Mumbai LTT Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_special",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "01171",
+      "train_name": "Thiruvananthapuram North Special Fare AC Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_special",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12584",
+      "train_name": "Anand Vihar T - Lucknow AC Double Decker Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "web_verified_superfast",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12583",
+      "train_name": "Lucknow - Anand Vihar T AC Double Decker Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "web_verified_superfast",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "13697",
+      "train_name": "Gaya - Delhi Amrit Bharat Trains",
+      "expected_category": "Others",
+      "label_source": "TAG_2026:Amrit_Bharat_Trains.pdf",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12651",
+      "train_name": "Madurai - H. Nizamuddin Tamil Nadu S Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "dd_pdf_conflict_check",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12652",
+      "train_name": "H. Nizamuddin - Madurai Tamil Nadu S Kranti",
+      "expected_category": "Sampark Kranti",
+      "label_source": "dd_pdf_conflict_check",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12707",
+      "train_name": "Tirupati - H. Nizamuddin Andhra Pradesh Sampark Kranti Express",
+      "expected_category": "Sampark Kranti",
+      "label_source": "dd_pdf_conflict_check",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "12708",
+      "train_name": "H. Nizamuddin - Tirupati Andhra Pradesh Sampark Kranti Express",
+      "expected_category": "Sampark Kranti",
+      "label_source": "dd_pdf_conflict_check",
+      "strata": "borderline_and_conflicts"
+    },
+    {
+      "train_number": "02779",
+      "train_name": "Vasco da Gama Bangalore Link Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03409",
+      "train_name": "Katihar Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03410",
+      "train_name": "Bhagalpur Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "05573",
+      "train_name": "Deoghar MEMU Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "05574",
+      "train_name": "Raghopur MEMU Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06125",
+      "train_name": "Thiruvananthapuram North MEMU Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06126",
+      "train_name": "Ernakulam MEMU Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06193",
+      "train_name": "Tiruchchirappalli MEMU Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06194",
+      "train_name": "Tambaram MEMU Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06228",
+      "train_name": "Shimoga Mysore Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06535",
+      "train_name": "Bijapur Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "06948",
+      "train_name": "Hubli Jn - Vasco Da Gama Link Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "07301",
+      "train_name": "Mysore Shimoga Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "08001",
+      "train_name": "Kharagpur-Jhargram Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "09639",
+      "train_name": "Rewari Express Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "09640",
+      "train_name": "Madar Express Festival Special",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "10001",
+      "train_name": "Satpura Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "10002",
+      "train_name": "Satpura Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11007",
+      "train_name": "Deccan Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11008",
+      "train_name": "Deccan Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11009",
+      "train_name": "Sinhagad Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11010",
+      "train_name": "Sinhagad Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11011",
+      "train_name": "Mahalaxmi Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11012",
+      "train_name": "Mahalaxmi Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11013",
+      "train_name": "Mumbai LTT-Coimbatore Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11014",
+      "train_name": "Coimbatore Mumbai LTT Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11015",
+      "train_name": "Kushinagar Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11016",
+      "train_name": "Kushinagar Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11017",
+      "train_name": "Chalukya Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11018",
+      "train_name": "Chalukya Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11019",
+      "train_name": "Konark Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11020",
+      "train_name": "Konark Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11023",
+      "train_name": "Sahyadri Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11024",
+      "train_name": "Sahyadri Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11025",
+      "train_name": "Manmad Pune Express(Via Nasik)",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11026",
+      "train_name": "Pune Manmad Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11029",
+      "train_name": "Koyna Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11030",
+      "train_name": "Koyna Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11035",
+      "train_name": "Dadar-Mysore Sharavati Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "11036",
+      "train_name": "Mysore-Dadar Sharavati Express",
+      "expected_category": "Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "09002",
+      "train_name": "Ahmedabad Mumbai Central Superfast Special",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "09085",
+      "train_name": "Indore Special Fare AC Superfast Special",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "09086",
+      "train_name": "Mumbai Central Special Fare AC Superfast Special",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "10215",
+      "train_name": "Madgaon Ernakulam Weekly Super Fast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12103",
+      "train_name": "Pune Lucknow Jn SuperFast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12107",
+      "train_name": "Mumbai LTT Lucknow Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12108",
+      "train_name": "Lucknow Mumbai LTT Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12125",
+      "train_name": "Pragati Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12126",
+      "train_name": "Pragati Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12135",
+      "train_name": "Pune -Nagpur SuperFast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12143",
+      "train_name": "LTT Sultanpur Superfast Weekly Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12154",
+      "train_name": "Habibganj LTT Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12161",
+      "train_name": "Lashkar Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12192",
+      "train_name": "Jabalpur-New Delhi Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12194",
+      "train_name": "Partapgarh Bhopal SuperFast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12379",
+      "train_name": "Sealdah - Amritsar Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12380",
+      "train_name": "Amritsar - Sealdah Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12523",
+      "train_name": "New Jalpaiguri-New Delhi Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12524",
+      "train_name": "New Delhi New Jalpaiguri SuperFast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12527",
+      "train_name": "Mumbai CST-Latur Superfast Express.",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12528",
+      "train_name": "Latur-Mumbai CST Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12580",
+      "train_name": "Puri Digha Samudra Kanya Super Fast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12605",
+      "train_name": "Pallavan Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12606",
+      "train_name": "Pallavan Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12653",
+      "train_name": "Tiruchirappalli Mangalore Weekly Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12654",
+      "train_name": "Mangalore Tiruchirappalli Weekly Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12695",
+      "train_name": "Chennai-Trivandrum SuperFast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12696",
+      "train_name": "Trivandrum-Chennai Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12730",
+      "train_name": "Nanded-Pune SuperFast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12793",
+      "train_name": "Chennai Egmore Madurai BI-Weekly Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12794",
+      "train_name": "Madurai Chennai Egmore BI-Weekly Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12815",
+      "train_name": "Puri New Delhi Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12816",
+      "train_name": "New Delhi-Puri Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12830",
+      "train_name": "Bhubaneswar Chennai Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12839",
+      "train_name": "Howrah Chennai Superfast Mail",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12843",
+      "train_name": "Puri Ahmedabad Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12844",
+      "train_name": "Ahmedabad Puri Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12850",
+      "train_name": "Pune Bilaspur Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12861",
+      "train_name": "Link Superfast Express",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "12862",
+      "train_name": "LINK SUPERFAST EXPRESS",
+      "expected_category": "Superfast Express",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01019",
+      "train_name": "Kanniyakumari Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01154",
+      "train_name": "Mumbai CSMT Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01443",
+      "train_name": "Ajni Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01444",
+      "train_name": "Hadapsar Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01449",
+      "train_name": "Danapur Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01450",
+      "train_name": "Hadapsar Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01705",
+      "train_name": "Ayodhya Dham Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01706",
+      "train_name": "Jabalpur Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01909",
+      "train_name": "Agra Cantt. Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "01910",
+      "train_name": "Asarva Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02082",
+      "train_name": "Loharu - Jaipur Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02083",
+      "train_name": "Jaipur-Loharu MG Passenger Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02084",
+      "train_name": "Loharu - Jaipur Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02085",
+      "train_name": "Jaipur - Churu Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02086",
+      "train_name": "Churu - Jaipur Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02087",
+      "train_name": "Jaipur - Churu Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02088",
+      "train_name": "Churu - Jaipur Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02089",
+      "train_name": "Sikar - Churu Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02090",
+      "train_name": "Sikar - Churu Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02093",
+      "train_name": "Jaipur Loharu Passenger",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02094",
+      "train_name": "Loharu - Jaipur Passenger Spl (MG)",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02139",
+      "train_name": "Nagpur Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02140",
+      "train_name": "Mumbai CSMT Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02411",
+      "train_name": "Ratangarh-Sardarshahar Passenger",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02412",
+      "train_name": "Sardarshahr-Ratangarh Passenger Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02413",
+      "train_name": "Sadulpur-Shri Ganganagar Passenger Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02414",
+      "train_name": "Sri Ganganagar Sadulpur Passenger Holiday Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02417",
+      "train_name": "Shakur Basti Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02418",
+      "train_name": "Prayagraj Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02847",
+      "train_name": "Digha Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "02848",
+      "train_name": "Santragachi Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03029",
+      "train_name": "Natesar Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03030",
+      "train_name": "Howrah Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03125",
+      "train_name": "New Coochbehar Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03126",
+      "train_name": "Kolkata Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03215",
+      "train_name": "Patliputra Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03216",
+      "train_name": "Purnia Court Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03287",
+      "train_name": "Buxar - Pt. DD Upadhyaya Jn. Fast MEMU Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03288",
+      "train_name": "Pt. DD Upadhyaya Jn. - Buxar Fast MEMU Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    },
+    {
+      "train_number": "03309",
+      "train_name": "Delhi Special Fare Special",
+      "expected_category": "Others",
+      "label_source": "backend_catalogue_stratified",
+      "strata": "stratified_sample"
+    }
+  ]
+}

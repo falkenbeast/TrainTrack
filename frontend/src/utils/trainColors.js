@@ -34,7 +34,7 @@ const ORDERED_NAME_PATTERNS = [
   ["Jan Shatabdi", /\bjan\s*shatabdi\b/],
   ["Shatabdi", /\bshatabdi\b/],
   ["Duronto", /\bduronto\b/],
-  ["Sampark Kranti", /\bsampark\s+kranti\b/],
+  ["Sampark Kranti", /\b(?:sampark\s+kranti|s\.?\s*kranti)\b/],
   ["Superfast Express", /\b(?:super\s*fast|sf|s\s+f\s+(?:express|exp|mail|special|spl|intercity))\b/],
   ["Express", /\b(?:express|exp)\b/],
 ];
