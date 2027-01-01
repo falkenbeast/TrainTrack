@@ -7,7 +7,7 @@ export default function AppLayout({
   children,
 }) {
   return (
-    <div className="tt-app-shell">
+    <div className="tt-app-shell" data-active-page={activePage}>
       <FloatingNavIsland
         activePage={activePage}
         onSelectPage={onSelectPage}

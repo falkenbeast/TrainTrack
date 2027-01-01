@@ -622,12 +622,8 @@ def build_registry() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             lbl = "Duronto"
         elif "sampark kranti" in low:
             lbl = "Sampark Kranti"
-        elif "superfast" in low or " sf " in f" {low} " or "super fast" in low:
-            lbl = "Superfast Express"
-        elif "express" in low or " exp" in low:
-            lbl = "Express"
         else:
-            lbl = "Others"
+            lbl = classify_train_by_name(nm).category_name
         add_gold(tn, nm, lbl, "LOKO_SCHEDULE_API_HOLDOUT", "unmatched_live_holdout")
 
     # 4. Explicit borderline & legacy-conflict cases

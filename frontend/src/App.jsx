@@ -28,9 +28,11 @@ import {
   normalizeLokoSchedule,
 } from "./utils/lokoNormalizer";
 import {
+  classifyTrainsBatch,
   getActiveJourneyDate,
   getCachedVerifiedCategoryMapSync,
-  getVerifiedCategoryMap,
+  getClassificationUpdates,
+  getVerifiedCategoryMapWithMeta,
 } from "./services/trainApi";
 import {
   classifyJourneyDateRelation,
@@ -41,10 +43,18 @@ import { getStationIntelligence } from "./services/stationApi";
 import { getLocalDate } from "./utils/trainUtils";
 import { buildJourneyProgress } from "./utils/journeyProgress";
 import {
+  classifyAndValidateLiveSnapshot,
+  createUnresolvedQueueState,
+  GATE_STATES,
+  getDueRecheckTrainNumbers,
+  markRecheckAttempted,
+  mergeVerifiedUpdatesSafely,
+  updateUnresolvedQueue,
+} from "./utils/classificationGate";
+import {
   APPROVED_TRAIN_CATEGORIES,
   computeLiveTrainInstanceId,
   isTrainVisibleForCategories,
-  mergeLiveTrainMetadata,
   resolveTrainCategory,
   resolveTrainClassification,
 } from "./utils/trainColors";
@@ -63,6 +73,7 @@ function getInitialPage() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getInitialPage);
+  const [isTrainPanelOpen, setIsTrainPanelOpen] = useState(false);
   const [isTrainPanelMinimized, setIsTrainPanelMinimized] = useState(false);
   const [initialMinElapsed, setInitialMinElapsed] = useState(false);
   const [initialMapReady, setInitialMapReady] = useState(false);
@@ -97,6 +108,21 @@ export default function App() {
   const coverageAbortRef = useRef(null);
 
   const [liveTrains, setLiveTrains] = useState([]);
+  const [gateState, setGateState] = useState(GATE_STATES.INITIALIZING);
+  const [gateError, setGateError] = useState(null);
+  const [gateProgress, setGateProgress] = useState({
+    total: 0,
+    processed: 0,
+    resolved: 0,
+    unresolved: 0,
+  });
+  const gateStateRef = useRef(GATE_STATES.INITIALIZING);
+  const unresolvedQueueRef = useRef(createUnresolvedQueueState());
+  const detectedChangesRef = useRef([]);
+  const verificationSeqByTrainRef = useRef(new Map());
+  const lastVerificationSeqRef = useRef(0);
+  const gateStartedAtRef = useRef(typeof performance !== "undefined" ? performance.now() : Date.now());
+  const liveTrainsSnapshotRef = useRef([]);
   const [lokoMeta, setLokoMeta] = useState({
     status: "CONNECTING",
     totalReturned: 0,
@@ -119,107 +145,61 @@ export default function App() {
   const hasLiveDataRef = useRef(false);
   const selectedTrainNumberRef = useRef("");
   const selectedTrainDateRef = useRef("");
-  const urlRestoreDoneRef = useRef(false);
   const initialCatMap = getCachedVerifiedCategoryMapSync();
   const verifiedCategoryMapRef = useRef(initialCatMap || {});
+  const verifiedCategorySourceRef = useRef({});
   const verifiedCategoryStatusRef = useRef(
-    initialCatMap && Object.keys(initialCatMap).length > 0 ? "READY" : "LOADING"
+    initialCatMap && Object.keys(initialCatMap).length >= 16051 ? "READY" : "LOADING"
   );
   const stableTrainCacheRef = useRef(new Map());
-  const hoverEnrichmentCacheRef = useRef(new Map());
-  const hoverEnrichmentInFlightRef = useRef(new Set());
-  const HOVER_EMPTY_RETRY_MS = 5 * 60 * 1000;
-  const HOVER_FAIL_RETRY_MS = 60 * 1000;
 
-  const readHoverCache = (tn) => {
-    const rec = hoverEnrichmentCacheRef.current.get(tn);
-    if (!rec) return { hit: false, entry: null };
-    if (rec.expiresAt && rec.expiresAt <= Date.now()) {
-      hoverEnrichmentCacheRef.current.delete(tn);
-      return { hit: false, entry: null };
+  const sleepWithAbort = (ms, signal) =>
+    new Promise((resolve) => {
+      if (signal?.aborted) {
+        resolve();
+        return;
+      }
+      const timer = setTimeout(resolve, ms);
+      signal?.addEventListener(
+        "abort",
+        () => {
+          clearTimeout(timer);
+          resolve();
+        },
+        { once: true }
+      );
+    });
+
+  const updateGateState = useCallback((nextState, extraDiag = {}) => {
+    gateStateRef.current = nextState;
+    setGateState(nextState);
+    if (typeof window !== "undefined") {
+      const prev = window.__traintrackGateDiag || {};
+      const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
+      window.__traintrackGateDiag = {
+        ...prev,
+        state: nextState,
+        publishedBeforeReadyCount:
+          window.__traintrackMapPublishDiag?.publishedBeforeReadyCount ??
+          prev.publishedBeforeReadyCount ??
+          0,
+        durationMs:
+          nextState === GATE_STATES.READY
+            ? Number((nowMs - gateStartedAtRef.current).toFixed(1))
+            : prev.durationMs ?? null,
+        ...extraDiag,
+      };
     }
-    return { hit: true, entry: rec.entry || null };
-  };
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    if (verifiedCategoryStatusRef.current === "READY") {
-      return undefined;
-    }
-    verifiedCategoryStatusRef.current = "LOADING";
-    getVerifiedCategoryMap()
-      .then((catMap) => {
-        if (!active || !catMap || typeof catMap !== "object") return;
-        verifiedCategoryMapRef.current = catMap;
-        verifiedCategoryStatusRef.current = "READY";
-        setLiveTrains((prev) =>
-          prev.map((item) => {
-            const tn = String(item?.train_number || "").trim();
-            const verified = tn ? catMap[tn] : null;
-            const hoverCached = tn ? readHoverCache(tn).entry : null;
-            const stableCached = tn ? stableTrainCacheRef.current.get(tn) : null;
-            const merged = mergeLiveTrainMetadata(item, item, {
-              verifiedEntry: verified,
-              cachedEntry: hoverCached || stableCached,
-              catStatus: "READY",
-            });
-            if (merged.enrichment_status === "RESOLVED" && tn) {
-              stableTrainCacheRef.current.set(tn, {
-                train_name: merged.train_name,
-                source_station_name: merged.source_station_name,
-                destination_station_name: merged.destination_station_name,
-                train_category: merged.train_category,
-              });
-            }
-            return merged.train_category !== item.train_category ||
-              merged.train_color !== item.train_color ||
-              merged.train_name !== item.train_name ||
-              merged.source_station_name !== item.source_station_name ||
-              merged.destination_station_name !== item.destination_station_name ||
-              merged.enrichment_status !== item.enrichment_status
-              ? merged
-              : item;
-          })
-        );
-      })
-      .catch(() => {
-        if (!active) return;
-        verifiedCategoryStatusRef.current = "ERROR";
-        setLiveTrains((prev) =>
-          prev.map((item) => {
-            if (item.enrichment_status === "RESOLVED") return item;
-            const tn = String(item?.train_number || "").trim();
-            const stableCached = tn ? stableTrainCacheRef.current.get(tn) : null;
-            if (stableCached) {
-              return {
-                ...item,
-                ...stableCached,
-                enrichment_status: "RESOLVED",
-              };
-            }
-            return item.enrichment_status === "PENDING"
-              ? { ...item, enrichment_status: "FAILED", train_category: null }
-              : item;
-          })
-        );
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-  const journeyDateResolutionAbortRef = useRef(null);
+    liveTrainsSnapshotRef.current = liveTrains;
+  }, [liveTrains]);
 
-  const atlasPanelProps = {
-    layers: atlasLayers,
-    onToggleLayer: (key) =>
-      setAtlasLayers((prev) => ({ ...prev, [key]: !prev[key] })),
-    open: atlasLayersOpen,
-    onToggleOpen: () => setAtlasLayersOpen((o) => !o),
-  };
-
-  const loadLiveMapTrains = useCallback(async () => {
+  const loadLiveMapTrains = useCallback(async ({ isRetry = false } = {}) => {
     if (liveTrainsInFlightRef.current) return;
     if (
+      !isRetry &&
       typeof document !== "undefined" &&
       document.visibilityState === "hidden"
     ) {
@@ -235,6 +215,18 @@ export default function App() {
     const reqSeq = liveTrainsSeqRef.current + 1;
     liveTrainsSeqRef.current = reqSeq;
 
+    const isInitialGate = gateStateRef.current !== GATE_STATES.READY;
+    if (isInitialGate) {
+      gateStartedAtRef.current = typeof performance !== "undefined" ? performance.now() : Date.now();
+      setGateError(null);
+      updateGateState(GATE_STATES.FETCHING_LIVE_FEED, {
+        errorMessage: null,
+        unresolvedCount: 0,
+        unresolvedSample: [],
+        retryCount: 0,
+      });
+    }
+
     setLokoMeta((prev) => ({
       ...prev,
       status: hasLiveDataRef.current ? "UPDATING" : "CONNECTING",
@@ -242,127 +234,419 @@ export default function App() {
     }));
 
     try {
-      const result = await fetchLokoLiveMap({ signal: controller.signal });
+      // Fetch live feed and full verified registry in parallel (deduplicated).
+      const livePromise = fetchLokoLiveMap({ signal: controller.signal });
+      const catPromise = getVerifiedCategoryMapWithMeta({
+        signal: controller.signal,
+        forceRefresh: isRetry,
+      });
+
+      const [result, catBundle] = await Promise.all([livePromise, catPromise]);
       if (controller.signal.aborted || reqSeq !== liveTrainsSeqRef.current) return;
 
-      const catMap = verifiedCategoryMapRef.current || {};
-      const catStatus = verifiedCategoryStatusRef.current;
-      const stableCache = stableTrainCacheRef.current;
+      let catMap = catBundle?.map || {};
+      let catMeta = catBundle?.meta || {};
+      let sourceByTrain = catMeta.sourceByTrain || {};
+      verifiedCategoryMapRef.current = catMap;
+      verifiedCategorySourceRef.current = sourceByTrain;
+      verifiedCategoryStatusRef.current =
+        Object.keys(catMap).length >= 16051 ? "READY" : "ERROR";
 
-      setLiveTrains((prev) => {
-        const prevByInstanceId = new Map();
-        for (const pItem of prev) {
-          const pId = computeLiveTrainInstanceId(pItem);
-          if (pId) prevByInstanceId.set(pId, pItem);
-        }
-
-        // Guard against transient empty payload wiping valid on-screen markers
-        if (result.trains.length === 0 && prev.length > 0) {
-          return prev.map((item) => ({ ...item, is_stale: true }));
-        }
-
-        const mapped = result.trains.map((t) => {
-          const tn = String(t.trainNumber || "").trim();
-          const resolvedDate =
-            t.journeyDate ||
-            resolveJourneyDate({
-              journey_date: t.journeyDate,
-              day_offset: t.dayOffset,
-              observation_timestamp: t.observationTimestamp,
-              feed_timestamp: t.feedTimestamp,
-            }).resolvedJourneyDate ||
-            null;
-          const instanceKey = computeLiveTrainInstanceId({
-            train_number: tn,
-            journey_date: resolvedDate,
-            day_offset: t.dayOffset,
-          });
-          const prevItem = instanceKey ? prevByInstanceId.get(instanceKey) : null;
-          const verified = tn ? catMap[tn] : null;
-          const hoverCached = tn ? readHoverCache(tn).entry : null;
-          const stableCached = tn ? stableCache.get(tn) : null;
-          const nextRaw = {
-            provider: "LOKO",
-            instance_id: instanceKey,
-            train_number: tn,
-            train_name: "",
-            source_station_name: "",
-            destination_station_name: "",
-            train_category: t.trainCategory || null,
-            journey_date: resolvedDate,
-            day_offset: t.dayOffset,
-            feed_timestamp: t.feedTimestamp,
-            observation_timestamp: t.observationTimestamp,
-            departed: t.departed,
-            latitude: t.latitude,
-            longitude: t.longitude,
-            bearing: t.bearing,
-            delay_minutes: t.delayMinutes,
-            is_live: t.isLive,
-            current_station: t.currentStation,
-            current_kilometre: t.currentKilometre,
-            next_station: t.nextStation,
-            next_kilometre: t.nextKilometre,
-            speed: t.speed,
-            is_stale: false,
-          };
-          const merged = mergeLiveTrainMetadata(prevItem, nextRaw, {
-            verifiedEntry: verified,
-            cachedEntry: hoverCached || stableCached,
-            catStatus,
-          });
-          if (merged.enrichment_status === "RESOLVED" && tn) {
-            stableCache.set(tn, {
-              train_name: merged.train_name,
-              source_station_name: merged.source_station_name,
-              destination_station_name: merged.destination_station_name,
-              train_category: merged.train_category,
-            });
-          }
-          return merged;
+      if (isInitialGate) {
+        updateGateState(GATE_STATES.LOADING_CLASSIFICATION_REGISTRY, {
+          registryCount: Object.keys(catMap).length,
+          registryVersion: catMeta.registryVersion || "unknown",
+          backendOk: Boolean(catMeta.backendOk),
+          backendCount: Number(catMeta.backendCount || 0),
+          overlayCount: Number(catMeta.overlayCount || 0),
+          consistencyMismatchCount: Number(catMeta.consistencyMismatchCount || 0),
         });
+        setGateProgress({
+          total: result.trains.length,
+          processed: 0,
+          resolved: 0,
+          unresolved: 0,
+        });
+      }
 
-        hasLiveDataRef.current = mapped.length > 0;
+      // Guard against transient empty payload wiping valid on-screen markers
+      if (result.trains.length === 0 && hasLiveDataRef.current) {
+        setLiveTrains((prev) => prev.map((item) => ({ ...item, is_stale: true })));
+        setLokoMeta({
+          status: "DATA_UNAVAILABLE",
+          totalReturned: result.totalReturned,
+          validCount: 0,
+          lastFetchAt: new Date().toISOString(),
+          errorMessage: null,
+        });
+        return;
+      }
+
+      if (isInitialGate) {
+        updateGateState(GATE_STATES.CLASSIFYING_TRAINS);
+      }
+
+      const prevByInstanceId = new Map();
+      for (const pItem of liveTrainsSnapshotRef.current) {
+        const pId = computeLiveTrainInstanceId(pItem);
+        if (pId) prevByInstanceId.set(pId, pItem);
+      }
+
+      let validation = classifyAndValidateLiveSnapshot(result.trains, catMap, {
+        prevByInstanceId,
+        stableCache: stableTrainCacheRef.current,
+        sourceByTrain,
+        allowReclassify: isRetry,
+      });
+
+      if (isInitialGate) {
+        updateGateState(GATE_STATES.VALIDATING_CLASSIFICATIONS, {
+          summary: validation.summary,
+          retryCount: 0,
+        });
+        setGateProgress({
+          total: validation.summary.totalInstances,
+          processed: validation.summary.totalInstances,
+          resolved: validation.summary.verifiedCount,
+          unresolved: validation.diagnosticQueue.length,
+        });
+      }
+
+      const verifiedTnSet = new Set(
+        validation.verifiedTrains.map((t) => String(t.train_number || "").trim()).filter(Boolean)
+      );
+      const nowMs = Date.now();
+      updateUnresolvedQueue(
+        unresolvedQueueRef.current,
+        validation.diagnosticQueue,
+        verifiedTnSet,
+        nowMs
+      );
+      if (validation.detectedChanges.length > 0) {
+        detectedChangesRef.current = [
+          ...detectedChangesRef.current,
+          ...validation.detectedChanges,
+        ].slice(-100);
+      }
+
+      const applyPublishedSnapshot = (activeValidation, activeCatMap, activeCatMeta, extraDiag = {}) => {
+        // Publish ALL eligible live trains (verified + provisional Others #FF7043)
+        // so trackable trains never disappear while background verification runs.
+        const finalList = activeValidation.publishableTrains || activeValidation.classifiedTrains;
         const activeTn = selectedTrainNumberRef.current;
         const activeDate = selectedTrainDateRef.current;
-        if (!activeTn) return mapped;
-        const activeKey = activeDate ? `${activeTn}:${activeDate}` : null;
-        if (!activeKey) return mapped;
-        const stillPresent = mapped.some(
-          (item) =>
-            String(item.train_number || "").trim() === activeTn &&
-            String(item.journey_date || "").trim() === activeDate
-        );
-        if (stillPresent) return mapped;
-        const prevMatch = prevByInstanceId.get(activeKey);
-        return prevMatch ? [...mapped, { ...prevMatch, is_stale: true }] : mapped;
-      });
+        let published = finalList;
+        if (activeTn && activeDate) {
+          const activeKey = `${activeTn}:${activeDate}`;
+          const stillPresent = finalList.some(
+            (item) =>
+              String(item.train_number || "").trim() === activeTn &&
+              String(item.journey_date || "").trim() === activeDate
+          );
+          if (!stillPresent) {
+            const prevMatch = prevByInstanceId.get(activeKey);
+            if (prevMatch && (prevMatch.enrichment_status === "RESOLVED" || prevMatch.is_provisional)) {
+              published = [...finalList, { ...prevMatch, is_stale: true }];
+            }
+          }
+        }
+
+        const fetchedIso = new Date().toISOString();
+        const queueSnapshot = Array.from(unresolvedQueueRef.current.values()).map((r) => ({ ...r }));
+        const pendingCount =
+          Number(activeValidation.summary.unresolvedCount || 0) +
+          Number(activeValidation.summary.ambiguousCount || 0) +
+          Number(activeValidation.summary.pendingVerificationCount || 0) +
+          Number(activeValidation.summary.invalidNumberCount || 0);
+
+        hasLiveDataRef.current = published.length > 0;
+        setLiveTrains(published);
+        setGateError(null);
+        setGateProgress({
+          total: activeValidation.summary.totalInstances,
+          processed: activeValidation.summary.totalInstances,
+          resolved: activeValidation.summary.verifiedCount,
+          unresolved: pendingCount,
+        });
+        updateGateState(GATE_STATES.READY, {
+          summary: activeValidation.summary,
+          statusLabel: activeValidation.statusLabel,
+          registryCount: Object.keys(activeCatMap).length,
+          registryVersion: activeCatMeta.registryVersion || "unknown",
+          backendOk: Boolean(activeCatMeta.backendOk),
+          backendCount: Number(activeCatMeta.backendCount || 0),
+          overlayCount: Number(activeCatMeta.overlayCount || 0),
+          consistencyMismatchCount: Number(activeCatMeta.consistencyMismatchCount || 0),
+          excludedNonStandardCount: activeValidation.excludedNonStandardRecords?.length || 0,
+          excludedNonStandardRecords: activeValidation.excludedNonStandardRecords || [],
+          inactiveExcludedCount: activeValidation.inactiveExcludedRecords?.length || 0,
+          inactiveExcludedRecords: activeValidation.inactiveExcludedRecords || [],
+          stationaryActiveCount: activeValidation.summary.stationaryActiveCount || 0,
+          provisionalCount: activeValidation.provisionalTrains?.length || 0,
+          provisionalIds: (activeValidation.provisionalTrains || []).map((p) => p.train_number),
+          unresolvedCount: activeValidation.summary.unresolvedCount,
+          unresolvedAll: activeValidation.unresolvedTrains.map((u) => ({
+            train_number: u.train_number,
+            instance_id: u.instance_id,
+          })),
+          unresolvedSample: activeValidation.unresolvedTrains.slice(0, 25).map((u) => ({
+            train_number: u.train_number,
+            instance_id: u.instance_id,
+          })),
+          ambiguousCount: activeValidation.summary.ambiguousCount,
+          pendingVerificationCount: activeValidation.summary.pendingVerificationCount,
+          updatedMetadataCount: activeValidation.summary.updatedMetadataCount,
+          invalidNumbers: activeValidation.invalidNumbers,
+          unresolvedQueueCount: queueSnapshot.length,
+          detectedChangesCount: detectedChangesRef.current.length,
+          lastVerificationSeq: lastVerificationSeqRef.current,
+          lastSuccessfulRefreshAt: fetchedIso,
+          errorMessage: null,
+          lastRefreshBlocked: false,
+          ...extraDiag,
+        });
+        setLokoMeta({
+          status: published.length > 0 ? "LIVE" : "DATA_UNAVAILABLE",
+          totalReturned: result.totalReturned,
+          validCount: result.validCount,
+          lastFetchAt: fetchedIso,
+          errorMessage: null,
+        });
+      };
+
+      // Resilient verified-publication model:
+      // Publish verified trains IMMEDIATELY even when some records are unresolved,
+      // invalid, ambiguous, or pending verification. Zero grey markers ever publish.
+      if (validation.canPublishVerified) {
+        applyPublishedSnapshot(validation, catMap, catMeta, { retryCount: 0 });
+
+        // Controlled, backoff-gated non-blocking recheck for due unresolved/pending IDs.
+        const dueNums = isRetry
+          ? Array.from(
+              new Set(
+                [...validation.unresolvedTrains, ...validation.pendingVerificationRecords].map(
+                  (u) => u.train_number
+                )
+              )
+            )
+          : getDueRecheckTrainNumbers(unresolvedQueueRef.current, nowMs);
+
+        if (dueNums.length > 0) {
+          markRecheckAttempted(unresolvedQueueRef.current, dueNums, nowMs);
+          const obsList = [...validation.unresolvedTrains, ...validation.pendingVerificationRecords]
+            .filter((u) => dueNums.includes(u.train_number))
+            .map((u) => ({
+              train_number: u.train_number,
+              journey_date: u.journey_date,
+              train_name: u.train_name,
+              type_id: u.type_id,
+              current_station: u.current_station,
+              next_station: u.next_station,
+              latitude: u.latitude,
+              longitude: u.longitude,
+              is_live: u.is_live,
+              departed: u.departed,
+              speed: u.speed,
+              feed_timestamp: u.feed_timestamp,
+              observation_timestamp: u.observation_timestamp,
+            }));
+
+          // Run asynchronously without blocking initial READY reveal
+          Promise.resolve()
+            .then(() =>
+              classifyTrainsBatch(dueNums, {
+                signal: controller.signal,
+                observations: obsList,
+                asOfDate: getTodayISTDate(),
+              })
+            )
+            .then((batchRes) => {
+              if (controller.signal.aborted || reqSeq !== liveTrainsSeqRef.current) return;
+              if (
+                batchRes?.ok &&
+                batchRes.classifications &&
+                Object.keys(batchRes.classifications).length > 0
+              ) {
+                const safeMerge = mergeVerifiedUpdatesSafely(
+                  catMap,
+                  batchRes.classifications,
+                  verificationSeqByTrainRef.current
+                );
+                if (safeMerge.maxSeq > lastVerificationSeqRef.current) {
+                  lastVerificationSeqRef.current = safeMerge.maxSeq;
+                }
+                if (safeMerge.appliedTrainNumbers.length === 0) return;
+                const nextCatMap = safeMerge.map;
+                const nextSourceByTrain = { ...sourceByTrain };
+                for (const k of safeMerge.appliedTrainNumbers) {
+                  nextSourceByTrain[k] = "BACKEND";
+                }
+                verifiedCategoryMapRef.current = nextCatMap;
+                verifiedCategorySourceRef.current = nextSourceByTrain;
+                const revalidated = classifyAndValidateLiveSnapshot(result.trains, nextCatMap, {
+                  prevByInstanceId,
+                  stableCache: stableTrainCacheRef.current,
+                  sourceByTrain: nextSourceByTrain,
+                  allowReclassify: true,
+                });
+                const nowResolved = new Set(
+                  revalidated.verifiedTrains.map((t) => String(t.train_number || "").trim())
+                );
+                updateUnresolvedQueue(
+                  unresolvedQueueRef.current,
+                  revalidated.diagnosticQueue,
+                  nowResolved,
+                  Date.now()
+                );
+                if (revalidated.detectedChanges.length > 0) {
+                  detectedChangesRef.current = [
+                    ...detectedChangesRef.current,
+                    ...revalidated.detectedChanges,
+                  ].slice(-100);
+                }
+                if (revalidated.canPublishVerified) {
+                  applyPublishedSnapshot(revalidated, nextCatMap, catMeta, {
+                    retryCount: 1,
+                  });
+                }
+              }
+            })
+            .catch(() => {
+              // Non-blocking background recheck failure must never disrupt live map
+            });
+        }
+        return;
+      }
+
+      // Only block READY when ZERO verified trains can be published for a non-empty feed
+      // (e.g., missing/corrupt registry or total classification outage).
+      const retryDelays = [350, 850];
+      let retryAttempt = 0;
+      while (!validation.canPublishVerified && retryAttempt < retryDelays.length) {
+        await sleepWithAbort(retryDelays[retryAttempt], controller.signal);
+        if (controller.signal.aborted || reqSeq !== liveTrainsSeqRef.current) return;
+        retryAttempt += 1;
+
+        const refreshedBundle = await getVerifiedCategoryMapWithMeta({
+          signal: controller.signal,
+          forceRefresh: true,
+        });
+        if (controller.signal.aborted || reqSeq !== liveTrainsSeqRef.current) return;
+        catMap = refreshedBundle?.map || catMap;
+        catMeta = refreshedBundle?.meta || catMeta;
+        sourceByTrain = catMeta.sourceByTrain || sourceByTrain;
+        verifiedCategoryMapRef.current = catMap;
+        verifiedCategorySourceRef.current = sourceByTrain;
+        verifiedCategoryStatusRef.current =
+          Object.keys(catMap).length >= 16051 ? "READY" : "ERROR";
+
+        validation = classifyAndValidateLiveSnapshot(result.trains, catMap, {
+          prevByInstanceId,
+          stableCache: stableTrainCacheRef.current,
+          sourceByTrain,
+          allowReclassify: isRetry,
+        });
+        if (validation.canPublishVerified) {
+          applyPublishedSnapshot(validation, catMap, catMeta, { retryCount: retryAttempt });
+          return;
+        }
+      }
+
+      const unresolvedAll = validation.unresolvedTrains.map((u) => ({
+        train_number: u.train_number,
+        instance_id: u.instance_id,
+      }));
+      const unresolvedSample = unresolvedAll.slice(0, 25);
+      const invalidNumbersAll = Array.isArray(validation.invalidNumbers)
+        ? validation.invalidNumbers
+        : [];
+      const msg =
+        validation.unresolvedTrains.length > 0
+          ? `${validation.unresolvedTrains.length} active train${validation.unresolvedTrains.length === 1 ? "" : "s"} could not be verified in the classification registry.`
+          : `Classification validation failed (${validation.duplicateIds.length} duplicate, ${validation.colorMismatches.length} color mismatch, ${validation.invalidNumbers.length} invalid).`;
+
+      if (isInitialGate) {
+        setGateProgress({
+          total: validation.summary.totalInstances,
+          processed: validation.summary.totalInstances,
+          resolved: validation.summary.verifiedCount,
+          unresolved: validation.diagnosticQueue.length,
+        });
+        setGateError({
+          message: msg,
+          unresolvedCount: validation.unresolvedTrains.length,
+          unresolvedAll,
+          unresolvedSample,
+          invalidNumbers: invalidNumbersAll,
+          duplicateCount: validation.duplicateIds.length,
+          colorMismatchCount: validation.colorMismatches.length,
+        });
+        updateGateState(GATE_STATES.CLASSIFICATION_INCOMPLETE, {
+          summary: validation.summary,
+          errorMessage: msg,
+          unresolvedCount: validation.unresolvedTrains.length,
+          unresolvedAll,
+          unresolvedSample,
+          invalidNumbers: invalidNumbersAll,
+          duplicateIds: validation.duplicateIds,
+          colorMismatches: validation.colorMismatches,
+          retryCount: retryAttempt,
+        });
+      } else if (typeof window !== "undefined") {
+        window.__traintrackGateDiag = {
+          ...(window.__traintrackGateDiag || {}),
+          lastRefreshBlocked: true,
+          lastRefreshUnresolvedCount: validation.unresolvedTrains.length,
+          lastRefreshUnresolvedAll: unresolvedAll,
+          lastRefreshUnresolvedSample: unresolvedSample,
+          lastRefreshInvalidNumbers: invalidNumbersAll,
+          invalidNumbers: invalidNumbersAll,
+        };
+      }
       setLokoMeta({
         status: result.trains.length > 0 ? "LIVE" : "DATA_UNAVAILABLE",
         totalReturned: result.totalReturned,
         validCount: result.validCount,
         lastFetchAt: new Date().toISOString(),
-        errorMessage: null,
+        errorMessage: msg,
       });
+      return;
     } catch (err) {
       if (err?.name === "AbortError" || err?.code === "ERR_CANCELED") {
         return;
       }
-      // Preserve last successful positions temporarily, marked stale
-      setLiveTrains((prev) =>
-        prev.map((item) => ({ ...item, is_stale: true }))
-      );
+      const errMsg = err?.message || "Unable to reach Loko Live Map";
+      if (isInitialGate) {
+        setGateError({
+          message: errMsg,
+          unresolvedCount: 0,
+          unresolvedSample: [],
+        });
+        updateGateState(GATE_STATES.ERROR, { errorMessage: errMsg });
+      } else {
+        setLiveTrains((prev) => prev.map((item) => ({ ...item, is_stale: true })));
+      }
       setLokoMeta((prev) => ({
         ...prev,
         status: "CONNECTION_ERROR",
-        errorMessage: err?.message || "Unable to reach Loko Live Map",
+        errorMessage: errMsg,
       }));
     } finally {
       if (liveTrainsAbortRef.current === controller) {
         liveTrainsInFlightRef.current = false;
       }
     }
-  }, []);
+  }, [updateGateState]);
+
+  const journeyDateResolutionAbortRef = useRef(null);
+
+  const atlasPanelProps = {
+    layers: atlasLayers,
+    onToggleLayer: (key) =>
+      setAtlasLayers((prev) => ({ ...prev, [key]: !prev[key] })),
+    open: atlasLayersOpen,
+    onToggleOpen: () => setAtlasLayersOpen((o) => !o),
+  };
 
   useEffect(() => {
     if (!FEATURE_FLAGS.LIVE_MAP_ENABLED || activePage !== "Live Map") {
@@ -384,6 +668,51 @@ export default function App() {
       }
     }, LOKO_REFRESH_INTERVAL_MS);
 
+    // Lightweight background delta sync: pulls newly verified classifications
+    // from the backend verifier worker so provisional Others markers upgrade
+    // automatically across multiple open clients without manual refresh.
+    const updatesTimerId = setInterval(async () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+        return;
+      }
+      if (gateStateRef.current !== GATE_STATES.READY) return;
+      const res = await getClassificationUpdates(lastVerificationSeqRef.current);
+      if (!res?.ok || !res.count) return;
+      const safeMerge = mergeVerifiedUpdatesSafely(
+        verifiedCategoryMapRef.current,
+        res.updates,
+        verificationSeqByTrainRef.current
+      );
+      if (res.current_seq > lastVerificationSeqRef.current) {
+        lastVerificationSeqRef.current = res.current_seq;
+      }
+      if (safeMerge.appliedTrainNumbers.length === 0) return;
+      verifiedCategoryMapRef.current = safeMerge.map;
+      const upgradedSet = new Set(safeMerge.appliedTrainNumbers);
+      setLiveTrains((prev) =>
+        prev.map((item) => {
+          const tn = String(item?.train_number || "").trim();
+          if (!upgradedSet.has(tn)) return item;
+          const upd = safeMerge.map[tn];
+          if (!upd) return item;
+          return {
+            ...item,
+            train_category: upd.category,
+            display_category: upd.display_category || upd.category,
+            service_type: upd.service_type || upd.category,
+            train_color: upd.category_color,
+            train_name: upd.train_name || item.train_name,
+            classification_source: upd.classification_source || item.classification_source,
+            enrichment_status: "RESOLVED",
+            record_status: "VERIFIED",
+            verification_status: upd.verification_status || "VERIFIED",
+            is_provisional: false,
+            provisional_reason: null,
+          };
+        })
+      );
+    }, 30_000);
+
     const handleVisibility = () => {
       if (document.visibilityState === "visible") {
         loadLiveMapTrains();
@@ -401,6 +730,7 @@ export default function App() {
 
     return () => {
       clearInterval(intervalId);
+      clearInterval(updatesTimerId);
       if (typeof document !== "undefined") {
         document.removeEventListener("visibilitychange", handleVisibility);
       }
@@ -587,6 +917,8 @@ export default function App() {
     routeAbortRef.current = controller;
 
     clearSelectedStation();
+    setIsTrainPanelOpen(false);
+    setIsTrainPanelMinimized(false);
     clearSelectedTrain();
     setRouteIntelligence(null);
     setRouteError(null);
@@ -642,7 +974,10 @@ export default function App() {
           basic: {
             train_number: cleaned,
             train_name: sched.train_name || `Train ${cleaned}`,
-            train_type: sched.category || "Express",
+            train_type:
+              verifiedCategoryMapRef.current?.[cleaned]?.category ||
+              sched.category ||
+              "",
             total_distance_km: sched.total_distance_km ?? null,
             origin_station_code: stops[0]?.station_code || null,
             origin_station_name: stops[0]?.station_name || null,
@@ -673,94 +1008,9 @@ export default function App() {
     }
   }, [activePage, clearSelectedStation, clearSelectedTrain]);
 
-  const handleRequestTrainEnrichment = useCallback(async (trainNumber) => {
-    const tn = String(trainNumber || "").trim();
-    if (!tn) return;
-    if (readHoverCache(tn).hit) return;
-    if (hoverEnrichmentInFlightRef.current.has(tn)) return;
-
-    const verified = verifiedCategoryMapRef.current?.[tn];
-    if (
-      verified?.train_name &&
-      verified?.source_station_name &&
-      verified?.destination_station_name
-    ) {
-      return;
-    }
-
-    hoverEnrichmentInFlightRef.current.add(tn);
-    try {
-      const raw = await getLokoTrainSchedule(tn);
-      const sched = normalizeLokoSchedule(raw, tn);
-      if (sched) {
-        const resolvedName = sched.train_name || verified?.train_name || "";
-        const resolvedSrc =
-          sched.origin?.station_name || verified?.source_station_name || "";
-        const resolvedDst =
-          sched.destination?.station_name ||
-          verified?.destination_station_name ||
-          "";
-        const cls = resolveTrainClassification({
-          verifiedEntry: verified,
-          trainName: resolvedName,
-          explicitCategory: sched.train_category,
-        });
-        const entry = {
-          train_name: resolvedName,
-          source_station_name: resolvedSrc,
-          destination_station_name: resolvedDst,
-          train_category: cls.isResolved ? cls.category : null,
-        };
-        if (cls.isResolved) {
-          hoverEnrichmentCacheRef.current.set(tn, { entry, expiresAt: 0 });
-          stableTrainCacheRef.current.set(tn, entry);
-        } else {
-          hoverEnrichmentCacheRef.current.set(tn, {
-            entry: null,
-            expiresAt: Date.now() + HOVER_EMPTY_RETRY_MS,
-          });
-        }
-        setLiveTrains((prev) =>
-          prev.map((item) => {
-            if (String(item?.train_number || "").trim() !== tn) return item;
-            return mergeLiveTrainMetadata(item, item, {
-              verifiedEntry: verified,
-              cachedEntry: entry,
-              catStatus: verifiedCategoryStatusRef.current,
-            });
-          })
-        );
-      } else {
-        hoverEnrichmentCacheRef.current.set(tn, {
-          entry: null,
-          expiresAt: Date.now() + HOVER_EMPTY_RETRY_MS,
-        });
-        setLiveTrains((prev) =>
-          prev.map((item) =>
-            String(item?.train_number || "").trim() === tn &&
-            item.enrichment_status !== "RESOLVED"
-              ? { ...item, enrichment_status: "UNKNOWN" }
-              : item
-          )
-        );
-      }
-    } catch {
-      hoverEnrichmentCacheRef.current.set(tn, {
-        entry: null,
-        expiresAt: Date.now() + HOVER_FAIL_RETRY_MS,
-      });
-      setLiveTrains((prev) =>
-        prev.map((item) =>
-          String(item?.train_number || "").trim() === tn &&
-          item.enrichment_status !== "RESOLVED"
-            ? { ...item, enrichment_status: "FAILED" }
-            : item
-        )
-      );
-    } finally {
-      hoverEnrichmentInFlightRef.current.delete(tn);
-    }
-  }, []);
+  // Classification happens exclusively inside the atomic initialization/refresh gate.
+  // Hover must never trigger API classification or mutate a train's category/color.
+  const handleRequestTrainEnrichment = useCallback(() => {}, []);
 
   const handleClearLiveTracking = useCallback(() => {
     journeyDateResolutionAbortRef.current?.abort();
@@ -768,6 +1018,7 @@ export default function App() {
     setLiveSelectionTarget(null);
     setJourneyDateUnavailable(false);
     setJourneyDateOverride(undefined);
+    setIsTrainPanelOpen(false);
     setIsTrainPanelMinimized(false);
     syncTrainDateUrl(null, null);
     clearSelectedTrain();
@@ -870,7 +1121,12 @@ export default function App() {
   const needsInitialMap =
     activePage === "Station Explorer" ||
     (activePage === "Live Map" && FEATURE_FLAGS.LIVE_MAP_ENABLED);
-  const initialReadyToFade = initialMinElapsed && (!needsInitialMap || initialMapReady);
+  const needsLiveClassificationGate =
+    activePage === "Live Map" && FEATURE_FLAGS.LIVE_MAP_ENABLED;
+  // Reveal map & infrastructure immediately when ready — never block unrelated map
+  // features behind train classification (train-marker layers remain hidden until READY).
+  const initialReadyToFade =
+    initialMinElapsed && (!needsInitialMap || initialMapReady);
   useEffect(() => {
     if (!initialReadyToFade || initialLoaderDismissed) return undefined;
     const fadeT = window.setTimeout(() => setInitialLoaderDismissed(true), 260);
@@ -896,6 +1152,7 @@ export default function App() {
       journeyDateResolutionAbortRef.current?.abort();
       journeyDateResolutionAbortRef.current = null;
       setLiveSelectionTarget(null);
+      setIsTrainPanelOpen(false);
       setIsTrainPanelMinimized(false);
       if (activePage === "Live Map" || selectedTrain) {
         clearSelectedTrain();
@@ -999,14 +1256,12 @@ export default function App() {
 
       const catMap = verifiedCategoryMapRef.current || {};
       const verified = catMap[activeTn] || null;
-      const resolvedCat = resolveTrainCategory({
-        verifiedEntry: verified,
-        trainName: selectedTrain?.train_name || liveSelectionTarget?.trainName || "",
-        explicitCategory:
-          matchedLive?.train_category ||
-          selectedTrain?.category ||
-          liveSelectionTarget?.category,
-      });
+      const resolvedCat =
+        verified?.category ||
+        matchedLive?.train_category ||
+        selectedTrain?.category ||
+        liveSelectionTarget?.category ||
+        "";
 
       setLiveSelectionTarget({
         trainNumber: activeTn,
@@ -1065,6 +1320,7 @@ export default function App() {
         ? options.journeyDate
         : explicitDateStr || "";
 
+    setIsTrainPanelOpen(true);
     setIsTrainPanelMinimized(false);
     setJourneyDateUnavailable(false);
     clearSelectedStation();
@@ -1165,22 +1421,8 @@ export default function App() {
     return result;
   };
 
-  // Restore train + originating journey date from URL query params once on initial load
-  useEffect(() => {
-    if (urlRestoreDoneRef.current || typeof window === "undefined") return;
-    urlRestoreDoneRef.current = true;
-    const parsed = parseLocation(window.location);
-    const urlTrain = String(parsed.params?.get("train") || "").trim();
-    const urlDate = String(parsed.params?.get("date") || "").trim();
-    if (/^\d{4,6}$/.test(urlTrain)) {
-      const validDate = /^\d{4}-\d{2}-\d{2}$/.test(urlDate) ? urlDate : "";
-      handleSearch(urlTrain, {
-        journeyDate: validDate || undefined,
-        selectionSource: SELECTION_SOURCES.MANUAL_SEARCH,
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Do not auto-restore or reopen the Train Details panel after a full page reload.
+  // URL query parameters (?train=...&date=...) must never automatically open the panel on mount.
 
   const handleSelectLiveTrain = useCallback(
     async (trainItem) => {
@@ -1196,6 +1438,7 @@ export default function App() {
       clearRouteIntelligence();
       setCoverageOpen(false);
       setJourneyDateUnavailable(false);
+      setIsTrainPanelOpen(true);
       setIsTrainPanelMinimized(false);
       setPrefillTrainNumber(tn);
 
@@ -1261,7 +1504,7 @@ export default function App() {
             : "Journey-start date could not be reliably determined from live or timetable evidence. Confirm the journey date using the date picker above.";
         setLiveSelectionTarget({
           trainNumber: tn,
-          category: trainItem?.train_category || "Express",
+          category: resolvedCat || trainItem?.train_category || "",
           journeyDate: "",
           resolutionSource: resolution.resolutionSource,
           confidence: resolution.confidence,
@@ -1341,6 +1584,8 @@ export default function App() {
           {initialMapError && !initialLoaderDismissed && (
             <div
               role="alert"
+              data-testid="initial-map-error"
+              data-gate-state="MAP_ERROR"
               style={{
                 marginTop: 18,
                 padding: "12px 16px",
@@ -1348,7 +1593,7 @@ export default function App() {
                 background: "rgba(18, 25, 42, 0.92)",
                 border: "1px solid rgba(214, 83, 112, 0.55)",
                 color: "#E2E8F0",
-                maxWidth: 360,
+                maxWidth: 380,
                 textAlign: "center",
                 fontSize: 13,
                 lineHeight: 1.45,
@@ -1398,7 +1643,7 @@ export default function App() {
             routeIntelligence ||
             routeLoading ||
             routeError ||
-            ((selectedTrain || liveSelectionTarget) && !isTrainPanelMinimized)
+            ((isTrainPanelOpen && (selectedTrain || liveSelectionTarget)) && !isTrainPanelMinimized)
               ? " has-side-drawer-open"
               : ""
           }`}
@@ -1438,6 +1683,7 @@ export default function App() {
               journeyProgress={journeyProgress}
               routeIntelligence={routeIntelligence}
               liveTrains={liveTrains}
+              classificationReady={gateState === GATE_STATES.READY}
               onSelectLiveTrain={handleSelectLiveTrain}
               onRequestTrainEnrichment={handleRequestTrainEnrichment}
               selectedStation={selectedStation}
@@ -1466,12 +1712,136 @@ export default function App() {
               animateLiveMarkers={activePage === "Live Map"}
             />
 
+            {needsLiveClassificationGate && gateState !== GATE_STATES.READY && (
+              gateState === GATE_STATES.CLASSIFICATION_INCOMPLETE || gateState === GATE_STATES.ERROR ? (
+                <div
+                  className="tt-classification-pill is-error"
+                  role="alert"
+                  data-testid="classification-gate-error"
+                  data-gate-state={gateState}
+                >
+                  <div className="tt-classification-pill-title">
+                    {gateState === GATE_STATES.CLASSIFICATION_INCOMPLETE
+                      ? "Train Classification Incomplete"
+                      : "Live Train Feed Unavailable"}
+                  </div>
+                  <div className="tt-classification-pill-body">
+                    {gateError?.message || "Unable to verify active train classifications."}
+                    {gateProgress.total > 0 ? (
+                      <div className="tt-classification-pill-meta">
+                        Resolved {gateProgress.resolved.toLocaleString()} / {gateProgress.total.toLocaleString()} trains
+                      </div>
+                    ) : null}
+                    {gateError?.unresolvedSample?.length > 0 ? (
+                      <div className="tt-classification-pill-meta">
+                        Unresolved:{" "}
+                        {gateError.unresolvedSample
+                          .slice(0, 8)
+                          .map((u) => u.train_number)
+                          .join(", ")}
+                        {gateError.unresolvedCount > 8
+                          ? ` (+${gateError.unresolvedCount - 8} more)`
+                          : ""}
+                      </div>
+                    ) : null}
+                    {gateError?.invalidNumbers?.length > 0 ? (
+                      <div
+                        className="tt-classification-pill-meta"
+                        data-testid="classification-gate-invalid-list"
+                      >
+                        Invalid ({gateError.invalidNumbers.length}):{" "}
+                        {gateError.invalidNumbers
+                          .map(
+                            (inv) =>
+                              `${String(inv.raw_train_number ?? inv.raw ?? "")} [${
+                                inv.current_station || "—"
+                              }→${inv.next_station || "—"}, type=${
+                                inv.type_id ?? "—"
+                              }]`
+                          )
+                          .join("; ")}
+                      </div>
+                    ) : null}
+                  </div>
+                  <div style={{ display: "flex", gap: 8, marginTop: 4, flexWrap: "wrap", justifyContent: "center" }}>
+                    <button
+                      type="button"
+                      className="tt-classification-pill-retry"
+                      data-testid="classification-gate-retry"
+                      onClick={() => loadLiveMapTrains({ isRetry: true })}
+                    >
+                      Retry
+                    </button>
+                    {gateError?.invalidNumbers?.length > 0 ? (
+                      <button
+                        type="button"
+                        className="tt-classification-pill-retry"
+                        data-testid="classification-gate-copy-invalid"
+                        onClick={() => {
+                          const jsonText = JSON.stringify(
+                            gateError.invalidNumbers,
+                            null,
+                            2
+                          );
+                          navigator.clipboard?.writeText?.(jsonText).catch(() => {});
+                        }}
+                      >
+                        Copy Invalid Diagnostics ({gateError.invalidNumbers.length})
+                      </button>
+                    ) : null}
+                    {gateError?.unresolvedAll?.length > 0 ? (
+                      <button
+                        type="button"
+                        className="tt-classification-pill-retry"
+                        data-testid="classification-gate-copy"
+                        onClick={() => {
+                          const text = gateError.unresolvedAll
+                            .map((u) => u.train_number)
+                            .join(", ");
+                          navigator.clipboard?.writeText?.(text).catch(() => {});
+                        }}
+                      >
+                        Copy IDs ({gateError.unresolvedAll.length})
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="tt-classification-pill"
+                  role="status"
+                  aria-live="polite"
+                  data-testid="classification-gate-status"
+                  data-gate-state={gateState}
+                >
+                  <span className="tt-classification-pill-spinner" aria-hidden="true" />
+                  <span className="tt-classification-pill-label">
+                    {gateState === GATE_STATES.FETCHING_LIVE_FEED
+                      ? "Fetching live trains…"
+                      : gateState === GATE_STATES.LOADING_CLASSIFICATION_REGISTRY
+                      ? gateProgress.total > 0
+                        ? `Loading registry · ${gateProgress.total.toLocaleString()} trains`
+                        : "Loading classification registry…"
+                      : gateState === GATE_STATES.CLASSIFYING_TRAINS
+                      ? gateProgress.total > 0
+                        ? `Classifying trains · ${gateProgress.resolved.toLocaleString()} / ${gateProgress.total.toLocaleString()}`
+                        : "Classifying trains…"
+                      : gateState === GATE_STATES.VALIDATING_CLASSIFICATIONS
+                      ? gateProgress.total > 0
+                        ? `Validating · ${gateProgress.resolved.toLocaleString()} / ${gateProgress.total.toLocaleString()}`
+                        : "Validating classifications…"
+                      : "Preparing live trains…"}
+                  </span>
+                </div>
+              )
+            )}
+
             <a
               href="https://loko.devh.in"
               target="_blank"
               rel="noopener noreferrer"
               className={`tt-loko-watermark ${
-                (selectedTrain || liveSelectionTarget || selectedStation || routeIntelligence) &&
+                ((isTrainPanelOpen && (selectedTrain || liveSelectionTarget)) || selectedStation || routeIntelligence) &&
                 !isTrainPanelMinimized
                   ? "is-shifted"
                   : ""
@@ -1508,6 +1878,7 @@ export default function App() {
               onSelectStation={handleSelectStation}
             />
           ) : (
+            isTrainPanelOpen &&
             (selectedTrain || liveSelectionTarget) && (
               <TrainDetailsPanel
                 train={selectedTrain}

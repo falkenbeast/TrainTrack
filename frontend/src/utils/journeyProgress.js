@@ -284,19 +284,26 @@ export function buildJourneyProgress({ train, position, routeGeometry } = {}) {
   const stations = train?.stations || [];
   const lastStation = stations[stations.length - 1];
 
-  const totalDistanceKm =
+  const roundOneDecimal = (v) =>
+    typeof v === "number" && Number.isFinite(v)
+      ? Math.round(v * 10) / 10
+      : null;
+
+  const totalDistanceKm = roundOneDecimal(
     typeof train?.total_distance_km === "number"
       ? train.total_distance_km
       : typeof lastStation?.distance_km === "number"
       ? lastStation.distance_km
-      : null;
+      : null
+  );
 
-  const coveredDistanceKm =
+  const coveredDistanceKm = roundOneDecimal(
     typeof train?.current_distance_km === "number"
       ? train.current_distance_km
       : typeof position?.distance_covered_km === "number"
       ? position.distance_covered_km
-      : null;
+      : null
+  );
 
   const remainingDistanceKm =
     typeof totalDistanceKm === "number" && typeof coveredDistanceKm === "number"

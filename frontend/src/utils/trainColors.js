@@ -35,7 +35,7 @@ const ORDERED_NAME_PATTERNS = [
   ["Shatabdi", /\bshatabdi\b/],
   ["Duronto", /\bduronto\b/],
   ["Sampark Kranti", /\b(?:sampark\s+kranti|s\.?\s*kranti)\b/],
-  ["Superfast Express", /\b(?:super\s*fast|sf|s\s+f\s+(?:express|exp|mail|special|spl|intercity))\b/],
+  ["Superfast Express", /(?<!\bnon\s)\b(?:super\s*fast|sf\s*(?:express|exp)|sf|s\s+f\s+(?:express|exp|mail|special|spl|intercity))\b/],
   ["Express", /\b(?:express|exp)\b/],
 ];
 
@@ -187,12 +187,18 @@ export function computeLiveTrainInstanceId(train) {
 
 /**
  * Determine whether a live-train marker should be visible under the active
- * category filter. Genuinely unresolved trains stay visible whenever at least
- * one category is enabled so they never disappear just because "Others" is off.
+ * category filter:
+ * - Hide All (empty set): hide all train markers.
+ * - All Categories enabled (unfiltered): keep genuinely unresolved trains
+ *   visible with the grey #64748B fallback so classification gaps stay visible.
+ * - Specific category or subset selected: hide unresolved trains so they
+ *   never bypass active category filters.
  */
 export function isTrainVisibleForCategories(cls, activeCategorySet) {
   if (!activeCategorySet || activeCategorySet.size === 0) return false;
-  if (!cls || !cls.isResolved) return true;
+  if (!cls || !cls.isResolved) {
+    return APPROVED_TRAIN_CATEGORIES.every((cat) => activeCategorySet.has(cat));
+  }
   return activeCategorySet.has(cls.category);
 }
 
@@ -267,6 +273,9 @@ export function mergeLiveTrainMetadata(
     source_station_name: sourceStation,
     destination_station_name: destStation,
     train_category: cls.isResolved ? cls.category : null,
+    display_category: cls.isResolved ? clean(verifiedEntry?.display_category) || cls.category : null,
+    service_type: cls.isResolved ? clean(verifiedEntry?.service_type) || cls.category : null,
+    classification_source: cls.source,
     train_color: cls.color,
     enrichment_status: enrichmentStatus,
   };

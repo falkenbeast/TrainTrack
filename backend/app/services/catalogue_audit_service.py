@@ -242,10 +242,11 @@ def _classify_live_label_safely(label: str, train_number: str) -> str | None:
         return "Sampark Kranti"
     if "garib rath" in low or "humsafar" in low or "hmsfr" in low or "mail" in low:
         return "Others"
-    if "sf exp" in low or "s f" in low or "superfast" in low:
-        return "Superfast Express"
-    if "exp" in low and "sf" not in low:
-        return "Express"
+    from app.services.train_classification_service import classify_train_by_name
+
+    name_res = classify_train_by_name(label)
+    if name_res.category_name in ("Superfast Express", "Express"):
+        return name_res.category_name
     return None
 
 

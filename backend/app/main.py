@@ -13,6 +13,7 @@ from app.core.database import check_database_connection, dispose_engine
 from app.core.logging_config import configure_logging
 from app.core.security import get_client_ip, rate_limiter
 from app.services.catalogue_verification_scheduler import catalogue_verification_scheduler
+from app.workers.classification_verifier import classification_verifier
 from app.workers.scheduler import ntes_scheduler
 
 
@@ -43,10 +44,13 @@ async def lifespan(app: FastAPI):
         await catalogue_verification_scheduler.start()
     else:
         logger.info("Catalogue verification scheduler disabled by configuration.")
+    if settings.CLASSIFICATION_VERIFY_SCHEDULER_ENABLED:
+        await classification_verifier.start()
 
     try:
         yield
     finally:
+        await classification_verifier.stop()
         await catalogue_verification_scheduler.stop()
         await ntes_scheduler.stop()
         await run_in_threadpool(dispose_engine)

@@ -487,35 +487,59 @@ export function useTrainTracking() {
               Number.isFinite(Number(posObj.longitude)) &&
               posObj.position_status !== "POSITION_UNAVAILABLE"
           );
-          const rawProvStatus = liveRec
-            ? "RUNNING"
-            : dataMode === "FUTURE"
-            ? "YET_TO_START"
-            : trainObj?.journey_status &&
-              !["SCHEDULED", "HISTORICAL", "NOT_SCHEDULED", "YET_TO_START"].includes(
-                String(trainObj.journey_status).toUpperCase()
-              )
-            ? trainObj.journey_status
-            : undefined;
+          const rawStatusUpper = String(trainObj?.journey_status || "").toUpperCase();
+          const hasVerifiedOriginDep = Boolean(
+            originStop?.departure?.actual &&
+              (typeof originStop.departure.actual === "object"
+                ? originStop.departure.actual.time
+                : originStop.departure.actual)
+          );
+          const rawProvStatus =
+            dataMode === "FUTURE"
+              ? "YET_TO_START"
+              : rawStatusUpper &&
+                !["SCHEDULED", "HISTORICAL", "NOT_SCHEDULED", "YET_TO_START"].includes(
+                  rawStatusUpper
+                )
+              ? rawStatusUpper
+              : undefined;
+          const actualDepIso =
+            hasVerifiedOriginDep && typeof originStop?.departure?.actual === "object"
+              ? originStop.departure.actual.date && originStop.departure.actual.time
+                ? `${originStop.departure.actual.date}T${originStop.departure.actual.time}:00+05:30`
+                : originStop.departure.actual.time || undefined
+              : hasVerifiedOriginDep
+              ? originStop?.departure?.actual || undefined
+              : undefined;
+          const actualArrIso =
+            typeof destStop?.arrival?.actual === "object" && destStop?.arrival?.actual?.time
+              ? destStop.arrival.actual.date
+                ? `${destStop.arrival.actual.date}T${destStop.arrival.actual.time}:00+05:30`
+                : destStop.arrival.actual.time
+              : typeof destStop?.arrival?.actual === "string"
+              ? destStop.arrival.actual
+              : undefined;
           try {
             return await getTrainLifecycle(
               trainNumber,
               {
                 journey_date: trainObj?.journey_date || journeyDate,
                 provider_status: rawProvStatus,
+                loco_status: rawProvStatus,
                 has_live_position: hasLiveCoords,
-                actual_departure_at:
-                  typeof originStop?.departure?.actual === "object"
-                    ? originStop?.departure?.actual?.time || undefined
-                    : originStop?.departure?.actual || undefined,
-                actual_final_arrival_at:
-                  typeof destStop?.arrival?.actual === "object"
-                    ? destStop?.arrival?.actual?.time || undefined
-                    : destStop?.arrival?.actual || undefined,
-                provider_reported_completed:
-                  String(trainObj?.journey_status || "").toUpperCase() === "COMPLETED",
-                cancelled:
-                  String(trainObj?.journey_status || "").toUpperCase() === "CANCELLED",
+                actual_departure_at: actualDepIso,
+                actual_final_arrival_at: actualArrIso,
+                provider_reported_completed: rawStatusUpper === "COMPLETED",
+                cancelled: rawStatusUpper === "CANCELLED",
+                not_operated: rawStatusUpper === "NOT_OPERATED",
+                observation_timestamp:
+                  posObj?.source_updated_at ||
+                  liveRec?.observation_timestamp ||
+                  undefined,
+                delay_minutes:
+                  typeof trainObj?.delay_minutes === "number"
+                    ? trainObj.delay_minutes
+                    : undefined,
               },
               signal
             );
@@ -536,9 +560,14 @@ export function useTrainTracking() {
         if (lifecycleData) {
           hydratedTrain = { ...hydratedTrain, lifecycle: lifecycleData };
         }
+        const lifecycleAllowsActivePosition =
+          !lifecycleData ||
+          lifecycleData.operational_status === "RUNNING" ||
+          Boolean(lifecycleData.show_estimated_marker);
         const effectivePosition =
           dataMode === "FUTURE" ||
           dataMode === "HISTORICAL" ||
+          !lifecycleAllowsActivePosition ||
           (lifecycleData && !lifecycleData.show_estimated_marker)
             ? null
             : position;

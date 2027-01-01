@@ -1,8 +1,4 @@
 import { TRAIN_CATEGORY_COLORS, UNRESOLVED_TRAIN_COLOR } from "./trainColors";
-import {
-  EMPTY_ZONE_BOUNDARIES_GEOJSON,
-  RAILWAY_ZONE_CENTROIDS_GEOJSON,
-} from "./railwayZones";
 
 export const INDIA_LABEL_BOUNDARY = {
   type: "MultiPolygon",
@@ -134,14 +130,6 @@ export function createAtlasStyle(visualStyleId = "standard") {
         type: "geojson",
         promoteId: "instance_id",
         data: EMPTY_FEATURE_COLLECTION,
-      },
-      "railway-zone-boundaries": {
-        type: "geojson",
-        data: EMPTY_ZONE_BOUNDARIES_GEOJSON,
-      },
-      "railway-zone-labels": {
-        type: "geojson",
-        data: RAILWAY_ZONE_CENTROIDS_GEOJSON,
       },
     },
     layers: [
@@ -1348,60 +1336,6 @@ export function createAtlasStyle(visualStyleId = "standard") {
           ],
           "text-halo-color": "#0f111a",
           "text-halo-width": 1.4,
-        },
-      },
-      {
-        id: "railway-zone-boundaries-line",
-        type: "line",
-        source: "railway-zone-boundaries",
-        layout: {
-          visibility: "none",
-          "line-join": "round",
-          "line-cap": "round",
-        },
-        paint: {
-          "line-color": ["coalesce", ["get", "color"], "#66BFFF"],
-          "line-width": ["interpolate", ["linear"], ["zoom"], 3.5, 1.3, 6, 1.8],
-          "line-opacity": 0.72,
-          "line-dasharray": [4, 2.5],
-        },
-      },
-      {
-        id: "railway-zone-centroids",
-        type: "circle",
-        source: "railway-zone-labels",
-        layout: {
-          visibility: "none",
-        },
-        paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3.5, 3.2, 6, 4.2],
-          "circle-color": ["coalesce", ["get", "color"], "#66BFFF"],
-          "circle-opacity": 0.72,
-          "circle-stroke-color": "#0B0E17",
-          "circle-stroke-width": 1.4,
-          "circle-stroke-opacity": 0.9,
-        },
-      },
-      {
-        id: "railway-zone-labels",
-        type: "symbol",
-        source: "railway-zone-labels",
-        layout: {
-          visibility: "none",
-          "text-field": ["get", "code"],
-          "text-font": ["Noto Sans Regular"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 3.5, 10.5, 5.5, 12.5],
-          "text-letter-spacing": 0.08,
-          "text-offset": [0, 0.95],
-          "text-anchor": "top",
-          "text-allow-overlap": false,
-          "text-optional": true,
-        },
-        paint: {
-          "text-color": ["coalesce", ["get", "color"], "#CBD5E1"],
-          "text-halo-color": "#070A12",
-          "text-halo-width": 1.6,
-          "text-opacity": 0.92,
         },
       },
     ],

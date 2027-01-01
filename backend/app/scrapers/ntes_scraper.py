@@ -196,6 +196,18 @@ def extract_station_identity(stop_row):
         if code_match:
             station_code = code_match.group(1)
 
+    # Small/rural halts often omit the PF badge in NTES; safely recover the
+    # trailing standalone uppercase station code from bold tokens without
+    # matching platform/distance/status labels.
+    if station_code is None:
+        _reserved = {"PF", "KM", "KMS", "DAY", "SRC", "DST", "ARR", "DEP", "MIN", "HR", "DIV", "ON", "TIME"}
+        for bold in bold_elements[1:]:
+            bold_text = clean_text(bold.get_text(" ", strip=True))
+            standalone = re.match(r"^([A-Z][A-Z0-9]{1,5})\b", bold_text)
+            if standalone and standalone.group(1) not in _reserved:
+                station_code = standalone.group(1)
+                break
+
     distance_match = re.search(r"\b(\d+)\s*KMs?\b", text, re.I)
     distance = int(distance_match.group(1)) if distance_match else None
 

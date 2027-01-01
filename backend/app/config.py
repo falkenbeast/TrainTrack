@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     CATALOGUE_VERIFY_SCHEDULER_ENABLED: bool = False
     CATALOGUE_VERIFY_INTERVAL_SECONDS: int = 604800
 
+    # Background classification verifier for provisional live trains
+    CLASSIFICATION_VERIFY_SCHEDULER_ENABLED: bool = True
+    CLASSIFICATION_VERIFY_INTERVAL_SECONDS: int = 30
+
     # Stage 22.2: Progressive Fleet Ingestion Scheduler (disabled & dry-run by default)
     FLEET_INGESTION_ENABLED: bool = False
     FLEET_DRY_RUN: bool = True

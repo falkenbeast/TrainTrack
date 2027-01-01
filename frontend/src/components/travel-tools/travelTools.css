@@ -882,7 +882,9 @@
 
 @media (max-width: 768px) {
   .tt-tools-shell {
-    padding: 66px 14px max(96px, calc(env(safe-area-inset-bottom) + 84px));
+    padding: max(66px, calc(env(safe-area-inset-top) + 56px)) max(14px, env(safe-area-inset-right)) max(96px, calc(env(safe-area-inset-bottom) + 84px)) max(14px, env(safe-area-inset-left));
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .t3-title {
@@ -921,7 +923,7 @@
   }
 
   .t3-map-box {
-    height: 300px;
+    height: min(300px, 46dvh);
   }
 
   .t3-stop-popover {

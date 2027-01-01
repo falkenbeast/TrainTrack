@@ -261,15 +261,43 @@ test("mergeLiveTrainMetadata keeps Others orange distinct from genuinely unresol
   assert.equal(genuineOthers.enrichment_status, "RESOLVED");
 });
 
-test("isTrainVisibleForCategories keeps unresolved trains visible when Others is toggled off", () => {
+test("isTrainVisibleForCategories shows unresolved only in All Categories and hides them when filtered", () => {
+  const allCats = new Set(APPROVED_TRAIN_CATEGORIES);
   const withoutOthers = new Set(
     APPROVED_TRAIN_CATEGORIES.filter((c) => c !== "Others")
   );
   const unresolvedCls = resolveTrainClassification({ trainName: "", explicitCategory: null });
   const othersCls = resolveTrainClassification({ verifiedEntry: { category: "Others" } });
-  assert.equal(isTrainVisibleForCategories(unresolvedCls, withoutOthers), true);
-  assert.equal(isTrainVisibleForCategories(othersCls, withoutOthers), false);
+  const shatabdiCls = resolveTrainClassification({ verifiedEntry: { category: "Shatabdi" } });
+  const janShatabdiCls = resolveTrainClassification({ verifiedEntry: { category: "Jan Shatabdi" } });
+
+  // All Categories enabled: unresolved stays visible with grey fallback
+  assert.equal(isTrainVisibleForCategories(unresolvedCls, allCats), true);
+  assert.equal(isTrainVisibleForCategories(othersCls, allCats), true);
+
+  // Hide All: nothing visible
   assert.equal(isTrainVisibleForCategories(unresolvedCls, new Set()), false);
+  assert.equal(isTrainVisibleForCategories(othersCls, new Set()), false);
+
+  // Subset filter (Others toggled off): unresolved MUST be hidden
+  assert.equal(isTrainVisibleForCategories(unresolvedCls, withoutOthers), false);
+  assert.equal(isTrainVisibleForCategories(othersCls, withoutOthers), false);
+
+  // Every individual category tested explicitly (including Shatabdi vs Jan Shatabdi)
+  for (const cat of APPROVED_TRAIN_CATEGORIES) {
+    const single = new Set([cat]);
+    assert.equal(isTrainVisibleForCategories(unresolvedCls, single), false, `${cat}: unresolved must be hidden`);
+    const matchCls = resolveTrainClassification({ verifiedEntry: { category: cat } });
+    assert.equal(isTrainVisibleForCategories(matchCls, single), true, `${cat}: own category must be visible`);
+    assert.equal(matchCls.color, TRAIN_CATEGORY_COLORS[cat].color);
+    for (const otherCat of APPROVED_TRAIN_CATEGORIES) {
+      if (otherCat === cat) continue;
+      const otherCls = resolveTrainClassification({ verifiedEntry: { category: otherCat } });
+      assert.equal(isTrainVisibleForCategories(otherCls, single), false, `${cat}: ${otherCat} must be hidden`);
+    }
+  }
+  assert.equal(isTrainVisibleForCategories(shatabdiCls, new Set(["Jan Shatabdi"])), false);
+  assert.equal(isTrainVisibleForCategories(janShatabdiCls, new Set(["Shatabdi"])), false);
 });
 
 test("mergeLiveTrainMetadata never infers LIVE status from category or name", () => {
@@ -302,6 +330,106 @@ test("Sampark Kranti official S Kranti abbreviation resolves identically in fron
   }
 });
 
+test("EXP and SF EXP abbreviations match Express (#FF5EC4) and Superfast Express (#00C2A8) with token awareness and priority", () => {
+  for (const name of [
+    "EXP",
+    "EXP.",
+    "INTERCITY EXP",
+    "PASSENGER EXP",
+    "PASSENGER/EXP",
+    "MAIL EXP",
+    "INTERCITY-EXP",
+    "MAIL/EXP",
+    "EXPRESS",
+  ]) {
+    const cls = resolveTrainClassification({ trainName: name });
+    assert.equal(cls.isResolved, true, name);
+    assert.equal(cls.category, "Express", name);
+    assert.equal(cls.color, "#FF5EC4", name);
+  }
+
+  for (const name of [
+    "SF EXP",
+    "SF-EXP",
+    "SF/EXP",
+    "SF_EXP",
+    "SF.EXP",
+    "SF-EXP.",
+    "S.F.EXP",
+    "S.F.-EXP",
+    "SFEXP",
+    "SFEXPRESS",
+    "CHENNAI SF EXP",
+    "HOWRAH SF-EXP",
+    "MUMBAI SFEXP",
+    "DELHI SUPERFAST EXP",
+    "DELHI SUPER FAST EXP",
+    "DELHI SUPERFAST-EXP",
+    "DELHI SUPER-FAST EXP",
+    "MUMBAI SUPERFAST EXPRESS",
+    "Example S.F. Express",
+  ]) {
+    const cls = resolveTrainClassification({ trainName: name });
+    assert.equal(cls.isResolved, true, name);
+    assert.equal(cls.category, "Superfast Express", name);
+    assert.equal(cls.color, "#00C2A8", name);
+  }
+
+  for (const name of [
+    "NON-SF EXP",
+    "NON-SUPERFAST EXP",
+    "MYSORE - SFG EXP",
+    "SFD EXPRESS",
+  ]) {
+    const cls = resolveTrainClassification({ trainName: name });
+    assert.equal(cls.isResolved, true, name);
+    assert.equal(cls.category, "Express", name);
+    assert.equal(cls.color, "#FF5EC4", name);
+  }
+
+  for (const name of [
+    "EXPORT SHUTTLE",
+    "EXPERIMENT SPECIAL",
+    "EXPERT LOCAL",
+    "EXPLORER MEMU",
+    "COMPLEX PASSENGER",
+    "EXPECTED DEMU",
+    "INDEX LOCAL",
+    "EXP123 SPECIAL",
+    "SAFETY SPECIAL",
+    "TRANSFER LOCAL",
+    "SATISFACTION MEMU",
+    "MYSF PASSENGER",
+    "SF123 LOCAL",
+    "CLASSIFICATION DEMO",
+  ]) {
+    const cls = resolveTrainClassification({ trainName: name });
+    assert.equal(cls.category, "Others", name);
+  }
+
+  for (const [name, expected] of [
+    ["HOWRAH RAJDHANI EXP", "Rajdhani"],
+    ["BHOPAL SHATABDI EXP", "Shatabdi"],
+    ["ERNAKULAM JAN SHATABDI EXP", "Jan Shatabdi"],
+    ["SEALDAH DURONTO EXP", "Duronto"],
+    ["VANDE BHARAT EXP", "Vande Bharat"],
+    ["MP SAMPARK KRANTI EXP", "Sampark Kranti"],
+    ["CHENNAI SF EXP", "Superfast Express"],
+    ["MUMBAI SUPERFAST EXP", "Superfast Express"],
+  ]) {
+    const cls = resolveTrainClassification({ trainName: name });
+    assert.equal(cls.category, expected, name);
+  }
+
+  // Verified higher-priority entry must never be overridden by EXP/SF in name
+  const verifiedWins = resolveTrainClassification({
+    verifiedEntry: { category: "Rajdhani" },
+    trainName: "HOWRAH SFEXP",
+  });
+  assert.equal(verifiedWins.category, "Rajdhani");
+  assert.equal(verifiedWins.color, TRAIN_CATEGORY_COLORS.Rajdhani.color);
+});
+
 test("directional / multi-day concurrent instances keep distinct stable instance IDs", () => {
   const runDay1 = computeLiveTrainInstanceId({ train_number: "01449", day_offset: 1 });
   const runDay2 = computeLiveTrainInstanceId({ train_number: "01449", day_offset: 2 });
@@ -310,15 +438,19 @@ test("directional / multi-day concurrent instances keep distinct stable instance
   assert.equal(runDay2, "01449:offset_2");
 });
 
-test("frontend verifiedRegistryOverlay.json contains all key verified reclassifications", async () => {
+test("frontend verifiedRegistryOverlay.json has full parity with backend registry", async () => {
   const fs = await import("node:fs");
   const path = await import("node:path");
-  const overlayPath = path.resolve(
-    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")),
-    "../src/data/verifiedRegistryOverlay.json"
-  );
+  const baseDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+  const overlayPath = path.resolve(baseDir, "../src/data/verifiedRegistryOverlay.json");
+  const registryPath = path.resolve(baseDir, "../../backend/data/train_classification_registry.json");
   const payload = JSON.parse(fs.readFileSync(overlayPath, "utf-8"));
+  const registry = JSON.parse(fs.readFileSync(registryPath, "utf-8"));
+  const regRecords = registry.records;
+
   assert.ok(payload.version);
+  assert.equal(Object.keys(payload.data).length, Object.keys(regRecords).length);
+  assert.equal(payload.count, Object.keys(payload.data).length);
   assert.equal(payload.data["12461"]?.category, "Vande Bharat");
   assert.equal(payload.data["12462"]?.category, "Vande Bharat");
   assert.equal(payload.data["12121"]?.category, "Sampark Kranti");
@@ -328,7 +460,15 @@ test("frontend verifiedRegistryOverlay.json contains all key verified reclassifi
   assert.equal(payload.data["02423"]?.category, "Rajdhani");
   assert.equal(payload.data["05697"]?.category, "Express");
   assert.equal(payload.data["12275"]?.category, "Express");
-  for (const [tn, entry] of Object.entries(payload.data)) {
-    assert.ok(APPROVED_TRAIN_CATEGORIES.includes(entry.category), `${tn}: ${entry.category}`);
+  assert.equal(payload.data["22330"]?.category, "Express");
+  assert.ok("00132" in payload.data, "Leading-zero train number 00132 must be preserved");
+  assert.ok("00150" in payload.data, "Leading-zero train number 00150 must be preserved");
+
+  for (const [tn, regEntry] of Object.entries(regRecords)) {
+    const ovEntry = payload.data[tn];
+    assert.ok(ovEntry, `Missing train ${tn} in overlay`);
+    assert.equal(ovEntry.category, regEntry.display_category, `Category mismatch for ${tn}`);
+    assert.equal(ovEntry.service_type, regEntry.service_type || regEntry.display_category, `service_type mismatch for ${tn}`);
+    assert.ok(APPROVED_TRAIN_CATEGORIES.includes(ovEntry.category), `${tn}: ${ovEntry.category}`);
   }
 });

@@ -9,59 +9,88 @@ import {
   Users,
   Mail,
   Eye,
+  Map as MapIcon,
+  Code2,
+  Server,
 } from "lucide-react";
 import { buildPageUrl } from "../utils/appRouter";
+import SiteAttributionFooter from "../components/common/SiteAttributionFooter";
 import "./aboutPage.css";
 
-const DATA_SOURCES = [
+const CLOSING_CREDIT_GROUPS = [
   {
-    name: "Loko",
-    usage: "Train schedules, running information, PNR lookups, and coach details where available.",
-    license: "Public attribution required",
-    url: "https://loko.devh.in",
-    accent: "ice",
+    id: "train-data",
+    title: "Train Data",
+    items: [
+      {
+        name: "Loko",
+        url: "https://loko.devh.in/",
+        desc: "Primary Live Map data, schedules, running status, routes, delays, PNR and coach information.",
+      },
+      {
+        name: "Indian Railways / NTES",
+        url: "https://enquiry.indianrail.gov.in/mntes/",
+        desc: "Actual arrival/departure timing fallback.",
+      },
+      {
+        name: "Transit Radar / Bengawalk",
+        url: "https://transit.bengawalk.com/",
+        desc: "GTFS-RT, Travel Tools and punctuality analytics. Not the main Live Map provider.",
+      },
+    ],
   },
   {
-    name: "Transit Radar, Bengawalk",
-    usage: "Operational railway position feeds used for coverage and analytics.",
-    license: "ODbL-1.0",
-    url: "https://transit.bengawalk.com",
-    accent: "cyan",
+    id: "mapping-geographic-data",
+    title: "Mapping & Geographic Data",
+    items: [
+      {
+        name: "OpenFreeMap",
+        url: "https://openfreemap.org/",
+        desc: "Vector basemap.",
+      },
+      {
+        name: "OpenStreetMap",
+        url: "https://www.openstreetmap.org/copyright",
+        desc: "Geographic data, railway tracks and boundaries (ODbL).",
+      },
+      {
+        name: "DataMeet",
+        url: "https://github.com/datameet/railways",
+        desc: "Indian Railways station coordinates (CC BY 4.0).",
+      },
+    ],
   },
   {
-    name: "OpenStreetMap",
-    usage: "Railway network alignments, boundaries, and geographic context.",
-    license: "ODbL 1.0",
-    url: "https://www.openstreetmap.org/copyright",
-    accent: "emerald",
+    id: "technology",
+    title: "Technology",
+    items: [
+      {
+        name: "MapLibre GL JS",
+        url: "https://maplibre.org/",
+        desc: "Interactive map rendering (BSD-3-Clause).",
+      },
+    ],
   },
   {
-    name: "OpenFreeMap",
-    usage: "Vector basemap tiles powering interactive railway maps.",
-    license: "OpenFreeMap / OpenStreetMap data",
-    url: "https://openfreemap.org/",
-    accent: "violet",
-  },
-  {
-    name: "MapLibre GL JS",
-    usage: "Open-source interactive map rendering engine.",
-    license: "BSD-3-Clause",
-    url: "https://maplibre.org/",
-    accent: "indigo",
-  },
-  {
-    name: "DataMeet",
-    usage: "Open Indian Railways station coordinate dataset.",
-    license: "CC-BY-4.0",
-    url: "https://github.com/datameet/railways",
-    accent: "amber",
-  },
-  {
-    name: "Indian Railways / CRIS / NTES",
-    usage: "Public enquiry reference for supplemental arrival and departure records where available.",
-    license: "No official affiliation",
-    url: "https://enquiry.indianrail.gov.in/",
-    accent: "slate",
+    id: "infrastructure",
+    title: "Infrastructure",
+    items: [
+      {
+        name: "Google Cloud Run",
+        url: "https://cloud.google.com/run",
+        desc: "Backend hosting.",
+      },
+      {
+        name: "Neon PostgreSQL + PostGIS",
+        url: "https://neon.tech/",
+        desc: "Database.",
+      },
+      {
+        name: "Cloudflare Workers",
+        url: "https://workers.cloudflare.com/",
+        desc: "Frontend delivery and API proxy.",
+      },
+    ],
   },
 ];
 
@@ -239,51 +268,7 @@ export default function AboutPage({ onSelectPage }) {
           </div>
         </section>
 
-        {/* 6. DATA SOURCES AND CREDITS — Blue-Indigo */}
-        <section className="tt-about-card tt-about-accent-indigo">
-          <div className="tt-about-card-header">
-            <Database size={17} className="tt-about-icon" />
-            <h2>Data Sources and Credits</h2>
-          </div>
-
-          <div className="tt-sources-grid" data-testid="about-sources-grid">
-            {DATA_SOURCES.map((src) => (
-              <article
-                key={src.name}
-                className={`tt-source-item tt-source-accent-${src.accent}`}
-                data-testid="about-source-card"
-              >
-                <div className="tt-source-top">
-                  <strong className="tt-source-name">{src.name}</strong>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tt-about-link tt-source-visit"
-                    aria-label={`Visit ${src.name} (opens in a new tab)`}
-                    data-testid="about-source-visit-link"
-                  >
-                    <span>Visit</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
-                </div>
-                <p className="tt-source-desc">{src.usage}</p>
-                <small className="tt-source-license">{src.license}</small>
-              </article>
-            ))}
-          </div>
-
-          <div className="tt-about-disclaimer">
-            <ShieldCheck size={15} className="tt-about-icon" />
-            <span>
-              TrainTrack is an independent project by Falkenbeast Labs and is
-              not officially affiliated with or endorsed by Indian Railways or
-              CRIS.
-            </span>
-          </div>
-        </section>
-
-        {/* 7. DEVELOPER / FALKENBEAST LABS — Violet */}
+        {/* 6. DEVELOPER / FALKENBEAST LABS — Violet */}
         <section
           className="tt-about-card tt-about-accent-violet"
           data-testid="about-developer-section"
@@ -330,6 +315,56 @@ export default function AboutPage({ onSelectPage }) {
             </span>
           </p>
         </section>
+
+        {/* 7. CLOSING CREDITS & FOOTER — Minimal portfolio-style section at page bottom */}
+        <footer
+          className="tt-closing-credits"
+          data-testid="about-closing-credits"
+          aria-label="Data sources and credits"
+        >
+          <div className="tt-closing-head">
+            <h2>Data Sources &amp; Credits</h2>
+            <p className="tt-closing-disclaimer">
+              <ShieldCheck size={13} className="tt-closing-shield" aria-hidden="true" />
+              <span>
+                Independent project by Falkenbeast Labs. Not affiliated with or
+                endorsed by Indian Railways, CRIS, or NTES.
+              </span>
+            </p>
+          </div>
+
+          <div className="tt-closing-grid" data-testid="about-sources-grid">
+            {CLOSING_CREDIT_GROUPS.map((group) => (
+              <div
+                key={group.id}
+                className="tt-closing-col"
+                data-testid={`about-group-${group.id}`}
+              >
+                <h3>{group.title}</h3>
+                <ul className="tt-closing-list">
+                  {group.items.map((item) => (
+                    <li key={item.name} data-testid="about-source-card">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tt-closing-link"
+                      >
+                        <span>{item.name}</span>
+                        <ExternalLink size={10} aria-hidden="true" />
+                      </a>
+                      <span className="tt-closing-desc">{item.desc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="tt-closing-bottom">
+            <SiteAttributionFooter className="tt-closing-attribution-line" />
+          </div>
+        </footer>
       </div>
     </div>
   );

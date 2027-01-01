@@ -25,7 +25,19 @@ LIFECYCLE_STATES = (
     "RECENTLY_COMPLETED",
     "COMPLETED_EXPIRED",
     "CANCELLED",
+    "NOT_OPERATED",
     "UNKNOWN",
+)
+
+OPERATIONAL_STATUSES = (
+    "YET_TO_START",
+    "RUNNING",
+    "DELAYED",
+    "CANCELLED",
+    "NOT_OPERATED",
+    "SCHEDULED",
+    "STATUS_UNAVAILABLE",
+    "COMPLETED",
 )
 
 ROUTE_PRESENTATION_MODES = {
@@ -34,8 +46,32 @@ ROUTE_PRESENTATION_MODES = {
     "RECENTLY_COMPLETED": "COMPLETED_GREEN",
     "COMPLETED_EXPIRED": "PLANNED_WHITE",
     "CANCELLED": "NEUTRAL",
+    "NOT_OPERATED": "NEUTRAL",
     "UNKNOWN": "NEUTRAL",
 }
+
+
+def _format_human_date(d: date) -> str:
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
+def _norm_provider_status(raw: str | None) -> str:
+    s = str(raw or "").strip().upper().replace(" ", "_").replace("-", "_")
+    if not s:
+        return ""
+    if "CANCEL" in s:
+        return "CANCELLED"
+    if s in ("NOT_OPERATED", "DID_NOT_OPERATE", "NOT_RUN", "NOT_RUNNING_ON_DATE"):
+        return "NOT_OPERATED"
+    if s in ("COMPLETED", "END", "ENDED", "ARRIVED", "FINISHED"):
+        return "COMPLETED"
+    if s == "DELAYED":
+        return "DELAYED"
+    if s in ("RUNNING", "LIVE", "IN_TRANSIT"):
+        return "RUNNING"
+    if s in ("YET_TO_START", "NOT_STARTED", "UPCOMING", "SCHEDULED"):
+        return "YET_TO_START"
+    return s
 
 _DAY_TOKEN_MAP = {
     "MON": 0, "M": 0,
@@ -173,53 +209,153 @@ def resolve_journey_lifecycle(
     destination_journey_day: int | None = 1,
     running_days: str | None = None,
     provider_status: str | None = None,
+    loco_status: str | None = None,
+    ntes_status: str | None = None,
     has_live_position: bool = False,
     actual_final_arrival_at: str | datetime | None = None,
     actual_departure_at: str | datetime | None = None,
     provider_completed_at: str | datetime | None = None,
     provider_reported_completed: bool = False,
     cancelled: bool = False,
+    loco_cancelled: bool = False,
+    ntes_cancelled: bool = False,
+    not_operated: bool = False,
+    provider_error: bool = False,
+    provider_empty: bool = False,
+    observation_timestamp: str | datetime | None = None,
+    max_observation_age_seconds: int = 7200,
+    delay_minutes: int | None = None,
+    provider_service_date: date | None = None,
     reference_now: datetime | None = None,
 ) -> dict[str, Any]:
     """
     Canonical backend journey lifecycle resolver.
-    Distinguishes: UPCOMING, RUNNING, RECENTLY_COMPLETED, COMPLETED_EXPIRED, CANCELLED, UNKNOWN.
-    Applies the central 5-hour grace period in IST.
+    Distinguishes internal `lifecycle_state` (UPCOMING, RUNNING, RECENTLY_COMPLETED,
+    COMPLETED_EXPIRED, CANCELLED, NOT_OPERATED, UNKNOWN) AND authoritative 8-state
+    `operational_status` (YET_TO_START, RUNNING, DELAYED, CANCELLED, NOT_OPERATED,
+    SCHEDULED, STATUS_UNAVAILABLE, COMPLETED), kept strictly separate from
+    `data_availability` (AVAILABLE, PARTIAL, UNAVAILABLE, CONFLICT).
+    All railway service times are interpreted in Asia/Kolkata (IST).
     """
     now_dt = now_ist(reference_now)
     today_ist = now_dt.date()
     svc_date = service_date or today_ist
+    human_date = _format_human_date(svc_date)
 
     sched_dep_dt = compute_scheduled_datetime_ist(svc_date, scheduled_departure_str, 1)
     dest_day = int(destination_journey_day or 1)
     sched_arr_dt = compute_scheduled_datetime_ist(svc_date, scheduled_arrival_str, dest_day)
-    # Infer overnight if arrival clock < departure clock and journey_day wasn't bumped
     if sched_dep_dt and sched_arr_dt and sched_arr_dt < sched_dep_dt and dest_day <= 1:
         sched_arr_dt = sched_arr_dt + timedelta(days=1)
 
     dest_date = sched_arr_dt.date() if sched_arr_dt else svc_date
-    actual_arr_dt = parse_iso_datetime_ist(actual_final_arrival_at, default_date=dest_date)
-    actual_dep_dt = parse_iso_datetime_ist(actual_departure_at, default_date=svc_date)
-    provider_comp_dt = parse_iso_datetime_ist(provider_completed_at, default_date=dest_date)
+    sched_dep_hhmm = sched_dep_dt.strftime("%H:%M") if sched_dep_dt else None
 
-    p_status = str(provider_status or "").strip().upper()
-    is_cancelled = bool(cancelled or p_status == "CANCELLED")
+    # 1. Journey-instance isolation: reject provider payload belonging to another date
+    instance_mismatch = bool(
+        provider_service_date is not None and provider_service_date != svc_date
+    )
 
-    # Determine completion timestamp + evidence source
-    completion_ts: datetime | None = None
-    completion_evidence: str | None = None
-    # Never treat a future timestamp as an already-recorded actual final arrival
+    # 2. Stale-observation guard: ignore expired provider updates when evaluating transitions
+    obs_dt = parse_iso_datetime_ist(observation_timestamp)
+    observation_stale = bool(
+        obs_dt is not None
+        and (now_dt - obs_dt).total_seconds() > max_observation_age_seconds
+    )
+
+    eff_provider_usable = not instance_mismatch and not observation_stale
+
+    actual_arr_dt = (
+        None
+        if instance_mismatch
+        else parse_iso_datetime_ist(actual_final_arrival_at, default_date=dest_date)
+    )
+    actual_dep_dt = (
+        None
+        if instance_mismatch
+        else parse_iso_datetime_ist(actual_departure_at, default_date=svc_date)
+    )
+    # Guard against impossible early departure (> 2 hours before scheduled origin departure)
+    if actual_dep_dt is not None and sched_dep_dt is not None:
+        if (sched_dep_dt - actual_dep_dt).total_seconds() > 7200:
+            actual_dep_dt = None
+
+    # Never treat a future timestamp (> 5 min ahead) as an already-verified actual departure/arrival
+    verified_actual_dep = (
+        actual_dep_dt is not None and actual_dep_dt <= now_dt + timedelta(minutes=5)
+    )
     actual_arrival_available = (
         actual_arr_dt is not None and actual_arr_dt <= now_dt + timedelta(minutes=5)
     )
 
-    if actual_arr_dt is not None and actual_arr_dt <= now_dt + timedelta(minutes=5):
+    provider_comp_dt = (
+        None
+        if not eff_provider_usable
+        else parse_iso_datetime_ist(provider_completed_at, default_date=dest_date)
+    )
+
+    norm_p = _norm_provider_status(provider_status) if eff_provider_usable else ""
+    norm_loco = _norm_provider_status(loco_status) if eff_provider_usable else ""
+    norm_ntes = _norm_provider_status(ntes_status) if eff_provider_usable else ""
+
+    eff_loco_cancelled = bool(eff_provider_usable and (loco_cancelled or norm_loco == "CANCELLED"))
+    eff_ntes_cancelled = bool(eff_provider_usable and (ntes_cancelled or norm_ntes == "CANCELLED"))
+
+    # Detect authoritative cancellation disagreement between Loco and NTES
+    loco_contradicts_cancel = norm_loco in ("RUNNING", "DELAYED", "COMPLETED", "YET_TO_START")
+    ntes_contradicts_cancel = norm_ntes in ("RUNNING", "DELAYED", "COMPLETED", "YET_TO_START")
+    provider_conflict: dict[str, Any] | None = None
+    if (eff_loco_cancelled and ntes_contradicts_cancel) or (
+        eff_ntes_cancelled and loco_contradicts_cancel
+    ):
+        provider_conflict = {
+            "loco_status": "CANCELLED" if eff_loco_cancelled else (norm_loco or "UNKNOWN"),
+            "ntes_status": "CANCELLED" if eff_ntes_cancelled else (norm_ntes or "UNKNOWN"),
+            "reason": "CANCELLATION_DISAGREEMENT",
+        }
+
+    is_cancelled = False
+    if provider_conflict is None:
+        is_cancelled = bool(
+            eff_loco_cancelled
+            or eff_ntes_cancelled
+            or (eff_provider_usable and (cancelled or norm_p == "CANCELLED"))
+        )
+
+    is_not_operated = bool(
+        not is_cancelled
+        and provider_conflict is None
+        and (
+            (eff_provider_usable and not_operated)
+            or norm_loco == "NOT_OPERATED"
+            or norm_ntes == "NOT_OPERATED"
+            or norm_p == "NOT_OPERATED"
+        )
+    )
+
+    eff_status = norm_loco or norm_ntes or norm_p
+    eff_delay = (
+        delay_minutes
+        if eff_provider_usable and isinstance(delay_minutes, int) and not isinstance(delay_minutes, bool)
+        else None
+    )
+
+    # Determine completion timestamp + evidence source
+    completion_ts: datetime | None = None
+    completion_evidence: str | None = None
+
+    if actual_arrival_available and actual_arr_dt is not None:
         completion_ts = actual_arr_dt
         completion_evidence = "ACTUAL_ARRIVAL"
     elif provider_comp_dt is not None and provider_comp_dt <= now_dt + timedelta(minutes=5):
         completion_ts = provider_comp_dt
         completion_evidence = "PROVIDER_COMPLETED"
-    elif (provider_reported_completed or p_status == "COMPLETED") and sched_arr_dt is not None and now_dt >= sched_arr_dt:
+    elif (
+        eff_provider_usable
+        and (provider_reported_completed or eff_status == "COMPLETED")
+        and sched_arr_dt is not None
+        and now_dt >= sched_arr_dt
+    ):
         completion_ts = sched_arr_dt
         completion_evidence = "SCHEDULED_WITH_COMPLETION_EVIDENCE"
 
@@ -227,6 +363,9 @@ def resolve_journey_lifecycle(
         state: str,
         *,
         passenger_status: str,
+        operational_status: str,
+        status_message: str | None = None,
+        data_availability: str = "AVAILABLE",
         route_mode: str,
         show_marker: bool,
         progress_pct: float | None = None,
@@ -241,14 +380,21 @@ def resolve_journey_lifecycle(
         return {
             "train_number": str(train_number),
             "lifecycle_state": state,
+            "operational_status": operational_status,
             "passenger_status": passenger_status,
             "display_status": passenger_status,
+            "status_message": status_message,
+            "data_availability": data_availability,
+            "provider_conflict": provider_conflict,
+            "observation_stale": observation_stale,
+            "instance_mismatch": instance_mismatch,
+            "delay_minutes": eff_delay,
             "service_date": svc_date.isoformat(),
             "origin": origin_station,
             "destination": destination_station,
             "scheduled_departure": sched_dep_dt.isoformat() if sched_dep_dt else None,
             "scheduled_arrival": sched_arr_dt.isoformat() if sched_arr_dt else None,
-            "actual_departure": actual_dep_dt.isoformat() if actual_dep_dt else None,
+            "actual_departure": actual_dep_dt.isoformat() if (actual_dep_dt and verified_actual_dep) else None,
             "actual_final_arrival": actual_arr_dt.isoformat() if actual_arr_dt else None,
             "actual_arrival_available": actual_arrival_available,
             "final_arrival_station": destination_station,
@@ -268,16 +414,58 @@ def resolve_journey_lifecycle(
             "status_note": status_note,
         }
 
-    # 1. CANCELLED (handled internally; passenger-facing status remains YET TO START)
-    if is_cancelled:
+    # 0. Authoritative provider conflict about cancellation -> never assert CANCELLED
+    if provider_conflict is not None:
         return _build_payload(
-            "CANCELLED",
+            "UNKNOWN",
             passenger_status="YET TO START",
+            operational_status="STATUS_UNAVAILABLE",
+            status_message="Live running status is currently unavailable. This does not confirm cancellation.",
+            data_availability="CONFLICT",
             route_mode="PLANNED_WHITE",
             show_marker=False,
             progress_pct=0.0,
             status_note=None,
-            evidence_source="CANCELLATION_EVIDENCE",
+            evidence_source="PROVIDER_CONFLICT",
+            evidence_confidence="LOW",
+        )
+
+    # 1. CANCELLED (authoritative unconflicted evidence only)
+    if is_cancelled:
+        cancel_src = (
+            "NTES_CANCELLATION"
+            if eff_ntes_cancelled and not eff_loco_cancelled
+            else "LOCO_CANCELLATION"
+            if eff_loco_cancelled
+            else "CANCELLATION_EVIDENCE"
+        )
+        return _build_payload(
+            "CANCELLED",
+            passenger_status="YET TO START",
+            operational_status="CANCELLED",
+            status_message=f"This train has been cancelled for {human_date}.",
+            data_availability="AVAILABLE",
+            route_mode="PLANNED_WHITE",
+            show_marker=False,
+            progress_pct=0.0,
+            status_note=None,
+            evidence_source=cancel_src,
+            evidence_confidence="HIGH",
+        )
+
+    # 1b. NOT_OPERATED (authoritative confirmation service did not run on selected date)
+    if is_not_operated:
+        return _build_payload(
+            "NOT_OPERATED",
+            passenger_status="YET TO START",
+            operational_status="NOT_OPERATED",
+            status_message=f"This service did not operate on {human_date}.",
+            data_availability="AVAILABLE",
+            route_mode="PLANNED_WHITE",
+            show_marker=False,
+            progress_pct=0.0,
+            status_note=None,
+            evidence_source="NON_OPERATION_EVIDENCE",
             evidence_confidence="HIGH",
         )
 
@@ -289,6 +477,9 @@ def resolve_journey_lifecycle(
             return _build_payload(
                 "RECENTLY_COMPLETED",
                 passenger_status="COMPLETED",
+                operational_status="COMPLETED",
+                status_message="Journey completed.",
+                data_availability="AVAILABLE",
                 route_mode="COMPLETED_GREEN",
                 show_marker=False,
                 progress_pct=100.0,
@@ -299,17 +490,17 @@ def resolve_journey_lifecycle(
                 evidence_confidence="HIGH" if actual_arrival_available else "MEDIUM",
             )
 
-        # Grace period (> 5 hours) expired -> transition to next scheduled service if known
         next_date = find_next_scheduled_service_date(
             max(svc_date, today_ist),
             running_days,
             include_after_date=(today_ist > svc_date),
         )
-        # If today's departure already passed, advance past today
         if next_date == today_ist and scheduled_departure_str:
             cand_dep = compute_scheduled_datetime_ist(next_date, scheduled_departure_str, 1)
             if cand_dep and cand_dep <= now_dt:
-                next_date = find_next_scheduled_service_date(today_ist, running_days, include_after_date=False)
+                next_date = find_next_scheduled_service_date(
+                    today_ist, running_days, include_after_date=False
+                )
         next_dep = (
             compute_scheduled_datetime_ist(next_date, scheduled_departure_str, 1)
             if next_date
@@ -318,6 +509,9 @@ def resolve_journey_lifecycle(
         return _build_payload(
             "COMPLETED_EXPIRED",
             passenger_status="YET TO START",
+            operational_status="COMPLETED",
+            status_message="Journey completed.",
+            data_availability="AVAILABLE",
             route_mode="PLANNED_WHITE",
             show_marker=False,
             progress_pct=0.0,
@@ -328,14 +522,16 @@ def resolve_journey_lifecycle(
             evidence_confidence="HIGH" if next_date else "MEDIUM",
         )
 
-    # 3. UPCOMING or non-operating date before any unverified RUNNING fallback
     operates = is_train_operating_on_date(svc_date, running_days)
-    has_running_evidence = bool(has_live_position or (actual_dep_dt is not None and actual_arr_dt is None))
+    is_before_sched_dep = sched_dep_dt is not None and now_dt < sched_dep_dt
+    has_eff_live_pos = bool(has_live_position and eff_provider_usable)
 
+    # 3. Non-operating weekday without actual departure evidence
     if (
         operates is False
-        and not has_running_evidence
-        and p_status not in ("RUNNING", "LIVE", "IN_TRANSIT", "DELAYED")
+        and not verified_actual_dep
+        and not has_eff_live_pos
+        and eff_status not in ("RUNNING", "DELAYED")
     ):
         next_date = find_next_scheduled_service_date(
             max(svc_date, today_ist),
@@ -357,6 +553,9 @@ def resolve_journey_lifecycle(
             return _build_payload(
                 "UPCOMING",
                 passenger_status="YET TO START",
+                operational_status="YET_TO_START",
+                status_message=f"Scheduled departure at {sched_dep_hhmm} IST" if sched_dep_hhmm else None,
+                data_availability="AVAILABLE",
                 route_mode="PLANNED_WHITE",
                 show_marker=False,
                 progress_pct=0.0,
@@ -367,10 +566,51 @@ def resolve_journey_lifecycle(
                 evidence_confidence="HIGH",
             )
 
-    if sched_dep_dt is not None and now_dt < sched_dep_dt and operates is not False and not has_running_evidence:
+    # 4. Verified legitimate actual origin departure (including early departures!) -> RUNNING
+    if verified_actual_dep and actual_arr_dt is None:
+        return _build_payload(
+            "RUNNING",
+            passenger_status="RUNNING",
+            operational_status="RUNNING",
+            status_message=None,
+            data_availability="AVAILABLE",
+            route_mode="PROGRESS_SPLIT",
+            show_marker=bool(has_eff_live_pos),
+            status_note=None,
+            evidence_source="ACTUAL_DEPARTURE",
+            evidence_confidence="HIGH",
+        )
+
+    # 5. Explicit provider-confirmed DELAYED departure (before actual departure)
+    if eff_status == "DELAYED" and not verified_actual_dep:
+        delay_msg = (
+            f"Departure delayed by {eff_delay} minutes"
+            if eff_delay is not None and eff_delay > 0
+            else "Departure delayed"
+        )
+        return _build_payload(
+            "UPCOMING" if is_before_sched_dep else "RUNNING",
+            passenger_status="YET TO START" if is_before_sched_dep else "RUNNING",
+            operational_status="DELAYED",
+            status_message=delay_msg,
+            data_availability="AVAILABLE",
+            route_mode="PLANNED_WHITE" if is_before_sched_dep else "PROGRESS_SPLIT",
+            show_marker=False if is_before_sched_dep else bool(has_eff_live_pos),
+            progress_pct=0.0 if is_before_sched_dep else None,
+            status_note=None,
+            evidence_source="PROVIDER_DELAYED",
+            evidence_confidence="HIGH" if eff_delay is not None else "MEDIUM",
+        )
+
+    # 6. Pre-departure guard: BEFORE scheduled origin departure with NO verified actual departure,
+    #    parked coordinates or unverified RUNNING provider strings MUST NOT trigger RUNNING!
+    if is_before_sched_dep and operates is not False:
         return _build_payload(
             "UPCOMING",
             passenger_status="YET TO START",
+            operational_status="YET_TO_START",
+            status_message=f"Scheduled departure at {sched_dep_hhmm} IST" if sched_dep_hhmm else "Yet to start",
+            data_availability="UNAVAILABLE" if (provider_error or provider_empty or observation_stale) else "AVAILABLE",
             route_mode="PLANNED_WHITE",
             show_marker=False,
             progress_pct=0.0,
@@ -379,51 +619,82 @@ def resolve_journey_lifecycle(
             evidence_confidence="HIGH",
         )
 
-    # 4. RUNNING (only when supported by reliable running evidence)
-    if p_status in ("RUNNING", "LIVE", "IN_TRANSIT", "DELAYED") or has_running_evidence:
+    # 7. At/after scheduled origin departure: fresh authoritative provider running evidence
+    if (eff_status in ("RUNNING", "DELAYED") or has_eff_live_pos) and not is_before_sched_dep:
         return _build_payload(
             "RUNNING",
             passenger_status="RUNNING",
-            route_mode="PROGRESS_SPLIT",
-            show_marker=bool(has_live_position),
-            status_note=None,
-            evidence_source="LIVE_POSITION" if has_live_position else "PROVIDER_STATUS",
-            evidence_confidence="HIGH" if (has_live_position or actual_dep_dt) else "MEDIUM",
-        )
-
-    # 5. UPCOMING for next scheduled operating journey when today's departure passed without live/completion evidence
-    if svc_date >= today_ist and running_days is not None and (sched_dep_dt is None or now_dt >= sched_dep_dt):
-        next_date = find_next_scheduled_service_date(
-            max(svc_date, today_ist),
-            running_days,
-            include_after_date=False,
-        )
-        if next_date is not None:
-            next_dep = (
-                compute_scheduled_datetime_ist(next_date, scheduled_departure_str, 1)
-                if scheduled_departure_str
+            operational_status="DELAYED" if eff_status == "DELAYED" else "RUNNING",
+            status_message=(
+                f"Departure delayed by {eff_delay} minutes"
+                if eff_status == "DELAYED" and eff_delay is not None and eff_delay > 0
                 else None
-            )
-            return _build_payload(
-                "UPCOMING",
-                passenger_status="YET TO START",
-                route_mode="PLANNED_WHITE",
-                show_marker=False,
-                progress_pct=0.0,
-                next_svc_date=next_date,
-                next_dep_dt=next_dep,
-                status_note=None,
-                evidence_source="TIMETABLE_NEXT_OPERATING_DAY",
-                evidence_confidence="MEDIUM",
-            )
+            ),
+            data_availability="AVAILABLE",
+            route_mode="PROGRESS_SPLIT",
+            show_marker=bool(has_eff_live_pos),
+            status_note=None,
+            evidence_source="LIVE_POSITION" if has_eff_live_pos else "PROVIDER_STATUS",
+            evidence_confidence="HIGH" if (has_eff_live_pos or verified_actual_dep) else "MEDIUM",
+        )
 
-    # 6. UPCOMING fallback when provider explicitly reports upcoming/scheduled without timetable clock
-    if p_status in ("YET_TO_START", "UPCOMING", "SCHEDULED") and (
-        sched_dep_dt is None or now_dt < sched_dep_dt
-    ):
+    # 8. Explicit provider failure or empty response -> STATUS_UNAVAILABLE (never CANCELLED)
+    if provider_error or provider_empty or observation_stale or instance_mismatch:
+        return _build_payload(
+            "UNKNOWN",
+            passenger_status="YET TO START",
+            operational_status="STATUS_UNAVAILABLE",
+            status_message="Live running status is currently unavailable. This does not confirm cancellation.",
+            data_availability="UNAVAILABLE",
+            route_mode="PLANNED_WHITE",
+            show_marker=False,
+            progress_pct=0.0,
+            status_note=None,
+            evidence_source="PROVIDER_UNAVAILABLE",
+            evidence_confidence="LOW",
+        )
+
+    # 9. Scheduled departure time has passed with no verified departure, cancellation, or error
+    if sched_dep_dt is not None and now_dt >= sched_dep_dt and not verified_actual_dep:
+        # Preserve legacy UPCOMING next-service lookup ONLY when running_days is known and svc_date >= today_ist
+        next_date = (
+            find_next_scheduled_service_date(
+                max(svc_date, today_ist),
+                running_days,
+                include_after_date=False,
+            )
+            if svc_date >= today_ist and running_days is not None
+            else None
+        )
+        next_dep = (
+            compute_scheduled_datetime_ist(next_date, scheduled_departure_str, 1)
+            if next_date and scheduled_departure_str
+            else None
+        )
+        return _build_payload(
+            "UNKNOWN",
+            passenger_status="YET TO START",
+            operational_status="SCHEDULED",
+            status_message=f"Scheduled departure was {sched_dep_hhmm} IST. Actual departure is not yet confirmed.",
+            data_availability="PARTIAL",
+            route_mode="PLANNED_WHITE",
+            show_marker=False,
+            progress_pct=0.0,
+            next_svc_date=next_date,
+            next_dep_dt=next_dep,
+            status_note=None,
+            evidence_source="INSUFFICIENT_DEPARTURE_EVIDENCE",
+            evidence_confidence="LOW",
+        )
+
+    # 10. UPCOMING fallback when provider explicitly reports upcoming/scheduled without timetable clock
+    if eff_status == "YET_TO_START" and (sched_dep_dt is None or now_dt < sched_dep_dt):
         return _build_payload(
             "UPCOMING",
             passenger_status="YET TO START",
+            operational_status="YET_TO_START",
+            status_message=f"Scheduled departure at {sched_dep_hhmm} IST" if sched_dep_hhmm else "Yet to start",
+            data_availability="AVAILABLE",
             route_mode="PLANNED_WHITE",
             show_marker=False,
             progress_pct=0.0,
@@ -435,6 +706,9 @@ def resolve_journey_lifecycle(
     return _build_payload(
         "UNKNOWN",
         passenger_status="YET TO START",
+        operational_status="STATUS_UNAVAILABLE",
+        status_message="Live running status is currently unavailable. This does not confirm cancellation.",
+        data_availability="UNAVAILABLE",
         route_mode="PLANNED_WHITE",
         show_marker=False,
         progress_pct=0.0,
@@ -450,12 +724,22 @@ def resolve_train_lifecycle_from_db(
     train_number: str,
     service_date: date | None = None,
     provider_status: str | None = None,
+    loco_status: str | None = None,
+    ntes_status: str | None = None,
     has_live_position: bool = False,
     actual_final_arrival_at: str | None = None,
     actual_departure_at: str | None = None,
     provider_completed_at: str | None = None,
     provider_reported_completed: bool = False,
     cancelled: bool = False,
+    loco_cancelled: bool = False,
+    ntes_cancelled: bool = False,
+    not_operated: bool = False,
+    provider_error: bool = False,
+    provider_empty: bool = False,
+    observation_timestamp: str | None = None,
+    delay_minutes: int | None = None,
+    provider_service_date: date | None = None,
     reference_now: datetime | None = None,
 ) -> dict[str, Any]:
     """
@@ -560,12 +844,22 @@ def resolve_train_lifecycle_from_db(
         destination_journey_day=dest_day,
         running_days=running_days,
         provider_status=eff_status,
+        loco_status=loco_status,
+        ntes_status=ntes_status,
         has_live_position=has_live_position,
         actual_final_arrival_at=eff_actual_arr,
         actual_departure_at=eff_actual_dep,
         provider_completed_at=provider_completed_at,
         provider_reported_completed=provider_reported_completed,
         cancelled=cancelled,
+        loco_cancelled=loco_cancelled,
+        ntes_cancelled=ntes_cancelled,
+        not_operated=not_operated,
+        provider_error=provider_error,
+        provider_empty=provider_empty,
+        observation_timestamp=observation_timestamp,
+        delay_minutes=delay_minutes,
+        provider_service_date=provider_service_date,
         reference_now=reference_now,
     )
     _persist_lifecycle_record(db, result, provider_status=eff_status, cancelled=cancelled)

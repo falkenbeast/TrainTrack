@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0",
+  "ledger_version": "2027.01.2",
+  "updated_at": "2027-01-01T08:25:00+00:00",
+  "description": "Durable canonical service-identity and effective-dated train-number history/alias ledger. Train numbers are time-bounded assignments, never permanent identities. Reused numbers belonging to different services are strictly separated under distinct service_identity values.",
+  "services": [
+    {
+      "service_identity": "SVC_SR_ERANAD_EXP_DN",
+      "canonical_name": "Mangaluru Central - Thiruvananthapuram Central Eranad Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "DN",
+      "assignments": [
+        {
+          "train_number": "16605",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "evidence_source": "BACKEND_CATALOGUE",
+          "evidence_reference": "SR timetable prior to 2027-01-01 renumbering",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16237",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (indianexpress, thedailyjagran, onmanorama)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SR_ERANAD_EXP_UP",
+      "canonical_name": "Thiruvananthapuram Central - Mangaluru Central Eranad Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "UP",
+      "assignments": [
+        {
+          "train_number": "16606",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "evidence_source": "BACKEND_CATALOGUE",
+          "evidence_reference": "SR timetable prior to 2027-01-01 renumbering",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16238",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (erail, mathrubhumi, thedailyjagran)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SR_MAQ_CBE_EXP_DN",
+      "canonical_name": "Mangaluru Central - Coimbatore Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "DN",
+      "assignments": [
+        {
+          "train_number": "16324",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "note": "Reused number collision note: legacy catalogue also recorded 16324 as Shalimar-Trivandrum; distinct service_identity prevents accidental merging.",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (thedailyjagran, onmanorama)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16243",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (traveladda, mathrubhumi, thedailyjagran)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SR_CBE_MAQ_EXP_UP",
+      "canonical_name": "Coimbatore - Mangaluru Central Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "UP",
+      "assignments": [
+        {
+          "train_number": "16323",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "note": "Reused number collision note: legacy catalogue also recorded 16323 as Trivandrum-Shalimar; distinct service_identity prevents accidental merging.",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (traveladda, mathrubhumi)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16244",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (traveladda, mathrubhumi)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SR_PARASURAM_EXP_DN",
+      "canonical_name": "Mangaluru Central - Kanniyakumari Parasuram Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "DN",
+      "assignments": [
+        {
+          "train_number": "16649",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "evidence_source": "BACKEND_CATALOGUE",
+          "evidence_reference": "SR timetable prior to 2027-01-01 renumbering",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16249",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (mathrubhumi, railradar, thedailyjagran)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SR_PARASURAM_EXP_UP",
+      "canonical_name": "Kanniyakumari - Mangaluru Central Parasuram Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "UP",
+      "assignments": [
+        {
+          "train_number": "16650",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "evidence_source": "BACKEND_CATALOGUE",
+          "evidence_reference": "SR timetable prior to 2027-01-01 renumbering",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16250",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (mathrubhumi, railradar)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SR_CAN_TVC_JAN_SHATABDI",
+      "canonical_name": "Kannur - Thiruvananthapuram Central Jan Shatabdi Express",
+      "category": "Jan Shatabdi",
+      "service_type": "Jan Shatabdi Express",
+      "direction": "DN",
+      "assignments": [
+        {
+          "train_number": "12081",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "evidence_source": "BACKEND_CATALOGUE",
+          "evidence_reference": "SR timetable prior to 2027-01-01 renumbering (lost SF status)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16379",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "SR Jan 2027 renumbering (thedailyjagran, onmanorama, keralakaumudi)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_NWR_DEE_SIKR_EXP_LEGACY",
+      "canonical_name": "Delhi Sarai Rohilla - Sikar Express (Legacy Assignment)",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "DN",
+      "assignments": [
+        {
+          "train_number": "14812",
+          "effective_from": null,
+          "effective_to": "2025-12-31",
+          "status": "REUSED_BY_DIFFERENT_SERVICE",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "Legacy DEE-SIKR record (goibibo)",
+          "verification_status": "CORROBORATED",
+          "confidence": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_NWR_HDP_JU_EXP",
+      "canonical_name": "Hadapsar (Pune) - Jodhpur Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "UP",
+      "assignments": [
+        {
+          "train_number": "14812",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "erail, ixigo (HDP-JU Express; distinct service from legacy DEE-SIKR)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "service_identity": "SVC_SWR_MALGUDI_EXP_DN",
+      "canonical_name": "KSR Bengaluru - Ashokapuram Malgudi Express",
+      "category": "Express",
+      "service_type": "Express",
+      "direction": "DN",
+      "assignments": [
+        {
+          "train_number": "20624",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "Malgudi SF Express prior to 2027-01-01 renumbering (indianexpress, wikipedia, erail, ixigo, railyatri)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        },
+        {
+          "train_number": "16124",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "2027-01-01 renumbering 20624 -> 16124, non-superfast Express (indianexpress, livechennai, thedailyjagran, wikipedia, ixigo, erail)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH"
+        }
+      ],
+      "classification_history": [
+        {
+          "category": "Superfast Express",
+          "service_type": "Superfast Express",
+          "effective_from": null,
+          "effective_to": "2026-12-31",
+          "status": "SUPERSEDED",
+          "change_type": "CATEGORY_CHANGE",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "20000-series Superfast numbering prior to 2027-01-01 (indianexpress, livechennai, wikipedia)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH",
+          "reason": "Operated under 20624 Superfast Express numbering prior to 2027-01-01 downgrade"
+        },
+        {
+          "category": "Express",
+          "service_type": "Express",
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "status": "CURRENT",
+          "change_type": "CATEGORY_CHANGE",
+          "evidence_source": "WEB_VERIFIED_PUBLIC_TIMETABLE",
+          "evidence_reference": "Downgraded from Superfast Express to Express and renumbered 20624 -> 16124 effective 2027-01-01 (indianexpress, livechennai, thedailyjagran)",
+          "verification_status": "VERIFIED",
+          "confidence": "HIGH",
+          "reason": "Lost Superfast status and renumbered 20624 -> 16124 effective 2027-01-01"
+        }
+      ]
+    }
+  ]
+}

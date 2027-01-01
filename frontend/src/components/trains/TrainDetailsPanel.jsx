@@ -39,6 +39,12 @@ import PositionConfidenceBadge from "../common/PositionConfidenceBadge";
 import CircularTrainLoader from "../common/CircularTrainLoader";
 import TrainStatusBadge from "../common/TrainStatusBadge";
 
+function formatDistanceKm(val) {
+  if (typeof val !== "number" || !Number.isFinite(val)) return null;
+  const rounded = Math.round(val * 10) / 10;
+  return Number.isInteger(rounded) ? `${rounded} km` : `${rounded.toFixed(1)} km`;
+}
+
 function formatStationTime(block) {
   if (!block) return "Unavailable";
   if (block.actual?.time) {
@@ -608,28 +614,59 @@ export default function TrainDetailsPanel({
 
   const lifecycle = train?.lifecycle || null;
   const lifecycleState = lifecycle?.lifecycle_state || null;
-  const isRunningLifecycle = !isFutureMode && !isHistoricalMode && lifecycleState === "RUNNING";
+  const operationalStatus = String(
+    lifecycle?.operational_status ||
+      (isFutureMode ? "YET_TO_START" : "") ||
+      train.journey_status ||
+      ""
+  )
+    .trim()
+    .toUpperCase();
+  const isCancelledLifecycle =
+    !isFutureMode &&
+    (operationalStatus === "CANCELLED" || lifecycleState === "CANCELLED");
+  const isNotOperatedLifecycle =
+    !isFutureMode &&
+    (operationalStatus === "NOT_OPERATED" || lifecycleState === "NOT_OPERATED");
+  const isDelayedLifecycle =
+    !isFutureMode && operationalStatus === "DELAYED";
+  const isStatusUnavailableLifecycle =
+    !isFutureMode && operationalStatus === "STATUS_UNAVAILABLE";
+  const isScheduledUnconfirmedLifecycle =
+    !isFutureMode && operationalStatus === "SCHEDULED";
+  const isRunningLifecycle =
+    !isFutureMode &&
+    !isHistoricalMode &&
+    !isCancelledLifecycle &&
+    !isNotOperatedLifecycle &&
+    (operationalStatus === "RUNNING" || lifecycleState === "RUNNING");
   const isCompletedLifecycle =
     !isFutureMode &&
-    (lifecycleState === "RECENTLY_COMPLETED" ||
+    (operationalStatus === "COMPLETED" ||
+      lifecycleState === "RECENTLY_COMPLETED" ||
       (isHistoricalMode && train.historical_status === "COMPLETED"));
   const isUpcomingLifecycle =
     isFutureMode ||
     (!isHistoricalMode &&
-      (lifecycleState === "UPCOMING" ||
+      !isCancelledLifecycle &&
+      !isNotOperatedLifecycle &&
+      !isRunningLifecycle &&
+      (operationalStatus === "YET_TO_START" ||
+        lifecycleState === "UPCOMING" ||
         (lifecycleState === "COMPLETED_EXPIRED" && lifecycle?.next_service_known)));
 
-  const progressPct = isFutureMode
-    ? 0
-    : isCompletedLifecycle
-    ? 100
-    : isUpcomingLifecycle
-    ? 0
-    : isRunningLifecycle && typeof journeyProgress?.progressPercentage === "number"
-    ? journeyProgress.progressPercentage
-    : isRunningLifecycle && typeof train.progress_percentage === "number"
-    ? train.progress_percentage
-    : null;
+  const progressPct =
+    isFutureMode || isCancelledLifecycle || isNotOperatedLifecycle
+      ? 0
+      : isCompletedLifecycle
+      ? 100
+      : isUpcomingLifecycle
+      ? 0
+      : isRunningLifecycle && typeof journeyProgress?.progressPercentage === "number"
+      ? journeyProgress.progressPercentage
+      : isRunningLifecycle && typeof train.progress_percentage === "number"
+      ? train.progress_percentage
+      : null;
 
   const currentCode =
     position?.last_departed_station?.station_code ||
@@ -837,7 +874,8 @@ export default function TrainDetailsPanel({
                       : train.historical_status === "CANCELLED"
                       ? "CANCELLED"
                       : "HISTORICAL"
-                    : lifecycle?.passenger_status ||
+                    : lifecycle?.operational_status ||
+                      lifecycle?.passenger_status ||
                       lifecycle?.display_status ||
                       train.journey_status
                 }
@@ -874,29 +912,29 @@ export default function TrainDetailsPanel({
 
           {((typeof totalDist === "number" && totalDist > 0) ||
             (isRunningLifecycle && typeof coveredDist === "number")) && (
-            <div className="tt-jo-metrics">
+            <div className="tt-jo-metrics" data-testid="journey-summary-metrics">
               {typeof totalDist === "number" && totalDist > 0 && (
                 <div className="tt-jo-metric">
                   <span>Total Distance</span>
-                  <strong>{`${totalDist} km`}</strong>
+                  <strong>{formatDistanceKm(totalDist)}</strong>
                 </div>
               )}
               {isCompletedLifecycle && typeof totalDist === "number" && totalDist > 0 && (
                 <div className="tt-jo-metric">
                   <span>Covered</span>
-                  <strong className="is-mint">{`${totalDist} km`}</strong>
+                  <strong className="is-mint">{formatDistanceKm(totalDist)}</strong>
                 </div>
               )}
               {isRunningLifecycle && typeof coveredDist === "number" && (
                 <div className="tt-jo-metric">
                   <span>Covered</span>
-                  <strong className="is-mint">{`${coveredDist} km`}</strong>
+                  <strong className="is-mint">{formatDistanceKm(coveredDist)}</strong>
                 </div>
               )}
               {isRunningLifecycle && remainingDist !== null && (
                 <div className="tt-jo-metric">
                   <span>Remaining</span>
-                  <strong className="is-amber">{`${remainingDist} km`}</strong>
+                  <strong className="is-amber">{formatDistanceKm(remainingDist)}</strong>
                 </div>
               )}
             </div>
@@ -945,16 +983,24 @@ export default function TrainDetailsPanel({
                 padding: "8px 10px",
                 borderRadius: "8px",
                 marginBottom: "8px",
-                border:
-                  lifecycleState === "RECENTLY_COMPLETED"
+                  border:
+                  isCancelledLifecycle
+                    ? "1px solid rgba(248, 113, 113, 0.45)"
+                    : isDelayedLifecycle
+                    ? "1px solid rgba(251, 191, 36, 0.45)"
+                    : lifecycleState === "RECENTLY_COMPLETED"
                     ? "1px solid rgba(85, 223, 165, 0.45)"
-                    : lifecycleState === "RUNNING"
+                    : isRunningLifecycle
                     ? "1px solid rgba(102, 191, 255, 0.45)"
                     : "1px solid rgba(148, 163, 184, 0.30)",
                 background:
-                  lifecycleState === "RECENTLY_COMPLETED"
+                  isCancelledLifecycle
+                    ? "rgba(239, 68, 68, 0.10)"
+                    : isDelayedLifecycle
+                    ? "rgba(245, 158, 11, 0.10)"
+                    : lifecycleState === "RECENTLY_COMPLETED"
                     ? "rgba(85, 223, 165, 0.10)"
-                    : lifecycleState === "RUNNING"
+                    : isRunningLifecycle
                     ? "rgba(102, 191, 255, 0.08)"
                     : "rgba(15, 23, 42, 0.55)",
                 fontSize: "12px",
@@ -970,14 +1016,23 @@ export default function TrainDetailsPanel({
                     color:
                       lifecycleState === "RECENTLY_COMPLETED"
                         ? "#55DFA5"
-                        : lifecycleState === "RUNNING"
+                        : isRunningLifecycle
                         ? "#66BFFF"
-                        : lifecycleState === "CANCELLED"
+                        : isDelayedLifecycle
+                        ? "#FCD34D"
+                        : isCancelledLifecycle
                         ? "#FCA5A5"
                         : "#E2E8F0",
                   }}
                 >
-                  {(lifecycle.passenger_status || lifecycle.display_status || "YET TO START").toUpperCase()}
+                  {String(
+                    lifecycle.operational_status ||
+                      lifecycle.passenger_status ||
+                      lifecycle.display_status ||
+                      "YET TO START"
+                  )
+                    .toUpperCase()
+                    .replace(/_/g, " ")}
                 </span>
                 {lifecycleLoading ? (
                   <span style={{ color: "#94A3B8", fontSize: "11px", display: "inline-flex", alignItems: "center", gap: "5px" }}>
@@ -1014,14 +1069,28 @@ export default function TrainDetailsPanel({
                     : ""}
                 </div>
               )}
-              {isUpcomingLifecycle && (
-                <div style={{ color: "#CBD5E1", fontSize: "11.5px" }}>
-                  Scheduled departure{" "}
-                  {lifecycle.next_scheduled_departure
-                    ? `${lifecycle.next_scheduled_departure.slice(11, 16)} IST (${formatDate(lifecycle.next_service_date)})`
-                    : lifecycle.scheduled_departure
-                    ? `${lifecycle.scheduled_departure.slice(11, 16)} IST (${formatDate(lifecycle.service_date)})`
-                    : formatDate(lifecycle.next_service_date || lifecycle.service_date)}
+              {(isUpcomingLifecycle ||
+                isDelayedLifecycle ||
+                isCancelledLifecycle ||
+                isNotOperatedLifecycle ||
+                isScheduledUnconfirmedLifecycle ||
+                isStatusUnavailableLifecycle) && (
+                <div style={{ color: "#CBD5E1", fontSize: "11.5px" }} data-testid="train-lifecycle-message">
+                  {lifecycle.status_message
+                    ? lifecycle.status_message
+                    : isCancelledLifecycle
+                    ? `This train has been cancelled for ${formatDate(lifecycle.service_date)}.`
+                    : isNotOperatedLifecycle
+                    ? `This service did not operate on ${formatDate(lifecycle.service_date)}.`
+                    : isStatusUnavailableLifecycle
+                    ? "Live running status is currently unavailable. This does not confirm cancellation."
+                    : `Scheduled departure ${
+                        lifecycle.next_scheduled_departure
+                          ? `${lifecycle.next_scheduled_departure.slice(11, 16)} IST (${formatDate(lifecycle.next_service_date)})`
+                          : lifecycle.scheduled_departure
+                          ? `${lifecycle.scheduled_departure.slice(11, 16)} IST (${formatDate(lifecycle.service_date)})`
+                          : formatDate(lifecycle.next_service_date || lifecycle.service_date)
+                      }`}
                 </div>
               )}
             </div>
@@ -1307,7 +1376,7 @@ export default function TrainDetailsPanel({
                                     <div className="tt-stop-meta">
                                       {typeof st.distance_km === "number" &&
                                         st.distance_km > 0 && (
-                                          <span>{st.distance_km} km from origin</span>
+                                          <span>{formatDistanceKm(st.distance_km)} from origin</span>
                                         )}
                                       {st.platform && <span>PF {st.platform}</span>}
                                     </div>
@@ -1541,7 +1610,7 @@ export default function TrainDetailsPanel({
                               <span className="tt-day-badge">Day {st.journey_day}</span>
                             )}
                             {hasValidDistance && (
-                              <span>{st.distance_km} km from origin</span>
+                              <span>{formatDistanceKm(st.distance_km)} from origin</span>
                             )}
                             {haltMinutes !== null && (
                               <span
@@ -1705,7 +1774,8 @@ export default function TrainDetailsPanel({
                       ) : null}
                     </div>
                   </div>
-                  {hasLiveMarker &&
+                  {isRunningLifecycle &&
+                    hasLiveMarker &&
                     !isAtStation &&
                     (() => {
                       const statusLabel = isLive ? "LIVE" : "ESTIMATED";

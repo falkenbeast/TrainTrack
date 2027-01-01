@@ -9,6 +9,7 @@ import {
   mergeNtesActualTimes,
   normalizeLokoLiveStatus,
 } from "../src/utils/lokoNormalizer.js";
+import { buildJourneyProgress } from "../src/utils/journeyProgress.js";
 
 test("12533-style payload preserves actuals for passed stations even when departed flag is omitted", () => {
   const payload = {
@@ -284,4 +285,424 @@ test("finalizeUnresolvedStations clears stuck PENDING statuses", () => {
   assert.equal(out.stations[0].actual_timing_status, "COMPLETE");
   assert.equal(out.stations[1].actual_timing_status, "UNRESOLVED");
   assert.equal(finalizeUnresolvedStations(out), out);
+});
+
+test("11706-style payload with departedCurStn=true preserves current-station actuals and never fabricates missing times", () => {
+  const payloadWithActuals = {
+    data: {
+      train_number: "11706",
+      train_name: "Rewa - Jabalpur Express",
+      start_date: "01-01-2027",
+      running_status: "running",
+      current_station: "HNM",
+      current_station_name: "Hinoutaramban",
+      departedCurStn: true,
+      days_schedule: [
+        {
+          sno: 1,
+          station_code: "REWA",
+          station_name: "Rewa",
+          sch_departure_date: "2027-01-01",
+          sch_departure_time: "14:00",
+          actual_departure_date: "2027-01-01",
+          actual_departure_time: "14:04",
+          distance_km: 0,
+        },
+        {
+          sno: 2,
+          station_code: "TZR",
+          station_name: "Turki Road",
+          sch_arrival_date: "2027-01-01",
+          sch_arrival_time: "14:08",
+          sch_departure_date: "2027-01-01",
+          sch_departure_time: "14:10",
+          // Missing upstream actuals -> MUST stay null (never fabricated from 14:08 / 14:10)
+          distance_km: 12,
+        },
+        {
+          sno: 3,
+          station_code: "BGHI",
+          station_name: "Baghai Road",
+          sch_arrival_date: "2027-01-01",
+          sch_arrival_time: "14:18",
+          sch_departure_date: "2027-01-01",
+          sch_departure_time: "14:20",
+          actual_arrival_date: "2027-01-01",
+          actual_arrival_time: "14:21",
+          actual_departure_date: "2027-01-01",
+          actual_departure_time: "14:23",
+          distance_km: 21,
+        },
+        {
+          sno: 4,
+          station_code: "HNM",
+          station_name: "Hinoutaramban",
+          curStn: true,
+          // Per-row `departed` & `updated_at` omitted; top-level `departedCurStn: true` proves departure
+          sch_arrival_date: "2027-01-01",
+          sch_arrival_time: "14:28",
+          sch_departure_date: "2027-01-01",
+          sch_departure_time: "14:30",
+          actual_arrival_date: "2027-01-01",
+          actual_arrival_time: "14:32",
+          actual_departure_date: "2027-01-01",
+          actual_departure_time: "14:34",
+          distance_km: 30,
+        },
+        {
+          sno: 5,
+          station_code: "STA",
+          station_name: "Satna",
+          source: "eta",
+          departed: false,
+          sch_arrival_date: "2027-01-01",
+          sch_arrival_time: "15:00",
+          actual_arrival_date: "2027-01-01",
+          actual_arrival_time: "15:06",
+          distance_km: 49,
+        },
+      ],
+    },
+  };
+
+  const liveStatus = normalizeLokoLiveStatus(payloadWithActuals, "11706", "2027-01-01");
+  const { train } = buildUnifiedTrainIntelligence({
+    trainNumber: "11706",
+    journeyDate: "2027-01-01",
+    dataMode: "LIVE",
+    liveStatus,
+  });
+
+  // REWA & BGHI keep genuine actuals
+  assert.equal(train.stations[0].departure.actual?.time, "14:04");
+  assert.equal(train.stations[2].arrival.actual?.time, "14:21");
+  assert.equal(train.stations[2].departure.actual?.time, "14:23");
+  // TZR omitted upstream actuals -> MUST stay null (never copy scheduled 14:08/14:10)
+  assert.equal(train.stations[1].arrival.actual, null);
+  assert.equal(train.stations[1].departure.actual, null);
+  // HNM (curStn=true with top-level departedCurStn=true) preserves BOTH genuine actual arrival & departure
+  assert.equal(train.stations[3].arrival.actual?.time, "14:32");
+  assert.equal(train.stations[3].departure.actual?.time, "14:34");
+  // STA upcoming ETA stays strictly in expected, never actual
+  assert.equal(train.stations[4].arrival.actual, null);
+  assert.equal(train.stations[4].arrival.expected?.time, "15:06");
+
+  // Name-only fallback when station_code is omitted on current row
+  const nameOnlyPayload = {
+    data: {
+      train_number: "11706",
+      start_date: "01-01-2027",
+      running_status: "running",
+      current_station_name: "Hinoutaramban",
+      departedCurStn: true,
+      days_schedule: [
+        { sno: 1, station_name: "Rewa", sch_departure_date: "2027-01-01", sch_departure_time: "14:00", actual_departure_date: "2027-01-01", actual_departure_time: "14:05" },
+        { sno: 2, station_name: "Hinoutaramban", sch_arrival_date: "2027-01-01", sch_arrival_time: "14:28", sch_departure_date: "2027-01-01", sch_departure_time: "14:30", actual_arrival_date: "2027-01-01", actual_arrival_time: "14:31", actual_departure_date: "2027-01-01", actual_departure_time: "14:33" },
+      ],
+    },
+  };
+  const nameOnlyStatus = normalizeLokoLiveStatus(nameOnlyPayload, "11706", "2027-01-01");
+  assert.equal(nameOnlyStatus.station_events[0].actual_departure?.time, "14:05");
+  assert.equal(nameOnlyStatus.station_events[1].actual_departure?.time, "14:33");
+});
+
+test("52264-style independent Loco/NTES fallback, source attribution, disagreement, and diagnostics", () => {
+  const baseTrain = {
+    train_number: "52264",
+    journey_date: "2027-01-01",
+    data_mode: "LIVE",
+    stations: [
+      {
+        station_code: "MLN",
+        station_name: "Mailani",
+        is_origin: true,
+        is_destination: false,
+        is_stopping: true,
+        arrival: { scheduled: null, actual: null, expected: null },
+        departure: {
+          scheduled: { time: "10:15", date: "2027-01-01" },
+          actual: { time: "10:17", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+          expected: null,
+          delay_minutes: 2,
+        },
+      },
+      {
+        station_code: "KKRH",
+        station_name: "Kakraha Rest House",
+        is_origin: false,
+        is_destination: false,
+        is_stopping: true,
+        arrival: {
+          scheduled: { time: "13:20", date: "2027-01-01" },
+          actual: { time: "13:30", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+          expected: null,
+          delay_minutes: 10,
+        },
+        departure: {
+          scheduled: { time: "13:21", date: "2027-01-01" },
+          actual: null,
+          expected: null,
+          delay_minutes: null,
+        },
+      },
+      {
+        station_code: "MIW",
+        station_name: "Mihin Purwa",
+        is_origin: false,
+        is_destination: false,
+        is_stopping: true,
+        arrival: {
+          scheduled: { time: "13:33", date: "2027-01-01" },
+          actual: null,
+          expected: null,
+          delay_minutes: null,
+        },
+        departure: {
+          scheduled: { time: "13:34", date: "2027-01-01" },
+          actual: { time: "13:45", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+          expected: null,
+          delay_minutes: 11,
+        },
+      },
+      {
+        station_code: "GGH",
+        station_name: "Gaighat Halt",
+        is_origin: false,
+        is_destination: false,
+        is_stopping: true,
+        arrival: {
+          scheduled: { time: "13:46", date: "2027-01-01" },
+          actual: { time: "14:13", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+          expected: null,
+          delay_minutes: 27,
+        },
+        departure: {
+          scheduled: { time: "13:47", date: "2027-01-01" },
+          actual: { time: "14:13", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+          expected: null,
+          delay_minutes: 26,
+        },
+      },
+      {
+        station_code: "NNP",
+        station_name: "Nanpara Jn",
+        is_origin: false,
+        is_destination: true,
+        is_stopping: true,
+        arrival: {
+          scheduled: { time: "14:25", date: "2027-01-01" },
+          actual: null,
+          expected: null,
+          delay_minutes: null,
+        },
+        departure: { scheduled: null, actual: null, expected: null, delay_minutes: null },
+      },
+    ],
+  };
+
+  const ntesData = {
+    train_number: "52264",
+    journey_date: "2027-01-01",
+    stations: [
+      {
+        station_code: "KKRH",
+        station_name: "Kakraha Rest House",
+        departure: { actual: { time: "13:32", date: "01-Jan", is_dynamic: false }, delay_minutes: 11 },
+      },
+      {
+        station_code: "MIW",
+        station_name: "Mihin Purwa",
+        arrival: { actual: { time: "13:43", date: "01-Jan", is_dynamic: false }, delay_minutes: 10 },
+      },
+      {
+        station_code: "GGH",
+        station_name: "Gaighat Halt",
+        arrival: { actual: { time: "14:18", date: "01-Jan", is_dynamic: false }, delay_minutes: 32 },
+        departure: { actual: { time: "14:19", date: "01-Jan", is_dynamic: false }, delay_minutes: 32 },
+      },
+      {
+        station_code: "NNP",
+        station_name: "Nanpara Jn",
+        arrival: { actual: { time: "14:55", date: "01-Jan", is_dynamic: true }, delay_minutes: 30 },
+      },
+    ],
+  };
+
+  const merged = mergeNtesActualTimes(baseTrain, ntesData);
+
+  // KKRH: Loco arrival preserved, NTES fills missing departure
+  assert.equal(merged.stations[1].arrival.actual?.time, "13:30");
+  assert.equal(merged.stations[1].arrival_source, "LOKO");
+  assert.equal(merged.stations[1].departure.actual?.time, "13:32");
+  assert.equal(merged.stations[1].departure_source, "NTES");
+  assert.equal(merged.stations[1].departure.delay_minutes, 11);
+
+  // MIW: NTES fills missing arrival, Loco departure preserved
+  assert.equal(merged.stations[2].arrival.actual?.time, "13:43");
+  assert.equal(merged.stations[2].arrival_source, "NTES");
+  assert.equal(merged.stations[2].departure.actual?.time, "13:45");
+  assert.equal(merged.stations[2].departure_source, "LOKO");
+
+  // GGH: Disagreement — Loco strictly wins both events
+  assert.equal(merged.stations[3].arrival.actual?.time, "14:13");
+  assert.equal(merged.stations[3].arrival_source, "LOKO");
+  assert.equal(merged.stations[3].departure.actual?.time, "14:13");
+  assert.equal(merged.stations[3].departure_source, "LOKO");
+
+  // NNP: Dynamic estimate never promoted to actual
+  assert.equal(merged.stations[4].arrival.actual, null);
+  assert.equal(merged.stations[4].arrival.expected?.time, "14:55");
+
+  // Structured diagnostics populated
+  assert.equal(merged.timing_diagnostics?.ntes_fallback_attempted, true);
+  assert.equal(merged.timing_diagnostics?.disagreements.length, 2);
+  assert.ok(merged.timing_diagnostics?.ntes_supplied.some((e) => e.station_code === "KKRH" && e.event === "departure"));
+  assert.ok(merged.timing_diagnostics?.ntes_supplied.some((e) => e.station_code === "MIW" && e.event === "arrival"));
+  assert.ok(merged.timing_diagnostics?.missing_from_loko.some((e) => e.station_code === "KKRH" && e.event === "departure"));
+});
+
+test("mergeNtesActualTimes and mergeLiveStatusActuals isolate journey instances and reject stale snapshots", () => {
+  const baseTrain = {
+    train_number: "52264",
+    journey_date: "2027-01-01",
+    data_mode: "LIVE",
+    current_position: {
+      station_code: "GGH",
+      station_name: "Gaighat Halt",
+      updated_at: "2027-01-01T14:20:00+05:30",
+    },
+    stations: [
+      {
+        station_code: "MLN",
+        station_name: "Mailani",
+        is_origin: true,
+        is_destination: false,
+        arrival: { scheduled: null, actual: null, expected: null, delay_minutes: null },
+        departure: { scheduled: { time: "10:15", date: "2027-01-01" }, actual: null, expected: null, delay_minutes: null },
+      },
+      {
+        station_code: "GGH",
+        station_name: "Gaighat Halt",
+        is_origin: false,
+        is_destination: false,
+        arrival: {
+          scheduled: { time: "13:46", date: "2027-01-01" },
+          actual: { time: "14:13", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+          expected: null,
+          delay_minutes: 27,
+        },
+        departure: {
+          scheduled: { time: "13:47", date: "2027-01-01" },
+          actual: null,
+          expected: null,
+          delay_minutes: null,
+        },
+      },
+      {
+        station_code: "NNP",
+        station_name: "Nanpara Jn",
+        is_origin: false,
+        is_destination: true,
+        arrival: { scheduled: { time: "14:25", date: "2027-01-01" }, actual: null, expected: null, delay_minutes: null },
+        departure: { scheduled: null, actual: null, expected: null, delay_minutes: null },
+      },
+    ],
+  };
+
+  // Wrong journey_date in NTES -> ignored completely
+  const wrongDateNtes = {
+    train_number: "52264",
+    journey_date: "2026-12-31",
+    stations: [
+      {
+        station_code: "GGH",
+        departure: { actual: { time: "13:55", date: "31-Dec", is_dynamic: false } },
+      },
+    ],
+  };
+  assert.equal(mergeNtesActualTimes(baseTrain, wrongDateNtes), baseTrain);
+
+  // Wrong train_number in NTES -> ignored completely
+  const wrongTrainNtes = {
+    train_number: "52265",
+    journey_date: "2027-01-01",
+    stations: [
+      {
+        station_code: "GGH",
+        departure: { actual: { time: "13:55", date: "01-Jan", is_dynamic: false } },
+      },
+    ],
+  };
+  assert.equal(mergeNtesActualTimes(baseTrain, wrongTrainNtes), baseTrain);
+
+  // Wrong journey_date in liveStatus -> ignored completely
+  const wrongDateLive = {
+    train_number: "52264",
+    journey_date: "2026-12-31",
+    source_updated_at: "2027-01-01T14:25:00+05:30",
+    station_events: [
+      {
+        station_code: "GGH",
+        actual_arrival: { time: "14:00", date: "2026-12-31", is_dynamic: false, source: "LOKO" },
+      },
+    ],
+  };
+  assert.equal(mergeLiveStatusActuals(baseTrain, wrongDateLive), baseTrain);
+
+  // Older observation_timestamp in liveStatus -> stale snapshot rejected
+  const staleLive = {
+    train_number: "52264",
+    journey_date: "2027-01-01",
+    source_updated_at: "2027-01-01T14:10:00+05:30",
+    station_events: [
+      {
+        station_code: "GGH",
+        actual_arrival: { time: "14:01", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+        actual_departure: { time: "14:02", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+      },
+    ],
+  };
+  assert.equal(mergeLiveStatusActuals(baseTrain, staleLive), baseTrain);
+
+  // Newer snapshot with arrival omitted preserves arrival & accepts new departure
+  const newerPartialLive = {
+    train_number: "52264",
+    journey_date: "2027-01-01",
+    source_updated_at: "2027-01-01T14:25:00+05:30",
+    station_events: [
+      {
+        station_code: "GGH",
+        actual_arrival: null,
+        actual_departure: { time: "14:13", date: "2027-01-01", is_dynamic: false, source: "LOKO" },
+      },
+    ],
+  };
+  const updated = mergeLiveStatusActuals(baseTrain, newerPartialLive);
+  assert.equal(updated.stations[1].arrival.actual?.time, "14:13");
+  assert.equal(updated.stations[1].arrival.actual?.retained_unconfirmed, true);
+  assert.equal(updated.stations[1].departure.actual?.time, "14:13");
+  assert.equal(updated.stations[1].departure.actual?.retained_unconfirmed, false);
+  assert.equal(updated.stations[1].freshness_status, "RETAINED");
+});
+
+test("buildJourneyProgress rounds total/covered/remaining distances to 1 decimal place (52264 overlap fix)", () => {
+  const progress = buildJourneyProgress({
+    train: {
+      total_distance_km: 171,
+      current_distance_km: 158.2134892,
+      stations: [
+        { station_code: "MLN", distance_km: 0 },
+        { station_code: "NNP", distance_km: 171 },
+      ],
+    },
+    position: {
+      distance_covered_km: 158.2134892,
+      latitude: 27.95,
+      longitude: 81.25,
+    },
+  });
+  assert.equal(progress.totalDistanceKm, 171);
+  assert.equal(progress.coveredDistanceKm, 158.2);
+  assert.equal(progress.remainingDistanceKm, 12.8);
+  assert.equal(progress.progressPercentage, 93);
 });

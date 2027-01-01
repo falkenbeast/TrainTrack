@@ -17,7 +17,6 @@ const LAYER_ITEMS = [
     available: true,
   },
   { key: "citiesSettlements", label: "Cities & Settlements", available: true },
-  { key: "railwayZones", label: "Railway Zones (overview)", available: true },
   { key: "trainMarkers", label: "Train Markers", available: true },
 ];
 

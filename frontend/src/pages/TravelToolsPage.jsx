@@ -15,6 +15,7 @@ import {
   TrainFront,
 } from "lucide-react";
 import CoachPositionSection from "../components/travel-tools/CoachPositionSection";
+import SiteAttributionFooter from "../components/common/SiteAttributionFooter";
 import {
   DelayHistoryTool,
   PunctualityStatsTool,
@@ -275,44 +276,9 @@ export default function TravelToolsPage() {
       .filter((g) => g.tools.length > 0);
   }, [searchQuery, groupFilter]);
 
-  const renderAttribution = () => {
-    const usesLoko = activeToolId === "pnr-status" || activeToolId === "train-schedule";
-    const usesTransitRadar = activeToolId === "punctuality-stats";
-    const showBothOnLanding = !activeToolId;
-    return (
-      <footer className="t3-credits-foot" aria-label="Attribution">
-        <span>
-          <strong>TrainTrack</strong> · Built by Falkenbeast Labs
-          {(showBothOnLanding || usesLoko) && (
-            <>
-              {" · "}
-              <a
-                href="https://loko.devh.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "var(--t3-accent)", textDecoration: "none" }}
-              >
-                Train data: Loko
-              </a>
-            </>
-          )}
-          {(showBothOnLanding || usesTransitRadar) && (
-            <>
-              {" · "}
-              <a
-                href="https://transit.bengawalk.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "var(--t3-accent)", textDecoration: "none" }}
-              >
-                Source: Transit Radar, Bengawalk
-              </a>
-            </>
-          )}
-        </span>
-      </footer>
-    );
-  };
+  const renderAttribution = () => (
+    <SiteAttributionFooter className="t3-credits-foot" />
+  );
 
   const renderActiveTool = () => {
     switch (activeToolId) {
