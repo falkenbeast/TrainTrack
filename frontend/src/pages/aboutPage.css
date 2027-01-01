@@ -453,7 +453,7 @@
 
 @media (max-width: 768px) {
   .tt-about-scroll-root {
-    padding: max(66px, calc(env(safe-area-inset-top) + 56px)) max(14px, env(safe-area-inset-right)) max(108px, calc(env(safe-area-inset-bottom) + 92px)) max(14px, env(safe-area-inset-left)) !important;
+    padding: max(66px, calc(env(safe-area-inset-top) + 56px)) max(14px, env(safe-area-inset-right)) max(116px, calc(env(safe-area-inset-bottom) + 100px)) max(14px, env(safe-area-inset-left)) !important;
   }
 
   .tt-about-card {

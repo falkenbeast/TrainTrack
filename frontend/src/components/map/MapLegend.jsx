@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ListFilter } from "lucide-react";
 
 import {
   COMPLETED_ROUTE_COLOR,
@@ -211,6 +211,20 @@ export default function MapLegend({
         ) : (
           <>
             <div className="tt-legend-header-row">
+              {isCollapsed && (
+                <button
+                  type="button"
+                  className="tt-legend-mobile-icon-btn"
+                  onClick={() => setIsCollapsed(false)}
+                  aria-expanded="false"
+                  aria-label="Expand train categories"
+                  title="Train Categories"
+                  data-testid="legend-collapsed-icon-btn"
+                >
+                  <ListFilter size={17} aria-hidden="true" />
+                  {isFiltered && <span className="tt-legend-active-dot" aria-hidden="true" />}
+                </button>
+              )}
               <div className="tt-legend-section-title">Train Categories</div>
               <div className="tt-legend-header-actions">
                 {!isCollapsed &&

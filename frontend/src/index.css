@@ -127,19 +127,20 @@ button:disabled {
   display: flex;
 }
 
-/* HORIZONTAL FLOATING NAVIGATION ISLAND (REFINED COMPACT, BOTTOM-LEFT) */
+/* HORIZONTAL FLOATING NAVIGATION ISLAND (REFINED COMPACT, NEAR-OPAQUE DARK SURFACE) */
 .tt-floating-nav {
   position: fixed;
   bottom: max(14px, env(safe-area-inset-bottom));
   left: max(14px, env(safe-area-inset-left));
   z-index: 1200;
+  isolation: isolate;
   padding: 4px;
   border-radius: 11px;
-  border: 1px solid rgba(148, 163, 184, 0.20);
-  background: rgba(12, 17, 29, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 14px rgba(102, 191, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(10, 14, 24, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 14px rgba(102, 191, 255, 0.10);
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -153,7 +154,7 @@ button:disabled {
   border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(203, 213, 225, 0.78);
+  color: rgba(226, 232, 240, 0.86);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -189,20 +190,20 @@ button:disabled {
   display: none;
 }
 
-/* FLOATING BRAND BADGE (TOP-LEFT, ~60% TRANSPARENT) */
+/* FLOATING BRAND BADGE (TOP-LEFT, BALANCED DARK GLASS FOR LEGIBILITY) */
 .tt-brand-badge {
   position: fixed;
-  top: 14px;
+  top: max(14px, env(safe-area-inset-top));
   left: max(14px, env(safe-area-inset-left));
   right: auto;
   z-index: 1200;
   padding: 7px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(160, 180, 215, 0.16);
-  background: rgba(16, 21, 34, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(160, 180, 215, 0.24);
+  background: rgba(11, 16, 28, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2837,7 +2838,7 @@ button:disabled {
     padding-top: max(62px, calc(env(safe-area-inset-top) + 52px)) !important;
     padding-left: max(18px, env(safe-area-inset-left)) !important;
     padding-right: max(18px, env(safe-area-inset-right)) !important;
-    padding-bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px)) !important;
+    padding-bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px)) !important;
   }
 }
 
@@ -4020,8 +4021,8 @@ button:disabled {
 .tt-spotlight-island:hover:not(:focus-within),
 .tt-floating-nav:hover {
   border-color: var(--tt-crimson-bright);
-  background: linear-gradient(135deg, rgba(214, 83, 112, 0.14) 0%, rgba(18, 24, 38, 0.94) 50%, rgba(102, 191, 255, 0.10) 100%);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.54), 0 0 22px rgba(214, 83, 112, 0.22);
+  background: rgba(12, 17, 29, 0.97);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.64), 0 0 18px rgba(214, 83, 112, 0.20);
 }
 
 .tt-spotlight-island:focus-within {
@@ -5749,7 +5750,7 @@ button:disabled {
   }
 
   .tt-page-surface {
-    padding: 62px 14px 76px;
+    padding: 62px 14px max(108px, calc(env(safe-area-inset-bottom) + 92px));
   }
 
   .tt-about-card {
@@ -7531,5 +7532,203 @@ body.tt-mobile-panel-open {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+}
+
+/* Desktop default: keep mobile compact legend trigger hidden */
+.tt-legend-mobile-icon-btn {
+  display: none;
+}
+
+/* Final mobile Live Map UI refinement cascade (<= 768px / <= 640px / <= 359px / landscape) */
+@media (max-width: 768px) {
+  /* Issue E: clean separation between branding badge and search island */
+  .tt-brand-badge {
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    padding: 5px 10px;
+    border-radius: 9px;
+  }
+
+  .tt-brand-badge-title {
+    font-size: 12.5px;
+    line-height: 1.15;
+  }
+
+  .tt-brand-badge-sub {
+    font-size: 9px;
+  }
+
+  .tt-spotlight-wrap,
+  .tt-spotlight-wrap:focus-within,
+  .tt-spotlight-wrap:has(.tt-spotlight-island:focus-within) {
+    top: max(64px, calc(env(safe-area-inset-top) + 56px)) !important;
+    left: max(10px, env(safe-area-inset-left)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+  }
+
+  /* Issue A & C: lift right-side zoom, scale, and info controls cleanly above the bottom nav bar */
+  .maplibregl-ctrl-bottom-right {
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px)) !important;
+    z-index: 1040 !important;
+  }
+
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .tt-map-attribution-control {
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(160px, calc(env(safe-area-inset-bottom) + 152px)) !important;
+    z-index: 1040 !important;
+  }
+
+  .tt-attribution-eye-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* Issue B: consistent gap between Train Categories control and mobile bottom navigation */
+  .tt-map-legend-wrap {
+    left: max(10px, env(safe-area-inset-left)) !important;
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px)) !important;
+    max-width: calc(100vw - 74px) !important;
+    z-index: 1045 !important;
+  }
+
+  /* Prevent expanded category panel from running behind top search bar */
+  .tt-map-legend-card:not(.is-collapsed) {
+    max-height: min(56dvh, calc(100dvh - 196px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Issue D: slightly more compact search island on narrow phones */
+  .tt-spotlight-island {
+    padding: 4px !important;
+    gap: 5px !important;
+    border-radius: 11px !important;
+  }
+
+  .tt-spotlight-row {
+    gap: 5px !important;
+  }
+
+  .tt-atlas-trigger-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .tt-spotlight-ac .tt-search-field {
+    height: 38px !important;
+  }
+
+  .tt-spotlight-track-btn {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* Collapsed Train Categories: compact icon-only button on small screens */
+  .tt-map-legend-card.is-collapsed {
+    padding: 0 !important;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .tt-map-legend-card.is-collapsed .tt-legend-header-row {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tt-map-legend-card.is-collapsed .tt-legend-section-title,
+  .tt-map-legend-card.is-collapsed .tt-legend-header-actions,
+  .tt-map-legend-card.is-collapsed .tt-legend-collapse-body {
+    display: none !important;
+  }
+
+  .tt-map-legend-card.is-collapsed .tt-legend-mobile-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tt-map-legend-card.is-collapsed .tt-legend-mobile-icon-btn:hover,
+  .tt-map-legend-card.is-collapsed .tt-legend-mobile-icon-btn:focus-visible {
+    color: var(--tt-accent, #66bfff);
+    outline: 2px solid rgba(102, 191, 255, 0.45);
+    outline-offset: -2px;
+  }
+
+  .tt-legend-active-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--tt-accent, #66bfff);
+    box-shadow: 0 0 6px rgba(102, 191, 255, 0.85);
+  }
+}
+
+@media (max-width: 359px) {
+  .tt-map-legend-wrap {
+    max-width: calc(100vw - 88px) !important;
+  }
+
+  .maplibregl-ctrl-bottom-right {
+    bottom: max(74px, calc(env(safe-area-inset-bottom) + 66px)) !important;
+    gap: 5px !important;
+  }
+
+  .tt-map-attribution-control {
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(188px, calc(env(safe-area-inset-bottom) + 180px)) !important;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .maplibregl-ctrl-bottom-right {
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)) !important;
+  }
+
+  .tt-map-attribution-control {
+    bottom: max(154px, calc(env(safe-area-inset-bottom) + 146px)) !important;
+  }
+
+  .tt-map-legend-wrap {
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)) !important;
+  }
+
+  .tt-map-legend-card:not(.is-collapsed) {
+    max-height: calc(100dvh - 150px) !important;
   }
 }

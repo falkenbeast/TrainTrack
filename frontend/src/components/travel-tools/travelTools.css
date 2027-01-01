@@ -46,7 +46,7 @@
     radial-gradient(circle at 88% 10%, rgba(167, 139, 250, 0.05), transparent 36%),
     var(--t3-bg);
   color: var(--t3-text);
-  padding: 76px 28px 92px;
+  padding: 76px 28px 96px;
   box-sizing: border-box;
   scrollbar-gutter: stable;
 }
@@ -882,7 +882,7 @@
 
 @media (max-width: 768px) {
   .tt-tools-shell {
-    padding: max(66px, calc(env(safe-area-inset-top) + 56px)) max(14px, env(safe-area-inset-right)) max(96px, calc(env(safe-area-inset-bottom) + 84px)) max(14px, env(safe-area-inset-left));
+    padding: max(66px, calc(env(safe-area-inset-top) + 56px)) max(14px, env(safe-area-inset-right)) max(112px, calc(env(safe-area-inset-bottom) + 96px)) max(14px, env(safe-area-inset-left));
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
   }
