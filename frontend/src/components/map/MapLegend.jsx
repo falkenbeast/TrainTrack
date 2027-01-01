@@ -97,9 +97,25 @@ export default function MapLegend({
         {isStationMode ? (
           <>
             <div className="tt-legend-header-row">
-              <div>
+              {isCollapsed && (
+                <button
+                  type="button"
+                  className="tt-legend-mobile-icon-btn"
+                  onClick={() => setIsCollapsed(false)}
+                  aria-expanded="false"
+                  aria-label="Expand Station Hierarchy panel"
+                  title="Station Hierarchy · Loaded totals"
+                  data-testid="station-legend-collapsed-icon-btn"
+                >
+                  <ListFilter size={17} aria-hidden="true" />
+                  {isStationFiltered && (
+                    <span className="tt-legend-active-dot" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+              <div className="tt-legend-header-text">
                 <div className="tt-legend-section-title">Station Hierarchy</div>
-                <div style={{ fontSize: 10, color: "#64748B", marginTop: 1 }}>
+                <div className="tt-legend-subtitle">
                   Loaded totals · zoom reveals tiers
                 </div>
               </div>

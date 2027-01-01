@@ -7540,6 +7540,19 @@ body.tt-mobile-panel-open {
   display: none;
 }
 
+.tt-legend-header-text {
+  min-width: 0;
+}
+
+.tt-legend-subtitle {
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 1px;
+  line-height: 1.3;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
 /* Final mobile Live Map UI refinement cascade (<= 768px / <= 640px / <= 359px / landscape) */
 @media (max-width: 768px) {
   /* Issue E: clean separation between branding badge and search island */
@@ -7600,6 +7613,8 @@ body.tt-mobile-panel-open {
 
   /* Prevent expanded category panel from running behind top search bar */
   .tt-map-legend-card:not(.is-collapsed) {
+    min-width: min(220px, calc(100vw - 74px));
+    max-width: calc(100vw - 74px);
     max-height: min(56dvh, calc(100dvh - 196px));
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -7659,6 +7674,8 @@ body.tt-mobile-panel-open {
   }
 
   .tt-map-legend-card.is-collapsed .tt-legend-section-title,
+  .tt-map-legend-card.is-collapsed .tt-legend-header-text,
+  .tt-map-legend-card.is-collapsed .tt-legend-subtitle,
   .tt-map-legend-card.is-collapsed .tt-legend-header-actions,
   .tt-map-legend-card.is-collapsed .tt-legend-collapse-body {
     display: none !important;
