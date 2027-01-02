@@ -261,16 +261,24 @@ export function buildOgImageUrl(siteUrl = "", basePath = "/") {
   return `${root}/assets/og-image.png`;
 }
 
+export function buildLogoUrl(siteUrl = "", basePath = "/") {
+  const root = getCanonicalSiteRoot(siteUrl, basePath);
+  if (!root) return "";
+  return `${root}/assets/traintrack-logo.png`;
+}
+
 export function buildJsonLd(routeMeta, siteUrl = "", basePath = "/") {
   const base = getCanonicalSiteRoot(siteUrl, basePath);
   const baseUrl = base ? `${base}/` : undefined;
   const fullUrl = buildCanonicalUrl(routeMeta.path, siteUrl, basePath) || undefined;
   const imageUrl = buildOgImageUrl(siteUrl, basePath) || undefined;
+  const logoUrl = buildLogoUrl(siteUrl, basePath) || undefined;
 
   const org = {
     "@type": "Organization",
     name: SITE_ORG,
     ...(baseUrl ? { url: baseUrl } : {}),
+    ...(logoUrl ? { logo: { "@type": "ImageObject", url: logoUrl } } : {}),
   };
 
   const developer = {

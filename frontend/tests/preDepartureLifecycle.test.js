@@ -6,12 +6,29 @@ import {
   normalizeLokoLiveStatus,
 } from "../src/utils/lokoNormalizer.js";
 
+function getFutureIstDateIso(daysAhead = 1) {
+  // Derive YYYY-MM-DD in Asia/Kolkata offset (+05:30) so year/month/leap boundaries always roll cleanly.
+  const istNowMs = Date.now() + 5.5 * 60 * 60 * 1000;
+  const target = new Date(istNowMs + daysAhead * 24 * 60 * 60 * 1000);
+  const y = target.getUTCFullYear();
+  const m = String(target.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(target.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function toDmy(iso) {
+  const [y, m, d] = iso.split("-");
+  return `${d}-${m}-${y}`;
+}
+
 test("18233 pre-departure parked coordinates do not force RUNNING or 'Departed from Indore Jn'", () => {
+  const futureDate = getFutureIstDateIso(1);
+  const nextDate = getFutureIstDateIso(2);
   const payload = {
     data: {
       train_number: "18233",
       train_name: "Narmada Express",
-      start_date: "01-01-2027",
+      start_date: toDmy(futureDate),
       current_station: "INDB",
       current_station_name: "Indore Jn",
       next_station: "DWX",
@@ -24,7 +41,7 @@ test("18233 pre-departure parked coordinates do not force RUNNING or 'Departed f
           sno: 1,
           station_code: "INDB",
           station_name: "Indore Jn",
-          sch_departure_date: "2027-01-01",
+          sch_departure_date: futureDate,
           sch_departure_time: "23:55", // guaranteed future relative to current clock
           distance_km: 0,
         },
@@ -32,7 +49,7 @@ test("18233 pre-departure parked coordinates do not force RUNNING or 'Departed f
           sno: 2,
           station_code: "DWX",
           station_name: "Dewas",
-          sch_arrival_date: "2027-01-02",
+          sch_arrival_date: nextDate,
           sch_arrival_time: "00:40",
           distance_km: 39,
         },
@@ -41,15 +58,15 @@ test("18233 pre-departure parked coordinates do not force RUNNING or 'Departed f
   };
 
   // Without explicit running_status, bare coords MUST NOT infer RUNNING
-  const liveStatus = normalizeLokoLiveStatus(payload, "18233", "2027-01-01");
+  const liveStatus = normalizeLokoLiveStatus(payload, "18233", futureDate);
   assert.notEqual(liveStatus.journey_status, "RUNNING");
 
   const { train, position } = buildUnifiedTrainIntelligence({
     trainNumber: "18233",
-    journeyDate: "2027-01-01",
+    journeyDate: futureDate,
     dataMode: "LIVE",
     liveStatus: { ...liveStatus, journey_status: "RUNNING" }, // even if provider falsely sends RUNNING pre-departure
-    liveRecord: { train_number: "18233", journey_date: "2027-01-01", latitude: 22.7177, longitude: 75.8673 },
+    liveRecord: { train_number: "18233", journey_date: futureDate, latitude: 22.7177, longitude: 75.8673 },
   });
 
   assert.equal(train.journey_status, "YET_TO_START");
